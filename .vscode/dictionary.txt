@@ -44,7 +44,6 @@ andyjsmith
 angelscript
 aniso
 ansilogs
-antlr
 antoniovazquezblanco
 antonmedv
 anyio
@@ -80,7 +79,6 @@ assimp
 astc
 astdr
 astrelsky
-asttokens
 asyncer
 asyncio
 atexit
@@ -270,7 +268,6 @@ codeclimate
 codegen
 codeman
 codspeed
-cognitoidp
 coinhsl
 coleco
 color
@@ -377,7 +374,6 @@ dbundle
 dbus
 dbuskit
 dbusmenu
-dbusmock
 dcall
 dccache
 dccleste
@@ -445,7 +441,6 @@ dggml
 dgit
 dglslang
 dgrm
-dgtk
 dgtlmoon
 dhave
 dhdf
@@ -500,7 +495,6 @@ dlus
 dlzfse
 dlzma
 dmakeandplay
-dman
 dmeshopt
 dmio
 dmupenplusapi
@@ -564,7 +558,6 @@ dslackw
 dspirv
 dsplit
 dstaticdeps
-dsystemd
 dtgr
 dtiff
 dtrace
@@ -759,8 +752,6 @@ fpeel
 fpermissive
 fperms
 fphammerle
-fprint
-fprintd
 frameserver
 freeband
 freechaf
@@ -769,7 +760,6 @@ freeglut
 freeintv
 freemkv
 freetype
-freezegun
 frida
 frob
 frozendict
@@ -816,10 +806,8 @@ geoip
 georgkrause
 geovis
 gerbilsoft
-gerror
 getjar
 getjars
-getmoto
 getrandom
 gevent
 ggml
@@ -969,11 +957,9 @@ installkernel
 instr
 integ
 intellivision
-interconverter
 interp
 interprocedural
 intervaltree
-intltool
 intv
 inyutin
 ioadios
@@ -1059,7 +1045,6 @@ jxrlib
 kainctl
 kaitai
 kaithi
-kakasi
 kanjitalk
 kateschema
 kayah
@@ -1079,7 +1064,6 @@ kempster
 kenix
 kernelbuild
 kerneldir
-kethsar
 keycodemapdb
 keym
 keymgr
@@ -1649,7 +1633,6 @@ nullptr
 numandev
 numba
 numpy
-numpydoc
 nurio
 nusb
 nvcc
@@ -1734,7 +1717,6 @@ papertrail
 parabolala
 paramiko
 parrado
-partiql
 passwordserver
 patchelf
 patchfile
@@ -1867,7 +1849,6 @@ pybind
 pycairo
 pycargoebuild
 pychoco
-pycognito
 pycparser
 pycrashreport
 pycryptodome
@@ -1890,7 +1871,6 @@ pyinput
 pyinstrument
 pyiosbackup
 pyjwt
-pykakasi
 pykdebugparser
 pylancelot
 pylibyaml
@@ -1898,13 +1878,10 @@ pylzham
 pylzss
 pymatting
 pymobiledevice
-pynput
 pyobjc
 pyopencl
 pyopenjtalk
 pyopenssl
-pyotp
-pypamtest
 pyparsing
 pypdfium
 pyperclip
@@ -2063,7 +2040,6 @@ rodata
 rogdham
 rollup
 romain
-romaji
 romio
 rommy
 roni
@@ -2215,7 +2191,6 @@ srmd
 srsly
 srstevenson
 srxfixup
-sshpubkeys
 sslkeylogfile
 sslpsk
 sslvpn
@@ -2269,7 +2244,6 @@ sysconf
 sysid
 syst
 syste
-systemunitdir
 sysv
 tabbyapi
 tagbanawa
@@ -2575,7 +2549,6 @@ xinerama
 xiph
 xirvik
 xkbcommon
-xlib
 xlrd
 xlsxwriter
 xmltodict
@@ -2601,7 +2574,6 @@ ycmd
 ycmd's
 yetmorecode
 youcompleteme
-ytarchive
 yubi
 yuzu
 zarchive
