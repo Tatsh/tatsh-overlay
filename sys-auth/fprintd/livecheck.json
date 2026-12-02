@@ -1,5 +1,0 @@
-{
-  "regex": "\\?h=v([^']+)'",
-  "type": "regex",
-  "url": "https://cgit.freedesktop.org/libfprint/fprintd/"
-}
