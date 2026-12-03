@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<use>
+		<flag name="gui">Build the Qt 6 image format plugin (Gwenview and other Qt applications)</flag>
+		<flag name="kde">Build the KIO thumbnailer and KFileMetaData extractor for Dolphin</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">Tatsh/quickpvr</remote-id>
+	</upstream>
+</pkgmetadata>
