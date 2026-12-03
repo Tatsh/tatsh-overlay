@@ -24,6 +24,7 @@ RDEPEND="
 	>=dev-python/bascom-0.2.0[${PYTHON_USEDEP}]
 	>=dev-python/click-8.5.0[${PYTHON_USEDEP}]
 	>=dev-python/cryptography-50.0.1[${PYTHON_USEDEP}]
+	dev-python/defusedxml[${PYTHON_USEDEP}]
 	>=dev-python/jinja2-3.1.6[${PYTHON_USEDEP}]
 	>=dev-python/mido-1.3.3[${PYTHON_USEDEP}]
 	>=dev-python/numpy-2.5.3[${PYTHON_USEDEP}]
