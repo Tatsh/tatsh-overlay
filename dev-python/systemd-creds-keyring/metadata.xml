@@ -6,7 +6,7 @@
 		<name>Andrew Udvare</name>
 	</maintainer>
 	<upstream>
-		<remote-id type="pypi">keyrings-systemd-creds</remote-id>
-		<remote-id type="github">Tatsh/keyrings-systemd-creds</remote-id>
+		<remote-id type="pypi">systemd-creds-keyring</remote-id>
+		<remote-id type="github">Tatsh/systemd-creds-keyring</remote-id>
 	</upstream>
 </pkgmetadata>
