@@ -543,6 +543,7 @@ dport
 dprefer
 dproject
 dpulseaudio
+dquickpvr
 dreamcast
 drelcs
 dreshade
@@ -879,6 +880,7 @@ guicommon
 guidefor
 guidocella
 gvim
+gwenview
 hackerb
 hactool
 hangul
@@ -1954,6 +1956,7 @@ quazip
 quic
 quickjs
 quicknes
+quickpvr
 quiqua
 quot
 quse
@@ -2292,6 +2295,7 @@ thilojaeggi
 thinc
 thirdparty
 threadpool
+thumbnailer
 tifinagh
 tihmstar
 tiktoken
