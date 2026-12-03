@@ -15,6 +15,7 @@ HOMEPAGE="https://tatsh.github.io/dade/ https://github.com/Tatsh/dade"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="cuda"
 
 RDEPEND="
 	app-arch/7zip
@@ -33,7 +34,7 @@ RDEPEND="
 	>=dev-python/pyopencl-2024.1[${PYTHON_USEDEP}]
 	>=dev-python/rich-15.0.0[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.16.0[${PYTHON_USEDEP}]
-	>=dev-util/nvidia-cuda-toolkit-12.6.3[${PYTHON_USEDEP}]
+	cuda? ( >=dev-util/nvidia-cuda-toolkit-12.6.3[${PYTHON_USEDEP}] )
 	games-util/gdiextract
 	games-util/spvr2png
 	media-gfx/imagemagick
