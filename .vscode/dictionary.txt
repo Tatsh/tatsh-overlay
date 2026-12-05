@@ -1208,6 +1208,7 @@ libimobiledevice
 libinfo
 libjpeg
 libkqueue
+liblancedb
 liblinkernsbypass
 liblsdl
 libmad
