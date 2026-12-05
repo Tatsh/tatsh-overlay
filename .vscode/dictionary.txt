@@ -41,6 +41,7 @@ amiiboc
 amiri
 analyzer
 anari
+andrewrk
 andrivet
 andyjsmith
 angelscript
@@ -192,6 +193,7 @@ byteswapped
 cacerts
 cachetools
 calloc
+cambi
 caminandes
 canadianaboriginal
 capa
@@ -406,6 +408,7 @@ ddynarmic
 deark
 deathkiller
 deband
+deblocking
 debuginfod
 debugpy
 decli
@@ -441,6 +444,7 @@ dfilter
 dflac
 dflash
 dfmderainbow
+dfttest
 dggml
 dgit
 dglslang
@@ -545,6 +549,7 @@ dother
 dotize
 dounit
 dpackage
+dpir
 dpng
 dport
 dprefer
@@ -559,6 +564,7 @@ drhelius
 driftyz
 dris
 drivendataorg
+drunet
 dshadps
 dsirit
 dskip
@@ -786,6 +792,7 @@ fugashi
 fulfill
 funcs
 funcy
+fvsfunc
 fvwrite
 fxcfg
 félix
@@ -933,6 +940,7 @@ hwinfo
 hwview
 hyperframe
 icecream
+ichunjo
 icudt
 idaapi
 idalib
@@ -1053,6 +1061,8 @@ jsummers
 jsvine
 judgment
 jxrlib
+kagefunc
+kageru's
 kainctl
 kaitai
 kaithi
@@ -1161,6 +1171,7 @@ libbotan
 libbz
 libc
 libc's
+libcambi
 libcap
 libcc
 libcdio
@@ -1911,6 +1922,7 @@ pyobjc
 pyopencl
 pyopenjtalk
 pyopenssl
+pyparsebluray
 pyparsing
 pypdfium
 pyperclip
@@ -1935,6 +1947,7 @@ pytest's
 pytester's
 pythonpath
 pythonpycacheprefix
+pytimeconv
 pytimeparse
 pytorch
 pytries
@@ -2308,6 +2321,7 @@ testkit
 testout
 testrun
 testrunner
+tetris
 texinfo
 tgbdual
 thaana
@@ -2438,6 +2452,8 @@ uvloop
 uzem
 vanced
 vapoursynth
+vardefunc
+vardë's
 vars
 vbam
 vcrtool
@@ -2449,6 +2465,7 @@ vendoring
 venv
 vercmp
 verifyer
+versioningit
 verweij
 vgmstream
 vgmtrans
@@ -2477,6 +2494,7 @@ vpic
 vpnc
 vsaa
 vsdenoise
+vsdpir
 vsexprtools
 vsjetpack
 vskernels
