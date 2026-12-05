@@ -499,6 +499,7 @@ dmakeandplay
 dmeshopt
 dmio
 dmupenplusapi
+dnapi
 dncil
 dncine
 dndebug
@@ -530,6 +531,7 @@ domenu
 domodule
 donnxruntime
 doronz
+dort
 dorules
 dosbin
 dosbox
@@ -1214,6 +1216,7 @@ liblsdl
 libmad
 libmalloc
 libmbedcrypto
+libmdpdf
 libmp
 libmpv
 libmspack
@@ -1223,7 +1226,6 @@ libnotify
 libobjc
 libogc
 libogg
-libonnxruntime
 libopenmpt
 libos
 libpcap
@@ -1362,6 +1364,7 @@ lodepng
 logit
 loguru
 longdescription
+lonnxruntime
 loong
 loras
 lovesegfault
