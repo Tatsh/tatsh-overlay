@@ -1,0 +1,20 @@
+--- a/meson.build
++++ b/meson.build
+@@ -123,16 +123,7 @@
+ sources += sources_banding
+ sources += sources_text
+ 
+-py = import('python').find_installation(pure: false)
+-
+-r = run_command(
+-  py,
+-  '-c',
+-  'import vapoursynth as vs; print(vs.get_include())',
+-  check: true,
+-)
+-inc_vs = include_directories(r.stdout().strip())
+-incdir += inc_vs
++deps += dependency('vapoursynth')
+ 
+ shared_module('akarin', sources,
+   dependencies: deps + [ version_h ],
