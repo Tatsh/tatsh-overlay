@@ -17,9 +17,8 @@ KEYWORDS="~amd64"
 
 # keyring stands in for the connector's secure-local-storage extra, which
 # 5.x no longer has. Upstream pins protobuf below 6, which would downgrade it
-# for everything else; only Streamlit log streaming uses it. Snowpark
-# (snowflake-snowpark-python) is not packaged; it is imported only by the
-# commands that need it.
+# for everything else; only Streamlit log streaming uses it. Upstream pins
+# Snowpark to 1.53.0; the snowpark commands work with newer versions.
 # Upstream pins click 8.1 and typer 0.17; with the click >= 8.2 in ::gentoo
 # the CLI fails at startup with "There is no active click context". See
 # https://github.com/snowflakedb/snowflake-cli/issues/3175.
@@ -46,6 +45,7 @@ RDEPEND="dev-python/boto3[${PYTHON_USEDEP}]
 	dev-python/setuptools[${PYTHON_USEDEP}]
 	dev-python/snowflake-connector-python[${PYTHON_USEDEP}]
 	dev-python/snowflake-core[${PYTHON_USEDEP}]
+	dev-python/snowflake-snowpark-python[${PYTHON_USEDEP}]
 	dev-python/tomlkit[${PYTHON_USEDEP}]
 	dev-python/typer[${PYTHON_USEDEP}]
 	>=dev-python/urllib3-2.6.3[${PYTHON_USEDEP}]
