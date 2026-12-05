@@ -9,24 +9,15 @@ inherit edo nodejs-mod systemd
 # and the node_modules archive is unpacked alongside it.
 NODEJS_MOD_PREFIX="server"
 
-# Engines of Prisma 5.3.1 (@prisma/engines-version), which the server pins.
-# dev-db/prisma-engines 7 no longer builds the Node-API query engine library.
-PRISMA_COMMIT="61e140623197a131c2a6189271ffee05a7aa9a59"
-PRISMA_PLATFORM="debian-openssl-3.0.x"
-PRISMA_URI="https://binaries.prisma.sh/all_commits/${PRISMA_COMMIT}/${PRISMA_PLATFORM}"
-
 DESCRIPTION="AnythingLLM server and document collector to chat with documents using LLMs"
 HOMEPAGE="https://anythingllm.com/ https://github.com/Mintplex-Labs/anything-llm"
 SRC_URI="https://github.com/Mintplex-Labs/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-node_modules.tar.xz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${PN}-collector-${PV}-node_modules.tar.xz
-	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${PN}-frontend-${PV}-node_modules.tar.xz
-	${PRISMA_URI}/libquery_engine.so.node.gz -> prisma-5.3.1-libquery_engine.so.node.gz
-	${PRISMA_URI}/schema-engine.gz -> prisma-5.3.1-schema-engine.gz"
+	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${PN}-frontend-${PV}-node_modules.tar.xz"
 LICENSE="0BSD Apache-2.0 BSD BSD-2 CC0-1.0 ISC MIT PSF-2 Unlicense WTFPL-2"
 SLOT="0"
 KEYWORDS="~amd64"
-RESTRICT="strip"
 
 DEPEND="dev-libs/glib:2
 	gnome-base/librsvg:2
@@ -41,10 +32,14 @@ DEPEND="dev-libs/glib:2
 	x11-libs/pango
 	x11-libs/pixman"
 RDEPEND="${DEPEND}
-	dev-libs/openssl:0/3
+	app-text/mdpdf-nodejs
+	dev-db/lancedb-nodejs
+	~dev-db/prisma-engines-5.3.1
 	net-libs/nodejs:=
+	sci-libs/onnxruntime-node
 	sys-apps/ripgrep"
-BDEPEND="virtual/pkgconfig"
+BDEPEND="~dev-db/prisma-engines-5.3.1
+	virtual/pkgconfig"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-prisma-database-url.patch"
@@ -52,29 +47,18 @@ PATCHES=(
 	"${FILESDIR}/${PN}-listen-host.patch"
 	"${FILESDIR}/${PN}-hotdir-in-storage-dir.patch"
 	"${FILESDIR}/${PN}-undici-fetch.patch"
+	"${FILESDIR}/${PN}-transformers-ort-tensor.patch"
 )
-
-QA_PREBUILT="usr/lib*/${PN}/*"
 
 src_prepare() {
 	nodejs-mod_src_prepare
 
-	local engines="server/node_modules/@prisma/engines"
-	cp "${WORKDIR}/prisma-5.3.1-libquery_engine.so.node" \
-		"${engines}/libquery_engine-${PRISMA_PLATFORM}.so.node" || die
-	cp "${WORKDIR}/prisma-5.3.1-schema-engine" "${engines}/schema-engine-${PRISMA_PLATFORM}" || die
-	chmod +x "${engines}/schema-engine-${PRISMA_PLATFORM}" || die
-
-	# Prebuilt binaries for other platforms. bare-fs and bare-os are for the
-	# Bare runtime only.
-	rm -r server/node_modules/@{lancedb/lancedb,mintplex-labs/mdpdf}-linux-x64-musl \
-		server/node_modules/bare-{fs,os}/prebuilds || die
-	# The binding requires OrtGetApiBase@VERS_1.14.0, which only the bundled
-	# libonnxruntime provides.
-	local ort
-	for ort in {server,collector}/node_modules/onnxruntime-node/bin/napi-v3; do
-		rm -r "${ort}"/{darwin,win32,linux/arm64} || die
-	done
+	# Native modules come from their own packages (linked in src_install), and
+	# the rest of the prebuilt binaries are for other platforms or the Bare
+	# runtime. flow-bin is an unused development tool.
+	rm -r server/node_modules/@{lancedb/lancedb,mintplex-labs/mdpdf}-linux-x64-{gnu,musl} \
+		{server,collector}/node_modules/onnxruntime-node \
+		server/node_modules/bare-{fs,os}/prebuilds frontend/node_modules/flow-bin || die
 
 	# Do not bake the build environment into the web interface.
 	sed -e 's/"process.env": process.env/"process.env": { NODE_ENV: "production" }/' \
@@ -104,13 +88,14 @@ src_compile() {
 	done
 
 	# Generate the Prisma client (node_modules/.prisma/client) offline.
-	local engines="${S}/server/node_modules/@prisma/engines"
 	pushd server >/dev/null || die
 	HOME="${T}" CHECKPOINT_DISABLE=1 PRISMA_HIDE_UPDATE_MESSAGE=1 \
 		PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING=1 \
-		PRISMA_QUERY_ENGINE_LIBRARY="${engines}/libquery_engine-${PRISMA_PLATFORM}.so.node" \
-		PRISMA_SCHEMA_ENGINE_BINARY="${engines}/schema-engine-${PRISMA_PLATFORM}" \
+		PRISMA_QUERY_ENGINE_LIBRARY="${ESYSROOT}/usr/$(get_libdir)/prisma-engines/libquery_engine.so.node" \
+		PRISMA_SCHEMA_ENGINE_BINARY="${ESYSROOT}/usr/bin/schema-engine" \
 		edo node node_modules/prisma/build/index.js generate --schema=prisma/schema.prisma
+	# The client gets a copy of the engine; the system one is used instead.
+	rm -f node_modules/.prisma/client/libquery_engine*.so.node || die
 	popd >/dev/null || die
 
 	# The web interface, served by the server from server/public.
@@ -122,7 +107,7 @@ src_compile() {
 }
 
 src_install() {
-	local app d f
+	local app d
 	app="/usr/$(get_libdir)/${PN}"
 
 	# Uploads and temporary files go to STORAGE_DIR (see the hotdir patch).
@@ -136,12 +121,6 @@ src_install() {
 		find "${d}" -mindepth 1 -maxdepth 1 ! -name Release -exec rm -r {} + || die
 		find "${d}/Release" -mindepth 1 -maxdepth 1 ! -name '*.node' -exec rm -r {} + || die
 	done
-	# Use the engine in @prisma/engines instead of a second copy.
-	f="node_modules/.prisma/client/libquery_engine-${PRISMA_PLATFORM}.so.node"
-	if [[ -f server/${f} ]]; then
-		rm "server/${f}" || die
-		ln -s "../../@prisma/engines/${f##*/}" "server/${f}" || die
-	fi
 
 	dodir "${app}"
 	for d in server collector; do
@@ -150,10 +129,17 @@ src_install() {
 	find "${ED}${app}" -maxdepth 2 \( -name '.*' -o -name yarn.lock -o -name nodemon.json \
 		-o -name 'eslint.config.*' -o -name jsconfig.json \) -delete || die
 	dosym -r /usr/bin/rg "${app}/server/node_modules/@vscode/ripgrep/bin/rg"
+	local m nm
+	nm="/usr/$(get_libdir)/node_modules"
+	for m in @lancedb/lancedb-linux-x64-gnu @mintplex-labs/mdpdf-linux-x64-gnu onnxruntime-node; do
+		dosym -r "${nm}/${m}" "${app}/server/node_modules/${m}"
+	done
+	dosym -r "${nm}/onnxruntime-node" "${app}/collector/node_modules/onnxruntime-node"
 
 	local bin
 	for bin in ${PN} ${PN}-collector; do
-		sed -e "s|@APPDIR@|${EPREFIX}${app}|g" "${FILESDIR}/${bin}.sh" | newbin - "${bin}"
+		sed -e "s|@APPDIR@|${EPREFIX}${app}|g; s|@BINDIR@|${EPREFIX}/usr/bin|g" \
+			-e "s|@ENGINES@|${EPREFIX}/usr/$(get_libdir)/prisma-engines|g" "${FILESDIR}/${bin}.sh" | newbin - "${bin}"
 		systemd_dounit "${FILESDIR}/${bin}.service"
 	done
 

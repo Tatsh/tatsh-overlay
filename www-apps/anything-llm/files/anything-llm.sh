@@ -6,14 +6,14 @@
 set -e
 
 app=@APPDIR@/server
-engines=${app}/node_modules/@prisma/engines
 
 : "${STORAGE_DIR:=${XDG_DATA_HOME:-${HOME}/.local/share}/anything-llm}"
 : "${DATABASE_URL:=file:${STORAGE_DIR}/anythingllm.db}"
 : "${DISABLE_TELEMETRY:=true}"
 NODE_ENV=production
-PRISMA_QUERY_ENGINE_LIBRARY=${engines}/libquery_engine-debian-openssl-3.0.x.so.node
-PRISMA_SCHEMA_ENGINE_BINARY=${engines}/schema-engine-debian-openssl-3.0.x
+# The engines of dev-db/prisma-engines.
+PRISMA_QUERY_ENGINE_LIBRARY=@ENGINES@/libquery_engine.so.node
+PRISMA_SCHEMA_ENGINE_BINARY=@BINDIR@/schema-engine
 PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING=1
 PRISMA_HIDE_UPDATE_MESSAGE=1
 CHECKPOINT_DISABLE=1

@@ -1,0 +1,58 @@
+--- a/server/node_modules/@xenova/transformers/src/utils/tensor.js
++++ b/server/node_modules/@xenova/transformers/src/utils/tensor.js
+@@ -55,18 +55,14 @@
+      * @param {[DataType, DataArray, number[]]|[import('onnxruntime-common').Tensor]} args
+      */
+     constructor(...args) {
+-        if (args[0] instanceof ONNXTensor) {
+-            // Create shallow copy
+-            Object.assign(this, args[0]);
+-
+-        } else {
+-            // Create new tensor
+-            Object.assign(this, new ONNXTensor(
+-                /** @type {DataType} */(args[0]),
+-                /** @type {Exclude<import('./maths.js').AnyTypedArray, Uint8ClampedArray>} */(args[1]),
+-                args[2]
+-            ));
+-        }
++        // Create a shallow copy of an existing tensor, or a new one. onnxruntime-common 1.16
++        // and newer keep data and location in getters, which Object.assign does not copy.
++        const t = args[0] instanceof ONNXTensor ? args[0] : new ONNXTensor(
++            /** @type {DataType} */(args[0]),
++            /** @type {Exclude<import('./maths.js').AnyTypedArray, Uint8ClampedArray>} */(args[1]),
++            args[2]
++        );
++        Object.assign(this, { type: t.type, data: t.data, dims: t.dims, size: t.size, location: t.location });
+ 
+         return new Proxy(this, {
+             get: (obj, key) => {
+--- a/collector/node_modules/@xenova/transformers/src/utils/tensor.js
++++ b/collector/node_modules/@xenova/transformers/src/utils/tensor.js
+@@ -55,18 +55,14 @@
+      * @param {[DataType, DataArray, number[]]|[import('onnxruntime-common').Tensor]} args
+      */
+     constructor(...args) {
+-        if (args[0] instanceof ONNXTensor) {
+-            // Create shallow copy
+-            Object.assign(this, args[0]);
+-
+-        } else {
+-            // Create new tensor
+-            Object.assign(this, new ONNXTensor(
+-                /** @type {DataType} */(args[0]),
+-                /** @type {Exclude<import('./maths.js').AnyTypedArray, Uint8ClampedArray>} */(args[1]),
+-                args[2]
+-            ));
+-        }
++        // Create a shallow copy of an existing tensor, or a new one. onnxruntime-common 1.16
++        // and newer keep data and location in getters, which Object.assign does not copy.
++        const t = args[0] instanceof ONNXTensor ? args[0] : new ONNXTensor(
++            /** @type {DataType} */(args[0]),
++            /** @type {Exclude<import('./maths.js').AnyTypedArray, Uint8ClampedArray>} */(args[1]),
++            args[2]
++        );
++        Object.assign(this, { type: t.type, data: t.data, dims: t.dims, size: t.size, location: t.location });
+ 
+         return new Proxy(this, {
+             get: (obj, key) => {
