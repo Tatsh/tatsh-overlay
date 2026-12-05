@@ -1,0 +1,31 @@
+--- a/scripts/wrap/state.py
++++ b/scripts/wrap/state.py
+@@ -24,6 +24,28 @@
+                 f'or (OpenBSD only) `pkg_add py3-llvm.`\n'
+                 )
+     clang = None
++else:
++    # libclang 22 changed two things the wrapper relies on, so restore the
++    # older behaviour:
++    # * Type.get_declaration() can return the forward declaration of a struct
++    #   even when its definition was parsed, leaving no members (such as
++    #   .refs) to find. Prefer the definition.
++    # * Anonymous structs and unions are spelled '(unnamed union at ...)'
++    #   instead of '', which is what marks them for recursion into their
++    #   members.
++    _get_declaration = clang.cindex.Type.get_declaration
++    def _get_declaration_or_definition(self):
++        cursor = _get_declaration(self)
++        return cursor.get_definition() or cursor
++    clang.cindex.Type.get_declaration = _get_declaration_or_definition
++
++    _spelling = clang.cindex.Cursor.spelling.fget
++    _record_kinds = (clang.cindex.CursorKind.STRUCT_DECL, clang.cindex.CursorKind.UNION_DECL)
++    def _spelling_anonymous_empty(self):
++        if self.kind in _record_kinds and self.is_anonymous():
++            return ''
++        return _spelling(self)
++    clang.cindex.Cursor.spelling = property(_spelling_anonymous_empty)
+ 
+ omit_fns = [
+         'fz_open_file_w',
