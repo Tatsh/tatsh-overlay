@@ -1,0 +1,30 @@
+--- a/kagefunc.py
++++ b/kagefunc.py
+@@ -5,7 +5,6 @@
+ from vsutil import *
+ import vapoursynth as vs
+ import mvsfunc as mvf
+-import fvsfunc as fvf
+ 
+ core = vs.core
+ 
+@@ -67,6 +66,7 @@
+     planes = _descale_chroma(planes, width, height)
+ 
+     if mask_detail:
++        import fvsfunc as fvf  # Only needed here and in mask_descale.
+         upscaled = fvf.Resize(planes[0], source.width, source.height, kernel=kernel, taps=taps, a1=b, a2=c)
+         planes[0] = mask_descale(get_y(source), planes[0], upscaled, zones=descale_mask_zones)
+     scaled = join(planes)
+@@ -96,7 +96,10 @@
+     if debug:
+         return detail_mask
+     merged = core.std.MaskedMerge(descaled, downscaled, detail_mask)
+-    return fvf.ReplaceFrames(descaled, merged, zones) if zones else merged
++    if zones:
++        import fvsfunc as fvf
++        return fvf.ReplaceFrames(descaled, merged, zones)
++    return merged
+ 
+ 
+ def _generate_descale_mask(source, downscaled, upscaled, threshold=0.05):
