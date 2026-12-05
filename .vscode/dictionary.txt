@@ -14,6 +14,7 @@ adlam
 adoc
 adoxa
 adubbz
+adworacz
 aesni
 afaics
 ahom
@@ -27,6 +28,7 @@ aiomisc
 aiosmtplib
 aiosqlite
 airtap
+akarin
 akefile
 aliftype
 allarches
@@ -256,6 +258,7 @@ clienthax
 climits
 clonehero
 cloudpathlib
+cloudpickle
 cmakelibs
 cmakelists
 cmakerc
@@ -505,6 +508,7 @@ dncine
 dndebug
 dnfd
 dnfile
+dnjulek
 dnspython
 dobin
 docdir
@@ -561,7 +565,9 @@ dskip
 dslackw
 dspirv
 dsplit
+dstatic
 dstaticdeps
+dstrip
 dtgr
 dtiff
 dtrace
@@ -1082,6 +1088,7 @@ khcrysalis
 khronos
 khudawadi
 kikakui
+kimg
 kissfft
 kitgen
 kittest
@@ -1099,7 +1106,9 @@ koun
 kparts
 krig
 krilla
+kritantadev
 ktexteditor
+ktool
 kwargs
 kwidgetsaddons
 kwiml
@@ -1135,6 +1144,7 @@ libada
 libadrenotools
 libadwaita
 libaio
+libakarin
 libao
 libasnd
 libass
@@ -1310,6 +1320,7 @@ libvips
 libvk
 libvorbis
 libvsscript
+libvszip
 libvulkan
 libweaver
 libwebp
@@ -1325,6 +1336,7 @@ libyaz
 libz
 libzip
 libzrif
+libzsmooth
 libzstd
 libzstdwapper
 libzvbi
@@ -1433,6 +1445,7 @@ mbedtls
 mborgerson
 mbrt
 mdpdf
+mdstool
 mdutils
 mecab
 mecabrc
@@ -1642,6 +1655,7 @@ nspr
 nstool
 nuanceur
 nugets
+nuklear
 nullptr
 numandev
 numba
@@ -1856,6 +1870,7 @@ pvxe
 pwads
 pwilkin
 pyaaf
+pyaes
 pyargs
 pyarrow
 pyasn
@@ -2043,6 +2058,7 @@ rewx
 rexzhang
 rgui
 richgel
+ridl
 ripcd
 riscv
 riverwalk
@@ -2328,6 +2344,7 @@ tinyxml
 tirhuta
 tisserand
 tmbo
+tmpl
 tnfoview
 tokend
 tomcrypt
@@ -2459,6 +2476,7 @@ vosf
 vpic
 vpnc
 vsaa
+vsdenoise
 vsexprtools
 vsjetpack
 vskernels
@@ -2470,6 +2488,7 @@ vsscale
 vstools
 vsutil
 vsxx
+vszip
 vsznedi
 vtkhdf
 vtkm
@@ -2477,6 +2496,7 @@ vtksys
 vtkviskores
 vtune
 vulkanmemoryallocator
+vusec
 waifu
 waivable
 wakapi
@@ -2608,6 +2628,7 @@ zeux
 zherczeg
 zhlynn
 zimg
+zimg's
 zint
 zizmor
 zizmorcore
@@ -2616,6 +2637,7 @@ znedi
 zoneinfo
 zortos
 zsign
+zsmooth
 zstd
 zstd's
 zulko
