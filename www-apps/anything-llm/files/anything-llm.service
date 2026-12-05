@@ -5,13 +5,12 @@ Wants=anything-llm-collector.service
 After=network.target anything-llm-collector.service
 
 [Service]
-DynamicUser=yes
 User=anything-llm
-StateDirectory=anything-llm
-StateDirectoryMode=0750
-WorkingDirectory=%S/anything-llm
-Environment=HOME=%S/anything-llm STORAGE_DIR=%S/anything-llm
+Group=anything-llm
+Environment=STORAGE_DIR=/var/lib/anything-llm
 Environment=SERVER_HOST=127.0.0.1 SERVER_PORT=3001 COLLECTOR_PORT=8888
+# Shared with anything-llm-collector.service; overrides the defaults above.
+EnvironmentFile=-/etc/anything-llm.conf
 ExecStart=/usr/bin/anything-llm
 Restart=on-failure
 

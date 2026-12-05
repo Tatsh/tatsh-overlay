@@ -1,0 +1,15 @@
+anything-llm.service starts the server and the document collector as the
+anything-llm user. The web interface is at http://127.0.0.1:3001/.
+
+Both units read /etc/anything-llm.conf, where STORAGE_DIR (by default
+/var/lib/anything-llm), the listening address and the ports can be changed.
+The settings made in the web interface are kept in the .env file of the
+storage folder.
+
+To bring over the data of another AnythingLLM server, copy its storage folder
+while both are stopped:
+
+  systemctl stop anything-llm.service
+  cp -a /path/to/old/storage/. /var/lib/anything-llm/
+  chown -R anything-llm:anything-llm /var/lib/anything-llm
+  systemctl start anything-llm.service

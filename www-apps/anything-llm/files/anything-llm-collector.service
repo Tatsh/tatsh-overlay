@@ -5,13 +5,11 @@ After=network.target
 PartOf=anything-llm.service
 
 [Service]
-# Same user name as anything-llm.service, so both share the dynamic UID and the state directory.
-DynamicUser=yes
 User=anything-llm
-StateDirectory=anything-llm
-StateDirectoryMode=0750
-WorkingDirectory=%S/anything-llm
-Environment=HOME=%S/anything-llm STORAGE_DIR=%S/anything-llm
+Group=anything-llm
+Environment=STORAGE_DIR=/var/lib/anything-llm
 Environment=COLLECTOR_HOST=127.0.0.1 COLLECTOR_PORT=8888
+# Shared with anything-llm.service; overrides the defaults above.
+EnvironmentFile=-/etc/anything-llm.conf
 ExecStart=/usr/bin/anything-llm-collector
 Restart=on-failure

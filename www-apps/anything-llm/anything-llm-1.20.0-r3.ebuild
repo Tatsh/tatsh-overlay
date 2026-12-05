@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit edo nodejs-mod systemd
+inherit edo nodejs-mod readme.gentoo-r1 systemd
 
 # The Node application lives in the server subdirectory of the upstream tree,
 # and the node_modules archive is unpacked alongside it.
@@ -32,6 +32,8 @@ DEPEND="dev-libs/glib:2
 	x11-libs/pango
 	x11-libs/pixman"
 RDEPEND="${DEPEND}
+	acct-group/anything-llm
+	acct-user/anything-llm
 	app-text/mdpdf-nodejs
 	dev-db/lancedb-nodejs
 	~dev-db/prisma-engines-5.3.1
@@ -143,14 +145,13 @@ src_install() {
 		systemd_dounit "${FILESDIR}/${bin}.service"
 	done
 
+	insinto /etc
+	doins "${FILESDIR}/${PN}.conf"
+
 	dodoc README.md server/.env.example
+	readme.gentoo_create_doc
 }
 
 pkg_postinst() {
-	elog "Start the server and the document collector with"
-	elog "  systemctl enable --now ${PN}.service"
-	elog "They run as a dynamic user, keep their data in /var/lib/${PN} and listen on"
-	elog "127.0.0.1 only; the web interface is at http://127.0.0.1:3001/. Or run ${PN}"
-	elog "and ${PN}-collector as your own user (data in \${XDG_DATA_HOME}/${PN}, see"
-	elog "STORAGE_DIR). Settings are kept in the .env file of the storage folder."
+	readme.gentoo_print_elog
 }
