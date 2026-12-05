@@ -48,7 +48,9 @@ antoniovazquezblanco
 antonmedv
 anyio
 anyps
+anythingllm
 apfs
+appdir
 appdirs
 appico
 appindicator
@@ -907,6 +909,7 @@ hlsl
 hlslpp
 hmong
 honor
+hotdir
 hppa
 hqdn
 hrydgard
@@ -1221,6 +1224,7 @@ libnotify
 libobjc
 libogc
 libogg
+libonnxruntime
 libopenmpt
 libos
 libpcap
@@ -1240,6 +1244,7 @@ libpumpkin
 libpwasio
 libquadmath
 libquasselc
+libquery
 libr
 libreal
 librealcugan
@@ -1253,6 +1258,7 @@ libretrodb
 librife
 librosa
 librpcsvc
+librsvg
 librw
 libsamplerate
 libscriptlua
@@ -1424,6 +1430,7 @@ mbedcrypto
 mbedtls
 mborgerson
 mbrt
+mdpdf
 mdutils
 mecab
 mecabrc
@@ -1554,6 +1561,7 @@ nandinagari
 nanobind
 nanobind's
 nanomdm
+napi
 narmjep
 naskh
 nasm
@@ -1612,6 +1620,7 @@ nlzy
 nnedi
 noaccess
 nodedir
+nodemon
 nodetest
 noextract
 nofetch
@@ -1796,6 +1805,7 @@ polm
 popcount
 portaudio
 porttree
+postbuild
 postinst
 postrm
 poststop
@@ -2374,6 +2384,7 @@ uncompromisable
 unconfigured
 underthesea
 undertheseanlp
+undici
 undmg
 unecm
 unice
@@ -2383,7 +2394,6 @@ unidic
 unistd
 unittests
 unjbt
-unkeyworded
 unleashedrecomp
 unlzexe
 unminify
@@ -2545,6 +2555,7 @@ xdmf
 xebyte
 xemu
 xenos
+xenova
 xexloaderwv
 xexp
 xext
