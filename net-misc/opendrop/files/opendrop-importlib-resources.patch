@@ -1,0 +1,20 @@
+--- a/opendrop/config.py
++++ b/opendrop/config.py
+@@ -24,7 +24,7 @@
+ import ssl
+ import subprocess
+ 
+-from pkg_resources import resource_filename
++from importlib.resources import files
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -104,7 +104,7 @@
+             | AirDropReceiverFlags.SUPPORTS_DISCOVER_MAYBE
+         )
+ 
+-        self.root_ca_file = resource_filename("opendrop", "certs/apple_root_ca.pem")
++        self.root_ca_file = str(files("opendrop") / "certs" / "apple_root_ca.pem")
+         if not os.path.exists(self.root_ca_file):
+             raise FileNotFoundError(
+                 f"Need Apple root CA certificate: {self.root_ca_file}"
