@@ -1,0 +1,29 @@
+--- a/meson.build
++++ b/meson.build
+@@ -6,15 +6,7 @@
+ 
+ cc = meson.get_compiler('c')
+ 
+-py = import('python').find_installation(pure: false)
+-
+-r = run_command(
+-    py,
+-    '-c',
+-    'import vapoursynth as vs; print(vs.get_include())',
+-    check: true,
+-)
+-inc_vs = include_directories(r.stdout().strip())
++inc_vs = []
+ 
+ common_c_args = []
+ if cc.get_id() != 'msvc'
+@@ -102,7 +94,8 @@
+ 
+ # Install path logic
+ if libtype in ['vapoursynth', 'both']
+-    installdir = py.get_install_dir() / 'vapoursynth/plugins'
++    installdir = get_option('libdir') / 'vapoursynth'
++    deps += [dependency('vapoursynth')]
+ else
+     installdir = join_paths(get_option('libdir'), 'avisynth')
+ endif
