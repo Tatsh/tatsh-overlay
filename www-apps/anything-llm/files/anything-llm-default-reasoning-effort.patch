@@ -1,0 +1,79 @@
+--- a/frontend/src/pages/GeneralSettings/LLMPreference/index.jsx
++++ b/frontend/src/pages/GeneralSettings/LLMPreference/index.jsx
+@@ -581,6 +581,25 @@
+                     .find((llm) => llm.value === selectedLLM)
+                     ?.options?.(settings)}
+               </div>
++              <div className="mt-6 flex flex-col w-60">
++                <label className="text-white text-sm font-semibold block mb-2">
++                  Reasoning Effort
++                </label>
++                <select
++                  name="LLMReasoningEffort"
++                  defaultValue={settings?.LLMReasoningEffort ?? ""}
++                  onChange={() => setHasChanges(true)}
++                  className="border-none bg-theme-settings-input-bg border-gray-500 text-white text-sm rounded-lg block w-full p-2.5"
++                >
++                  <option value="">Provider default</option>
++                  <option value="on">On</option>
++                  <option value="off">Off</option>
++                </select>
++                <p className="text-xs leading-[18px] font-base text-white text-opacity-60 mt-2">
++                  Used by chats left at the provider default, for models that
++                  can turn reasoning on and off.
++                </p>
++              </div>
+             </div>
+           </form>
+         </div>
+--- a/server/models/systemSettings.js
++++ b/server/models/systemSettings.js
+@@ -545,6 +545,7 @@
+       LLMProvider: llmProvider,
+       LLMModel: getBaseLLMProviderModel({ provider: llmProvider }) || null,
+       ModelRouterId: process.env.MODEL_ROUTER_ID || null,
++      LLMReasoningEffort: process.env.LLM_REASONING_EFFORT || "",
+       ...this.llmPreferenceKeys(),
+ 
+       // --------------------------------------------------------
+--- a/server/utils/helpers/reasoningEffort.js
++++ b/server/utils/helpers/reasoningEffort.js
+@@ -312,6 +312,11 @@
+  * @returns {Promise<string|null>}
+  */
+ async function resolveReasoningEffort(connector, sessionEffort = null) {
++  // A session left at the provider default uses the global default from the
++  // LLM preferences, if one is set.
++  const globalEffort = process.env.LLM_REASONING_EFFORT;
++  if (!sessionEffort && ["on", "off"].includes(globalEffort))
++    sessionEffort = globalEffort;
+   if (
+     typeof sessionEffort !== "string" ||
+     !REASONING_EFFORT_LEVELS.includes(sessionEffort)
+--- a/server/utils/helpers/updateENV.js
++++ b/server/utils/helpers/updateENV.js
+@@ -10,6 +10,11 @@
+         .manageEngineOnProviderChange,
+     ],
+   },
++  // Reasoning effort for chats left at the provider default
++  LLMReasoningEffort: {
++    envKey: "LLM_REASONING_EFFORT",
++    checks: [validDefaultReasoningEffort],
++  },
+   // Model Router Settings
+   ModelRouterId: {
+     envKey: "MODEL_ROUTER_ID",
+@@ -1132,6 +1137,12 @@
+   return (input = "") => (input ? check(input) : null);
+ }
+ 
++function validDefaultReasoningEffort(input = "") {
++  return ["", "on", "off"].includes(input)
++    ? null
++    : "Reasoning effort must be provider default, on or off.";
++}
++
+ function isNotEmpty(input = "") {
+   return !input || input.length === 0 ? "Value cannot be empty" : null;
+ }

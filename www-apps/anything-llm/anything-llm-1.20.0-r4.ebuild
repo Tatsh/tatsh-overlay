@@ -50,6 +50,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-hotdir-in-storage-dir.patch"
 	"${FILESDIR}/${PN}-undici-fetch.patch"
 	"${FILESDIR}/${PN}-transformers-ort-tensor.patch"
+	"${FILESDIR}/${PN}-default-reasoning-effort.patch"
 )
 
 src_prepare() {
