@@ -1,0 +1,31 @@
+--- a/meson.build
++++ b/meson.build
+@@ -8,16 +8,7 @@
+     'resize.cpp'
+ ]
+ 
+-py = import('python').find_installation()
+-vapoursynth_include_command = run_command(
+-    py,
+-    '-c',
+-    'import vapoursynth as vs; print(vs.get_include())',
+-    check: true,
+-)
+-vapoursynth_include = include_directories(vapoursynth_include_command.stdout().strip())
+-
+-deps = [dependency('zimg_patched')]
++deps = [dependency('zimg_patched'), dependency('vapoursynth')]
+ 
+ cxx = meson.get_compiler('cpp')
+ 
+@@ -26,9 +17,8 @@
+ 
+ shared_module('resize2', sources,
+     dependencies: deps,
+-    include_directories: [vapoursynth_include],
+     link_args: get_option('link-static') ? ['-static'] : [],
+     install: true,
+-    install_dir: py.get_install_dir(pure: false) / 'vapoursynth' / 'plugins',
++    install_dir: get_option('libdir') / 'vapoursynth',
+     gnu_symbol_visibility: 'hidden',
+ )
