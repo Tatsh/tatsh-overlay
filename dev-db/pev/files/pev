@@ -1,0 +1,26 @@
+#!/bin/sh
+# Open pev, or open a plan file in it through pev's import link.
+# Browsers will not run pev's module script from file://, so it is served on
+# loopback. The port is fixed because pev keeps saved plans in the
+# localStorage of that origin.
+port="${PEV_PORT:-5185}"
+up() {
+	python3 -c "import socket, sys; socket.create_connection(('127.0.0.1', int(sys.argv[1])), 1)" \
+		"${port}" 2>/dev/null
+}
+if ! up; then
+	setsid python3 -m http.server --bind 127.0.0.1 --directory /usr/share/pev "${port}" \
+		>/dev/null 2>&1 &
+	i=0
+	until up; do
+		i=$((i + 1))
+		[ "${i}" -gt 50 ] && { echo "pev: could not start a server on port ${port}" >&2; exit 1; }
+		sleep 0.1
+	done
+fi
+url="http://127.0.0.1:${port}/"
+if [ -n "$1" ]; then
+	plan=$(gzip -c "$1" | base64 | tr -d '\n' | tr '+/' '-_' | tr -d '=') || exit 1
+	url="${url}#/import?plan_gz=${plan}"
+fi
+exec xdg-open "${url}"
