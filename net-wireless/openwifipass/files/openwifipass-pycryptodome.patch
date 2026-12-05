@@ -1,0 +1,11 @@
+--- a/openwifipass/GrantorHandler.py
++++ b/openwifipass/GrantorHandler.py
+@@ -2,7 +2,7 @@
+ import logging
+ 
+ import hkdf
+-from Cryptodome.Cipher import ChaCha20_Poly1305
++from Crypto.Cipher import ChaCha20_Poly1305
+ from cryptography.hazmat.primitives.asymmetric import x25519
+ 
+ from .Keys import SessionKeys
