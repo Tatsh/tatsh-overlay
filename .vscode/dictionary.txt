@@ -1,6 +1,7 @@
 aacdec
 aatl
 aboood
+acabey
 acinclude
 aclocal
 actualbudget
@@ -35,6 +36,8 @@ allarches
 allenc
 alloca
 alsa
+alti
+altivec
 altserver
 altsign
 amiiboc
@@ -67,8 +70,10 @@ argn
 argparse
 armv
 arogozhnikov
+artifex
 asan
 asar
+asarfix
 asciidoctor
 asciinema
 asflags
@@ -95,9 +100,11 @@ audioop
 authlib
 authorware
 autoclean
+autoenv
 automagic
 automodule
 autotools
+autovenv
 avalonia
 avcodec
 avformat
@@ -117,6 +124,7 @@ bascom
 basepack
 baserom
 basetest
+bashcomp
 basiliskii
 bassa
 bassavah
@@ -130,6 +138,7 @@ beenje
 benjy
 bethington
 bfcodec
+bgreenwell
 bhaiksuki
 binarycookies
 binaryornot
@@ -155,6 +164,7 @@ blastem
 blis
 blocksruntime
 bluemsx
+bluepy
 bluez
 bmcfee
 bnes
@@ -179,6 +189,7 @@ bsearch
 bsnes
 btrfs
 btzy
+bucanero
 buginese
 buhid
 buildonly
@@ -198,6 +209,7 @@ caminandes
 canadianaboriginal
 capa
 carian
+casebeer
 catus
 cbuild
 ccbin
@@ -269,11 +281,13 @@ cmdpack
 cmocka
 cmrc
 cmsis
+cocagne
 cocotron
 codeberg
 codeclimate
 codegen
 codeman
+codespell
 codspeed
 coinhsl
 coleco
@@ -305,6 +319,7 @@ corefoundation
 corelibs
 coretls
 corlett's
+corna
 cowlib
 cpack
 cparser
@@ -317,6 +332,7 @@ cpython
 cramjam
 crashpad
 crashplan
+crccheck
 createdb
 createuser
 creds
@@ -333,6 +349,7 @@ cstring
 csvlens
 csvw
 ctest
+ctypes
 cuda
 cudaarchs
 cudahostcxx
@@ -408,6 +425,7 @@ ddynarmic
 deark
 deathkiller
 deband
+deblobbing
 deblocking
 debuginfod
 debugpy
@@ -444,6 +462,7 @@ dfilter
 dflac
 dflash
 dfmderainbow
+dfoster
 dfttest
 dggml
 dgit
@@ -547,6 +566,7 @@ dosym
 dotenv
 dother
 dotize
+dougn
 dounit
 dpackage
 dpir
@@ -691,10 +711,12 @@ exeinto
 exes
 existance
 exllamav
+exok
 exprtk
 extensionmanager
 extldflags
 extname
+extractps
 extradoc
 extruct
 exzap
@@ -736,6 +758,7 @@ fides
 filecaps
 filesdir
 filt
+findmy
 findname
 findpegtl
 fireweapon
@@ -745,21 +768,26 @@ flacted
 flakefinder
 flashplayer
 flavored
+fleep
 floathard
+florents
 flto
 fluidsynth
 fluxsmooth
 flycast
 flyinghead
 fmdb
+fmod
 fmpeg
 fmsx
 fmtconv
 fmtlib
 fmts
 fomit
+fontarchive
 fontconfig
 fontsdir
+fonttools
 forestix
 foresto
 formatron
@@ -823,6 +851,7 @@ geoip
 georgkrause
 geovis
 gerbilsoft
+getcwd
 getjar
 getjars
 gevent
@@ -844,6 +873,7 @@ gileshuang
 gister
 gitbundle
 gitdb
+gitlogue
 gitpython
 giwty
 glabels
@@ -888,6 +918,7 @@ greenpy
 greppable
 griffelib
 gron
+gryf
 gskit
 gtksourceview
 guessit
@@ -908,6 +939,7 @@ harrypm
 hatari
 hatran
 havsfunc
+hbldh
 hcli
 hdfs
 heimdal
@@ -918,8 +950,10 @@ hidraw
 higan
 hinterwaeldlers
 hiro
+hkdf
 hlsl
 hlslpp
+hmac
 hmong
 honor
 hotdir
@@ -939,6 +973,7 @@ hustcc
 hwinfo
 hwview
 hyperframe
+hyperupcall
 icecream
 ichunjo
 icudt
@@ -948,11 +983,13 @@ idapro
 idevice
 idna
 ifaddr
+ifeq
 ifndef
 ifup
 iges
 iinclude
 ijknabla
+iliazeus
 ilib
 imageio
 imaplib
@@ -973,6 +1010,7 @@ insinto
 instafail
 installdir
 installkernel
+instanceconnectcli
 instr
 integ
 intellivision
@@ -1003,6 +1041,7 @@ iousd
 ioxml
 ipadic
 ipadiff
+ipatool
 ipsw
 ipython
 ircama
@@ -1011,6 +1050,7 @@ iregex
 irix
 iroco
 irssi
+isatty
 isledecomp
 isodate
 isrc
@@ -1032,6 +1072,7 @@ javac
 javahelp
 jawah
 jazzband
+jbig
 jdeps
 jeepney
 jehna
@@ -1040,6 +1081,7 @@ jiaaro
 jieba
 jinja
 jinliu
+jitc
 jiter
 jkcoxson
 jkwill
@@ -1066,6 +1108,7 @@ kageru's
 kainctl
 kaitai
 kaithi
+kamilburda
 kanjitalk
 kateschema
 kayah
@@ -1136,7 +1179,9 @@ langdir
 lapack
 launchervar
 lbrotlidec
+lcms
 ldflags
+ldid
 ldlibs
 ldmakit
 ldpath
@@ -1201,6 +1246,7 @@ libfat
 libffms
 libfluidsynth
 libfluxsmooth
+libfmod
 libfmt
 libfmtconv
 libfoo
@@ -1213,6 +1259,7 @@ libgcrypt
 libgeneral
 libgfxd
 libggml
+libgit
 libgloss
 libglvnd
 libgodot
@@ -1229,7 +1276,9 @@ libidn
 libimob
 libimobiledevice
 libinfo
+libirecovery
 libjpeg
+libjq
 libkqueue
 liblancedb
 liblinkernsbypass
@@ -1365,6 +1414,7 @@ linters
 lintstagedrc
 lipo
 lisu
+litejq
 litellm
 liteon
 lith
@@ -1400,6 +1450,7 @@ lstdc
 luabridge
 luacov
 luajit
+lucide
 lunasvg
 lutro
 lvulkan
@@ -1424,7 +1475,10 @@ magnavox
 mahajani
 makeandplay
 makeopts
+makeps
+makerules
 malloc
+malmeloo
 mame
 manatools
 mandaic
@@ -1432,6 +1486,7 @@ mandiant
 maniuplate
 manpages
 manrajgrover
+mantech
 manylinux
 marat
 marchen
@@ -1458,6 +1513,7 @@ mbrt
 mdpdf
 mdstool
 mdutils
+meanalyzer
 mecab
 mecabrc
 mechacon
@@ -1467,6 +1523,7 @@ megadrive
 melonds
 membarrier
 memcpy
+memdump
 memkind
 memmove
 memset
@@ -1539,20 +1596,25 @@ mrlotfi
 msaa
 msdf
 msdfgen
+msftp
+msgfmt
 msgspec
 msiemens
 mslc
 msmoosh
 msplit
 msse
+mssh
 msvc
 mtune
 muety
 muffet
+mujs
 multani
 multilib
 multisample
 munt
+mupdf
 mupen
 murmurhash
 musdb
@@ -1683,6 +1745,7 @@ nvswitch
 nvswitchctl
 nxengine
 nycrc
+obfuscator
 objc
 objdump
 occivink
@@ -1712,9 +1775,11 @@ openal
 opencascade
 opencore
 opendirectory
+opendrop
 openexr
 openfortivpn
 opengles
+openjpeg
 openlara
 openmpt
 openocd
@@ -1723,6 +1788,7 @@ openpyxl
 openrc
 openvcl
 openvdb
+openwifipass
 openxr
 optfeature
 optflags
@@ -1758,6 +1824,7 @@ parrado
 passwordserver
 patchelf
 patchfile
+patchps
 pathlib
 pathspec
 pathstr
@@ -1775,6 +1842,7 @@ pdepend
 pdfminer
 pdfplumber
 pdqsort
+pearpc
 peds
 pefile
 pegtl
@@ -1799,6 +1867,7 @@ pidfile
 pietendo
 pihole
 pilrc
+pipcl
 pipewire
 pipewireasio
 pipx
@@ -1813,8 +1882,10 @@ pkgs
 pklite
 plac
 platformdirs
+platomav
 plocale
 plocales
+pltable
 plugdev
 pluggy
 plumeimpactor
@@ -1837,6 +1908,7 @@ postinst
 postrm
 poststop
 potator
+ppccfg
 pppps
 ppsspp
 prboom
@@ -1854,6 +1926,7 @@ procatpure
 procdump
 proces
 procps
+procursus
 profglue
 proglog
 programfileslinux
@@ -1892,6 +1965,7 @@ pychoco
 pycparser
 pycrashreport
 pycryptodome
+pycryptodomex
 pydantic
 pydbus
 pydub
@@ -1914,10 +1988,12 @@ pyjwt
 pykdebugparser
 pylancelot
 pylibyaml
+pylint
 pylzham
 pylzss
 pymatting
 pymobiledevice
+pymupdf
 pyobjc
 pyopencl
 pyopenjtalk
@@ -1941,6 +2017,7 @@ pyrescene
 pyserial
 pyside
 pysocks
+pysrp
 pytcp
 pytest
 pytest's
@@ -2059,6 +2136,7 @@ reshade
 resp
 respawn
 respx
+restringer
 retargetable
 retroachievements
 retroarch
@@ -2094,6 +2172,7 @@ rssh
 rstcheck
 rstfmt
 rtaudio
+rtlib
 rtmp
 rtti
 ruamel
@@ -2120,6 +2199,7 @@ scanny
 scei
 scenechange
 schalnat
+scharrer
 scikit
 scipy
 scires
@@ -2135,7 +2215,9 @@ scummvm
 sdist
 sdksrc
 seatools
+sebastianbiallas
 seccomp
+seemoo
 segfaults
 segno
 sekrit
@@ -2149,6 +2231,7 @@ setnchannels
 setpcap
 setproctitle
 setsampwidth
+setsid
 setuid
 setuptools
 sezanzeb
@@ -2171,6 +2254,7 @@ siac
 sideloading
 siedit
 sigsegv
+simeji
 simonlindholm
 simpleini
 simpletap
@@ -2225,6 +2309,7 @@ spimdisasm
 spir
 spirv
 splitdebug
+splitps
 splt
 spvr
 spvremapper
@@ -2243,6 +2328,7 @@ stadev
 starkits
 starlette
 starslayer
+startswith
 stashapp
 stashapp's
 stdc
@@ -2265,6 +2351,7 @@ sublicensable
 sublicenseable
 submitit
 subobject
+subpackages
 subslot
 suidsgid
 suntec
@@ -2299,6 +2386,7 @@ takri
 tasksh
 taskshell
 taskwarrior
+tatiyants
 tatsh
 tatsu
 tauri
@@ -2323,6 +2411,7 @@ testrun
 testrunner
 tetris
 texinfo
+textextract
 tgbdual
 thaana
 tham
@@ -2383,6 +2472,7 @@ trustme
 truststore
 tsan
 tscache
+tselai
 tsschecker
 ttconv
 tunables
@@ -2402,6 +2492,7 @@ udevadm
 udevdir
 udeveof
 udevof
+udevrulesdir
 udmabuf
 udojava
 udvare
@@ -2420,6 +2511,7 @@ undertheseanlp
 undici
 undmg
 unecm
+unhappychoice
 unice
 unicodecsv
 unidecode
@@ -2536,6 +2628,8 @@ wcurl
 wcwidth
 wdeclaration
 wdio
+webcrack
+webcrack's
 webdav
 webdriverio
 webengine
@@ -2596,6 +2690,7 @@ xebyte
 xemu
 xenos
 xenova
+xersa
 xexloaderwv
 xexp
 xext
@@ -2640,6 +2735,7 @@ zeldaret
 zenity
 zenkaku
 zenyd
+zeroconf
 zerofill
 zerokilo
 zeux
@@ -2662,6 +2758,7 @@ zulko
 zvbi
 zwave
 zwrap
+zxing
 zyan
 zycore
 zydis
