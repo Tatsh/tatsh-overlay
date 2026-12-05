@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<use>
+		<flag name="udev">Install udev rules for devices in Recovery and DFU modes</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">libimobiledevice/libirecovery</remote-id>
+	</upstream>
+</pkgmetadata>
