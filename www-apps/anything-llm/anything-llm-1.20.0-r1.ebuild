@@ -20,6 +20,7 @@ HOMEPAGE="https://anythingllm.com/ https://github.com/Mintplex-Labs/anything-llm
 SRC_URI="https://github.com/Mintplex-Labs/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-node_modules.tar.xz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${PN}-collector-${PV}-node_modules.tar.xz
+	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${PN}-frontend-${PV}-node_modules.tar.xz
 	${PRISMA_URI}/libquery_engine.so.node.gz -> prisma-5.3.1-libquery_engine.so.node.gz
 	${PRISMA_URI}/schema-engine.gz -> prisma-5.3.1-schema-engine.gz"
 LICENSE="0BSD Apache-2.0 BSD BSD-2 CC0-1.0 ISC MIT PSF-2 Unlicense WTFPL-2"
@@ -75,6 +76,10 @@ src_prepare() {
 		rm -r "${ort}"/{darwin,win32,linux/arm64} || die
 	done
 
+	# Do not bake the build environment into the web interface.
+	sed -e 's/"process.env": process.env/"process.env": { NODE_ENV: "production" }/' \
+		-i frontend/vite.config.js || die
+
 	# Node.js 25 removed buffer.SlowBuffer.
 	sed -e "s/require('buffer').SlowBuffer;/require('buffer').SlowBuffer || Buffer;/" \
 		-i server/node_modules/buffer-equal-constant-time/index.js || die
@@ -107,6 +112,13 @@ src_compile() {
 		PRISMA_SCHEMA_ENGINE_BINARY="${engines}/schema-engine-${PRISMA_PLATFORM}" \
 		edo node node_modules/prisma/build/index.js generate --schema=prisma/schema.prisma
 	popd >/dev/null || die
+
+	# The web interface, served by the server from server/public.
+	pushd frontend >/dev/null || die
+	edo node node_modules/vite/bin/vite.js build
+	edo node scripts/postbuild.js
+	popd >/dev/null || die
+	mv frontend/dist server/public || die
 }
 
 src_install() {
@@ -152,8 +164,7 @@ pkg_postinst() {
 	elog "Start the server and the document collector with"
 	elog "  systemctl enable --now ${PN}.service"
 	elog "They run as a dynamic user, keep their data in /var/lib/${PN} and listen on"
-	elog "http://127.0.0.1:3001 and 127.0.0.1:8888. Or run ${PN} and ${PN}-collector as"
-	elog "your own user (data in \${XDG_DATA_HOME}/${PN}, see STORAGE_DIR)."
-	elog "Settings are kept in the .env file of the storage folder. The web interface is"
-	elog "not included."
+	elog "127.0.0.1 only; the web interface is at http://127.0.0.1:3001/. Or run ${PN}"
+	elog "and ${PN}-collector as your own user (data in \${XDG_DATA_HOME}/${PN}, see"
+	elog "STORAGE_DIR). Settings are kept in the .env file of the storage folder."
 }
