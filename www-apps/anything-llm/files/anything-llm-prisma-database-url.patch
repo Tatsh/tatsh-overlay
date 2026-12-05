@@ -1,0 +1,13 @@
+diff --git a/server/prisma/schema.prisma b/server/prisma/schema.prisma
+index 65cfd6c..0fd7a59 100644
+--- a/server/prisma/schema.prisma
++++ b/server/prisma/schema.prisma
+@@ -12,7 +12,7 @@ generator client {
+ // }
+ datasource db {
+   provider = "sqlite"
+-  url      = "file:../storage/anythingllm.db"
++  url      = env("DATABASE_URL")
+ }
+ 
+ model api_keys {

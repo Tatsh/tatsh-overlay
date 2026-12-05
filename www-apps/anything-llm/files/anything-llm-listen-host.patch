@@ -1,0 +1,35 @@
+diff --git a/server/utils/boot/index.js b/server/utils/boot/index.js
+index fd6afe0..f0652ae 100644
+--- a/server/utils/boot/index.js
++++ b/server/utils/boot/index.js
+@@ -31,7 +31,7 @@ function bootSSL(app, port = 3001) {
+     const server = https.createServer(credentials, app);
+ 
+     server
+-      .listen(port, async () => {
++      .listen(port, process.env.SERVER_HOST || undefined, async () => {
+         await migrateWebBrowsingToDefault(); // must run before markOnboarded() so a fresh instance is not mistaken for an existing one.
+         await markOnboarded();
+         await setupTelemetry();
+@@ -65,7 +65,7 @@ function bootHTTP(app, port = 3001) {
+   if (!app) throw new Error('No "app" defined - crashing!');
+ 
+   app
+-    .listen(port, async () => {
++    .listen(port, process.env.SERVER_HOST || undefined, async () => {
+       await migrateWebBrowsingToDefault(); // must run before markOnboarded() so a fresh instance is not mistaken for an existing one.
+       await markOnboarded();
+       await setupTelemetry();
+diff --git a/collector/index.js b/collector/index.js
+index 8f2d701..b494597 100644
+--- a/collector/index.js
++++ b/collector/index.js
+@@ -223,7 +223,7 @@ app.all("*", function (_, response) {
+ });
+ 
+ app
+-  .listen(COLLECTOR_PORT, async () => {
++  .listen(COLLECTOR_PORT, process.env.COLLECTOR_HOST || "127.0.0.1", async () => {
+     await wipeCollectorStorage();
+     console.log(`Document processor app listening on port ${COLLECTOR_PORT}`);
+   })

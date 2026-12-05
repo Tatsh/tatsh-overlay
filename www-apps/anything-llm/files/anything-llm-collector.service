@@ -1,0 +1,17 @@
+[Unit]
+Description=AnythingLLM document collector
+Documentation=https://docs.anythingllm.com/
+After=network.target
+PartOf=anything-llm.service
+
+[Service]
+# Same user name as anything-llm.service, so both share the dynamic UID and the state directory.
+DynamicUser=yes
+User=anything-llm
+StateDirectory=anything-llm
+StateDirectoryMode=0750
+WorkingDirectory=%S/anything-llm
+Environment=HOME=%S/anything-llm STORAGE_DIR=%S/anything-llm
+Environment=COLLECTOR_HOST=127.0.0.1 COLLECTOR_PORT=8888
+ExecStart=/usr/bin/anything-llm-collector
+Restart=on-failure

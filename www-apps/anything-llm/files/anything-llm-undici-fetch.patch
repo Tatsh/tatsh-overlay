@@ -1,0 +1,51 @@
+--- a/server/utils/AiProviders/llmman/index.js
++++ b/server/utils/AiProviders/llmman/index.js
+@@ -200,7 +200,7 @@
+   static applyLlmmanFetch() {
+     try {
+       if (!("LLMMAN_RESPONSE_TIMEOUT" in process.env)) return fetch;
+-      const { Agent } = require("undici");
++      const { Agent, fetch: undiciFetch } = require("undici");
+       const moment = require("moment");
+       let timeout = process.env.LLMMAN_RESPONSE_TIMEOUT;
+ 
+@@ -213,7 +213,7 @@
+       } else timeout = Number(timeout);
+ 
+       const noTimeoutFetch = (input, init = {}) => {
+-        return fetch(input, {
++        return undiciFetch(input, {
+           ...init,
+           dispatcher: new Agent({ headersTimeout: timeout }),
+         });
+--- a/server/utils/AiProviders/ollama/index.js
++++ b/server/utils/AiProviders/ollama/index.js
+@@ -151,7 +151,7 @@
+   static applyOllamaFetch() {
+     try {
+       if (!("OLLAMA_RESPONSE_TIMEOUT" in process.env)) return fetch;
+-      const { Agent } = require("undici");
++      const { Agent, fetch: undiciFetch } = require("undici");
+       const moment = require("moment");
+       let timeout = process.env.OLLAMA_RESPONSE_TIMEOUT;
+ 
+@@ -164,7 +164,7 @@
+       } else timeout = Number(timeout);
+ 
+       const noTimeoutFetch = (input, init = {}) => {
+-        return fetch(input, {
++        return undiciFetch(input, {
+           ...init,
+           dispatcher: new Agent({ headersTimeout: timeout }),
+         });
+--- a/server/utils/collectorApi/index.js
++++ b/server/utils/collectorApi/index.js
+@@ -1,5 +1,7 @@
+ const { EncryptionManager } = require("../EncryptionManager");
+-const { Agent } = require("undici");
++// Use the fetch of the same undici as Agent: the fetch of Node.js (another
++// undici) rejects this Agent as a dispatcher.
++const { Agent, fetch } = require("undici");
+ 
+ /**
+  * @typedef {Object} CollectorOptions
