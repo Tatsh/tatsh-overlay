@@ -1,0 +1,70 @@
+--- a/flash-dump.py
++++ b/flash-dump.py
+@@ -122,6 +122,7 @@
+ """
+ 
+ import argparse
++import os
+ import textwrap
+ import logging
+ 
+@@ -162,7 +163,11 @@
+     parser.add_argument('-v', '--version', action='version', version='%(prog)s 0.5', help='Version')
+     args = parser.parse_args()
+ 
+-    if args.verbose:
++    # Sections are written to ./output/.
++    if args.extract:
++        os.makedirs('output', exist_ok=True)
++
++    if getattr(args, "verbose", False):
+         LOGGER.setLevel(logging.INFO)
+     if args.debug:
+         LOGGER.setLevel(logging.DEBUG)
+--- a/lib/bootloader.py
++++ b/lib/bootloader.py
+@@ -6,6 +6,7 @@
+ 
+ import Crypto.Cipher.ARC4 as RC4
+ 
++from lib import keys
+ from lib.common import *
+ from lib.nand import NANDSection
+ 
+@@ -240,7 +241,7 @@
+     def updateKey(self, salt=None):
+         if salt:
+             self.header.salt = salt
+-        self.key = hmac.new(Constants.SECRET_1BL, self.header.salt, sha).digest()[0:0x10]
++        self.key = hmac.new(keys.SECRET_1BL, self.header.salt, sha).digest()[0:0x10]
+ 
+     def zeropair(self):
+         # Can only zeropair once decrypted
+--- a/lib/image.py
++++ b/lib/image.py
+@@ -37,7 +37,8 @@
+     kernel = None
+     hv = None
+ 
+-    def getAvailableStructures(self):
++    @staticmethod
++    def getAvailableStructures():
+         # All variable members of this class that are not None
+         return {k: v for k, v in vars(Image).items() if
+                 not callable(getattr(Image, k)) and not k.startswith('__') and v is not None}
+@@ -59,6 +60,7 @@
+ 
+         if bl2header:
+             try:
++                image.seek(bl2header.offset, 0)
+                 Image.cb = CB(image.read(bl2header.length), bl2header)
+                 LOGGER.debug(bl2header)
+             except ValueError as e:
+--- a/lib/keys.py
++++ b/lib/keys.py
+@@ -0,0 +1,5 @@
++# Keys given on the command line (-c CPU key, -k 1BL key file). Upstream keeps
++# its own copy of this file out of the repository.
++CPUKEY = None
++# The well-known 1BL key, the default when no key file is given.
++SECRET_1BL = bytes.fromhex("DD88AD0C9ED669E7B56794FB68563EFA")
