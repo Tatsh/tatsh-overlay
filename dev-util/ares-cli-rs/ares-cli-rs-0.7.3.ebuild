@@ -1,0 +1,298 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="addr2line@0.24.2
+	adler2@2.0.0
+	aho-corasick@1.1.3
+	anstream@0.6.18
+	anstyle-parse@0.2.6
+	anstyle-query@1.1.2
+	anstyle-wincon@3.0.6
+	anstyle@1.0.10
+	ar@0.9.0
+	async-trait@0.1.83
+	atk-sys@0.18.0
+	atk@0.18.0
+	atomic-waker@1.1.2
+	autocfg@1.4.0
+	backtrace@0.3.74
+	bitflags@1.3.2
+	bitflags@2.10.0
+	block-buffer@0.10.4
+	bstr@1.13.0
+	bumpalo@3.16.0
+	bytes@1.8.0
+	cairo-rs@0.18.5
+	cairo-rs@0.22.11
+	cairo-sys-rs@0.18.2
+	cairo-sys-rs@0.22.9
+	cc@1.1.37
+	cfg-expr@0.15.8
+	cfg-expr@0.20.11
+	cfg-if@1.0.4
+	cfg_aliases@0.2.2
+	clap@4.5.20
+	clap_builder@4.5.20
+	clap_derive@4.5.18
+	clap_lex@0.7.2
+	clipboard-win@5.4.1
+	colorchoice@1.0.3
+	console@0.15.8
+	convert_case@0.10.0
+	cpufeatures@0.2.14
+	crc32fast@1.4.2
+	crossbeam-channel@0.5.15
+	crossbeam-utils@0.8.20
+	crossterm@0.29.0
+	crossterm_winapi@0.9.1
+	crypto-common@0.1.6
+	derive_more-impl@2.1.1
+	derive_more@2.1.1
+	digest@0.10.7
+	document-features@0.2.12
+	elf@0.8.0
+	embed-manifest@1.5.0
+	encode_unicode@0.3.6
+	equivalent@1.0.1
+	errno@0.3.14
+	error-code@3.3.2
+	field-offset@0.3.6
+	filetime@0.2.25
+	flate2@1.1.8
+	fnv@1.0.7
+	form_urlencoded@1.2.1
+	futures-channel@0.3.31
+	futures-core@0.3.31
+	futures-executor@0.3.31
+	futures-io@0.3.31
+	futures-macro@0.3.31
+	futures-sink@0.3.31
+	futures-task@0.3.31
+	futures-util@0.3.31
+	futures@0.3.31
+	gdk-pixbuf-sys@0.18.0
+	gdk-pixbuf-sys@0.22.9
+	gdk-pixbuf@0.18.5
+	gdk-pixbuf@0.22.11
+	gdk-sys@0.18.0
+	gdk4-sys@0.11.5
+	gdk4@0.11.5
+	gdk@0.18.0
+	generic-array@0.14.7
+	gimli@0.31.1
+	gio-sys@0.18.1
+	gio-sys@0.22.11
+	gio@0.18.4
+	gio@0.22.11
+	glib-macros@0.18.5
+	glib-macros@0.22.11
+	glib-sys@0.18.1
+	glib-sys@0.22.11
+	glib@0.18.5
+	glib@0.22.11
+	gobject-sys@0.18.0
+	gobject-sys@0.22.9
+	graphene-rs@0.22.8
+	graphene-sys@0.22.9
+	gsk4-sys@0.11.5
+	gsk4@0.11.5
+	gtk-sys@0.18.0
+	gtk3-macros@0.18.0
+	gtk4-macros@0.11.5
+	gtk4-sys@0.11.5
+	gtk4@0.11.5
+	gtk@0.18.2
+	h2@0.4.6
+	hashbrown@0.17.1
+	heck@0.4.1
+	heck@0.5.0
+	hermit-abi@0.3.9
+	hex@0.4.3
+	http-body-util@0.1.2
+	http-body@1.0.1
+	http@1.1.0
+	httparse@1.10.1
+	httpdate@1.0.3
+	httptest@0.16.4
+	hyper-util@0.1.10
+	hyper@1.5.0
+	indexmap@2.14.2
+	indicatif@0.17.8
+	instant@0.1.13
+	is_terminal_polyfill@1.70.1
+	itoa@1.0.11
+	js-sys@0.3.72
+	lazy_static@1.5.0
+	libc@0.2.180
+	libm@0.1.4
+	libredox@0.1.3
+	libssh-rs-sys@0.2.8
+	libssh-rs@0.3.8
+	libz-sys@1.1.20
+	linux-raw-sys@0.11.0
+	linux-raw-sys@0.4.14
+	litrs@1.0.0
+	lock_api@0.4.12
+	log@0.4.29
+	memchr@2.8.3
+	memoffset@0.9.1
+	miniz_oxide@0.8.9
+	mio@1.0.2
+	native-windows-derive@1.0.5
+	native-windows-gui@1.0.13
+	newline-converter@0.2.2
+	nix@0.29.0
+	num-traits@0.2.19
+	number_prefix@0.4.0
+	object@0.36.5
+	once_cell@1.20.2
+	openssl-src@300.4.0+3.4.0
+	openssl-sys@0.9.117
+	pango-sys@0.18.0
+	pango-sys@0.22.11
+	pango@0.18.3
+	pango@0.22.9
+	parking_lot@0.12.3
+	parking_lot_core@0.9.10
+	path-slash@0.2.1
+	pathdiff@0.2.3
+	percent-encoding@2.3.1
+	pin-project-lite@0.2.15
+	pin-utils@0.1.0
+	pkg-config@0.3.34
+	plotters-backend@0.3.7
+	plotters@0.3.7
+	portable-atomic@1.9.0
+	proc-macro-crate@0.1.5
+	proc-macro-crate@1.3.1
+	proc-macro-crate@2.0.2
+	proc-macro-crate@3.5.0
+	proc-macro-error-attr@1.0.4
+	proc-macro-error@1.0.4
+	proc-macro2@1.0.107
+	quote@1.0.37
+	redox_syscall@0.5.7
+	regex-automata@0.4.8
+	regex-syntax@0.8.5
+	regex@1.11.1
+	rustc-demangle@0.1.24
+	rustc_version@0.4.1
+	rustix@0.38.39
+	rustix@1.1.3
+	rustyline@15.0.0
+	ryu@1.0.18
+	same-file@1.0.6
+	scopeguard@1.2.0
+	semver@1.0.23
+	serde@1.0.229
+	serde_core@1.0.229
+	serde_derive@1.0.229
+	serde_json@1.0.132
+	serde_spanned@0.6.8
+	serde_spanned@1.1.3
+	serde_urlencoded@0.7.1
+	sha256@1.5.0
+	sha2@0.10.8
+	shlex@1.3.0
+	signal-hook-mio@0.2.4
+	signal-hook-registry@1.4.2
+	signal-hook@0.3.17
+	simd-adler32@0.3.8
+	slab@0.4.9
+	smallvec@1.16.5
+	snailquote@0.3.1
+	socket2@0.5.7
+	stretch@0.3.2
+	strsim@0.11.1
+	syn@1.0.109
+	syn@2.0.87
+	syn@3.0.3
+	system-deps@6.2.2
+	system-deps@9.0.1
+	tar@0.4.44
+	target-lexicon@0.12.16
+	target-lexicon@0.13.5
+	thiserror-impl@1.0.69
+	thiserror@1.0.69
+	tokio-macros@2.4.0
+	tokio-util@0.7.12
+	tokio@1.41.1
+	toml@0.5.11
+	toml@0.8.2
+	toml@1.2.1+spec-1.1.0
+	toml_datetime@0.6.3
+	toml_datetime@1.1.3+spec-1.1.0
+	toml_edit@0.19.15
+	toml_edit@0.20.2
+	toml_edit@0.25.19+spec-1.1.0
+	toml_parser@1.1.5+spec-1.1.0
+	toml_writer@1.2.0+spec-1.1.0
+	tracing-core@0.1.32
+	tracing@0.1.40
+	typenum@1.17.0
+	unicode-ident@1.0.13
+	unicode-segmentation@1.12.0
+	unicode-width@0.1.14
+	unicode-width@0.2.2
+	unicode_categories@0.1.1
+	utf8parse@0.2.2
+	vcpkg@0.2.15
+	version-compare@0.2.0
+	version_check@0.9.5
+	walkdir@2.5.0
+	wasi@0.11.0+wasi-snapshot-preview1
+	wasm-bindgen-backend@0.2.95
+	wasm-bindgen-macro-support@0.2.95
+	wasm-bindgen-macro@0.2.95
+	wasm-bindgen-shared@0.2.95
+	wasm-bindgen@0.2.95
+	web-sys@0.3.72
+	winapi-build@0.1.1
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.9
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	winapi@0.3.9
+	windows-sys@0.52.0
+	windows-sys@0.59.0
+	windows-targets@0.52.6
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.52.6
+	winnow@0.5.40
+	winnow@1.0.5
+	xattr@1.3.1"
+
+inherit cargo
+
+DESCRIPTION="Command line tools for webOS development (ares-* CLI)"
+HOMEPAGE="https://github.com/webosbrew/ares-cli-rs"
+SRC_URI="https://github.com/webosbrew/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
+	${CARGO_CRATE_URIS}"
+
+LICENSE="Apache-2.0"
+# Dependent crate licenses
+LICENSE+=" 0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD BSD-2 Boost-1.0 ISC MIT MPL-2.0 Unicode-3.0 Unicode-DFS-2016 Unlicense ZLIB"
+SLOT="0"
+KEYWORDS="~amd64"
+
+DEPEND="net-libs/libssh"
+RDEPEND="${DEPEND}"
+
+QA_FLAGS_IGNORED="usr/bin/ares-.*"
+
+src_install() {
+	# Virtual workspace manifest: cargo_src_install's `cargo install --path .`
+	# fails, so install the built per-member ares-* binaries directly.
+	local f
+	for f in target/release/ares-*; do
+		[[ -f ${f} && -x ${f} ]] && dobin "${f}"
+	done
+	dodoc README.md
+}
