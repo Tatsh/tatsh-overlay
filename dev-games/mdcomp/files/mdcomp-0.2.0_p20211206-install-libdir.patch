@@ -1,0 +1,16 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] Install libraries into CMAKE_INSTALL_LIBDIR
+
+GNUInstallDirs is already included, but the library install destination is
+hardcoded to "lib", which breaks on multilib systems whose native libdir is
+lib64. Use ${CMAKE_INSTALL_LIBDIR}.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -435,7 +435,7 @@
+     LIBRARY
+         COMPONENT Libraries
+-        DESTINATION lib
++        DESTINATION ${CMAKE_INSTALL_LIBDIR}
+         NAMELINK_COMPONENT Development
+     RUNTIME
+         COMPONENT Tools
