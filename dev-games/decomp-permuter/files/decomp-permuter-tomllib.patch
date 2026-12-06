@@ -1,0 +1,91 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] use stdlib tomllib / tomli_w instead of the dead toml package
+
+The 'toml' PyPI package is unmaintained and dropped by many distros. Read
+TOML with the standard library's tomllib and write it with tomli_w.
+--- a/src/helpers.py
++++ b/src/helpers.py
+@@ -1,5 +1,5 @@
+ import os
+-import toml
++import tomllib
+ from pathlib import Path
+ import typing
+ from typing import List, Mapping, NoReturn, Optional, Type, TypeVar, Dict, cast
+@@ -46,7 +46,7 @@
+ def get_default_randomization_weights(compiler_type: str) -> Mapping[str, float]:
+     default_weights_file = Path(__file__).parent.parent / "default_weights.toml"
+     with open(default_weights_file) as f:
+-        obj: Mapping[str, object] = toml.load(f)
++        obj: Mapping[str, object] = tomllib.loads(f.read())
+ 
+         base_weights = json_dict(json_prop(obj, "base", dict, {}), float)
+ 
+@@ -65,7 +65,7 @@
+ def get_settings(dir: str) -> Mapping[str, object]:
+     try:
+         with open(os.path.join(dir, "settings.toml")) as f:
+-            return toml.load(f)
++            return tomllib.loads(f.read())
+     except FileNotFoundError:
+         return {}
+ 
+--- a/import.py
++++ b/import.py
+@@ -11,7 +11,7 @@
+ import shutil
+ import subprocess
+ import sys
+-import toml
++import tomllib
+ import fnmatch
+ from typing import (
+     Callable,
+@@ -921,7 +921,7 @@
+     if args.settings_file:
+         if os.path.exists(args.settings_file):
+             with open(args.settings_file) as f:
+-                settings = toml.load(f)
++                settings = tomllib.loads(f.read())
+         else:
+             print("Can't find settings file!", file=sys.stderr)
+             sys.exit(1)
+@@ -930,7 +930,7 @@
+             filename = os.path.join(root_dir, filename)
+             if os.path.exists(filename):
+                 with open(filename) as f:
+-                    settings = toml.load(f)
++                    settings = tomllib.loads(f.read())
+                 break
+ 
+     def get_setting(key: str) -> Optional[str]:
+--- a/src/net/core.py
++++ b/src/net/core.py
+@@ -5,7 +5,8 @@
+ import socket
+ import struct
+ import sys
+-import toml
++import tomllib
++import tomli_w
+ from typing import BinaryIO, Dict, Mapping, Optional, Type, TypeVar, Union, List, cast
+ 
+ from nacl.encoding import HexEncoder
+@@ -113,7 +114,7 @@
+     config = Config()
+     try:
+         with open(CONFIG_FILENAME) as f:
+-            obj = toml.load(f)
++            obj = tomllib.loads(f.read())
+ 
+         def read(key: str, t: Type[T]) -> Optional[T]:
+             ret = obj.get(key)
+@@ -156,7 +157,7 @@
+         write("secret_key", key_hex.decode("utf-8"))
+ 
+     with open(CONFIG_FILENAME, "w") as f:
+-        toml.dump(obj, f)
++        f.write(tomli_w.dumps(obj))
+ 
+ 
+ def file_read_max(inf: BinaryIO, n: int) -> bytes:
