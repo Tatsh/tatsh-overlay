@@ -1,0 +1,14 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] CMakeLists: add cmake_minimum_required
+
+CMake 3.20+ warns and CMake 4 errors out when the top-level CMakeLists.txt
+has no cmake_minimum_required() command. Add one so the project configures
+on modern CMake.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,3 +1,5 @@
++cmake_minimum_required(VERSION 3.5)
++
+ # The name of our project is "HELLO".  CMakeLists files in this project can
+ # refer to the root source directory of the project as ${HELLO_SOURCE_DIR} and
+ # to the root binary directory of the project as ${HELLO_BINARY_DIR}.

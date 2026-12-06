@@ -1,0 +1,30 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] Install the shared library into the GNUInstallDirs libdir
+
+Hardcoding "lib" installs libfriidump.so into /usr/lib on multilib systems
+whose native libdir is lib64, which fails multilib-strict checks. Use
+GNUInstallDirs so the library lands in the correct ${CMAKE_INSTALL_LIBDIR}.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -3,6 +3,8 @@ cmake_minimum_required(VERSION 3.5)
+ # to the root binary directory of the project as ${HELLO_BINARY_DIR}.
+ project (FriiDump)
+ 
++include (GNUInstallDirs)
++
+ if (MSVC)
+     # msvc2005 deprecated warnings
+     add_definitions (-D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE)
+--- a/libfriidump/CMakeLists.txt
++++ b/libfriidump/CMakeLists.txt
+@@ -97,8 +97,8 @@ else (WIN32)
+ 	if (libfriidump_type STREQUAL "SHARED")
+ 		install (
+ 			TARGETS friidumplib
+-			LIBRARY DESTINATION lib
+-			ARCHIVE DESTINATION lib/static
++			LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
++			ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/static
+ 		)
+ 	endif (libfriidump_type STREQUAL "SHARED")
+ endif (WIN32)
