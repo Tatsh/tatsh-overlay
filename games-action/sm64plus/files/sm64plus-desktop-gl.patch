@@ -1,0 +1,20 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] gfx_opengl: include desktop GL header on Linux
+
+On Linux the renderer calls desktop-OpenGL symbols (glBlitFramebuffer,
+glRenderbufferStorageMultisample, GL_MULTISAMPLE, GL_DEPTH_COMPONENT24,
+GL_READ_FRAMEBUFFER, GL_DRAW_FRAMEBUFFER) and the Makefile links -lGL, but the
+GLES2 header <SDL2/SDL_opengles2.h> is included, which only declares the *_NV
+extension variants of these. Modern GL headers no longer paper over the
+difference, so the build fails with "undeclared" errors. Include the desktop GL
+header instead, matching the link libraries.
+--- a/src/pc/gfx/gfx_opengl.c
++++ b/src/pc/gfx/gfx_opengl.c
+@@ -26,7 +26,7 @@
+ #endif
+ #define GL_GLEXT_PROTOTYPES 1
+ #ifndef TARGET_MACOS
+-#include <SDL2/SDL_opengles2.h>
++#include <SDL2/SDL_opengl.h>
+ #endif
+ #endif

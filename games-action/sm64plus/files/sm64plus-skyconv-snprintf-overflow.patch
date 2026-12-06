@@ -1,0 +1,20 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] skyconv: fix snprintf size in write_tiles
+
+In write_tiles() the destination pointer is offset into a PATH_MAX buffer
+(filename = buffer + dirLength), so only PATH_MAX - dirLength bytes remain, but
+PATH_MAX was passed as the size limit. With _FORTIFY_SOURCE (default on many
+toolchains) __builtin_object_size proves the limit exceeds the object and the
+program aborts with "*** buffer overflow detected ***". Pass the real remaining
+size.
+--- a/tools/skyconv.c
++++ b/tools/skyconv.c
+@@ -252,7 +252,7 @@ void write_tiles() {
+     for (int i = 0; i < props.numRows * props.numCols; i++) {
+         if (!tiles[i].useless) {
+             *filename = 0;
+-            snprintf(filename, PATH_MAX, ".%d.rgba16.png", tiles[i].pos);
++            snprintf(filename, PATH_MAX - dirLength, ".%d.rgba16.png", tiles[i].pos);
+             rgba2png(buffer, tiles[i].px, props.tileWidth, props.tileHeight);
+         }
+     }
