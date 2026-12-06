@@ -1,0 +1,22 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] os_util: drop platform.linux_distribution (removed in Py3.8)
+
+platform.linux_distribution() was deprecated in Python 3.5 and removed in 3.8,
+so importing os_util (and therefore almost the whole backend) raises
+AttributeError on any modern Python. The value is only used for a debug log
+line. Use platform.freedesktop_os_release() (Python 3.10+) and fall back to an
+empty string when no os-release file is present.
+--- a/src/server/util/os_util.py
++++ b/src/server/util/os_util.py
+@@ -6,7 +6,10 @@ class OsUtil:
+     platform = os.name
+     name = _platform.system()
+     release = _platform.release()
+-    distro = _platform.linux_distribution()
++    try:
++        distro = _platform.freedesktop_os_release().get("PRETTY_NAME", "")
++    except (OSError, AttributeError):
++        distro = ""
+
+     def __init__(self):
+         pass
