@@ -1,0 +1,18 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] build with -std=gnu99 so POSIX functions are visible
+
+-std=c99 defines __STRICT_ANSI__, which hides POSIX/BSD functions such as
+fileno() and strdup() in glibc headers. GCC 14+ turns the resulting implicit
+declarations into hard errors (and strdup implicitly returning int truncates
+the pointer on LP64). The GNU C99 dialect exposes these while keeping the same
+language standard.
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ cmake_minimum_required(VERSION 2.8)
+ project(SDLPoP)
+
+-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -std=c99")
++set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -std=gnu99")
+
+ # have CMake output binaries to the directory that contains the source files
