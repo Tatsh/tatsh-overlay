@@ -1,0 +1,33 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] xoptions: use QRegularExpression (QRegExp removed in Qt6)
+
+QRegExp was removed from Qt6 core (it now lives in the Qt5Compat module).
+xoptions.cpp used it unconditionally for a trivial "ends with /usr/local/bin"
+check; port it to QRegularExpression, which is part of QtCore.
+--- a/XOptions/xoptions.cpp
++++ b/XOptions/xoptions.cpp
+@@ -19,6 +19,7 @@
+  * SOFTWARE.
+  */
+ #include "xoptions.h"
++#include <QRegularExpression>
+
+ XOptions::XOptions(QObject *pParent) : QObject(pParent)
+ {
+@@ -1319,7 +1320,7 @@
+     if( (sApplicationDirPath=="/bin")||
+         (sApplicationDirPath=="/usr/bin")||
+         (sApplicationDirPath=="/usr/local/bin")||
+-        (sApplicationDirPath.contains(QRegExp("/usr/local/bin$")))||
++        (sApplicationDirPath.contains(QRegularExpression("/usr/local/bin$")))||
+         isAppImage())
+     {
+         bResult=true;
+@@ -1351,7 +1352,7 @@
+ #elif defined(Q_OS_LINUX)
+     if(g_bIsNative)
+     {
+-        if(sApplicationDirPath.contains(QRegExp("/usr/local/bin$")))
++        if(sApplicationDirPath.contains(QRegularExpression("/usr/local/bin$")))
+         {
+             QString sPrefix=sApplicationDirPath.section("/usr/local/bin",0,0);
