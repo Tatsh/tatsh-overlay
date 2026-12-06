@@ -1,0 +1,20 @@
+From: Andrew Udvare <audvare@gmail.com>
+Subject: [PATCH] range: rebind allocator to the map value_type (C++17)
+
+rangecollection declared std::map with Allocator = std::allocator<Key>, whose
+value_type (Key) differs from the map's value_type (pair<const Key,
+Valueholder>). C++17 libstdc++ static_asserts that these match, so the build
+fails. The author already intended a rebind (see the commented line) but
+std::allocator::rebind is gone; use std::allocator_traits::rebind_alloc.
+--- a/range.hh
++++ b/range.hh
+@@ -43,8 +43,7 @@ template<typename Key, typename Valueholder, typename Allocator = std::allocator
+ class rangecollection
+ {
+     typedef std::map<Key, Valueholder, std::less<Key>,
+-      //typename Allocator::template rebind<std::pair<const Key, Valueholder> >::other
+-                                                       Allocator
++      typename std::allocator_traits<Allocator>::template rebind_alloc<std::pair<const Key, Valueholder> >
+                     > Cont;
+     Cont data;
+ public:
