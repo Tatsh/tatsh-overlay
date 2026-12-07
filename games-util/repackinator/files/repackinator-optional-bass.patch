@@ -1,0 +1,31 @@
+--- a/Repackinator/Controls/CracktroControl.cs
++++ b/Repackinator/Controls/CracktroControl.cs
+@@ -195,7 +195,16 @@
+ 
+         private void PlayAudio()
+         {
+-            Bass.Init();
++            // BASS is a separate, proprietary library; without it the
++            // cracktro still runs, just silently.
++            try
++            {
++                Bass.Init();
++            }
++            catch (DllNotFoundException)
++            {
++                return;
++            }
+             var musicData = ResourceLoader.GetEmbeddedResourceBytes("Stuart Wilson - Not Another Comic Bakery Remix.mp3", typeof(Repackinator.UI.Program).GetTypeInfo().Assembly);
+             mPlayBackHandle = Bass.CreateStream(musicData, 0, musicData.Length, BassFlags.Default | BassFlags.Loop);
+             Bass.ChannelPlay(mPlayBackHandle);
+@@ -206,6 +215,10 @@
+ 
+         private void StopAudio()
+         {
++            if (mSignalProvider == null)
++            {
++                return;
++            }
+             Bass.StreamFree(mPlayBackHandle);
+             Bass.Free();
+         }
