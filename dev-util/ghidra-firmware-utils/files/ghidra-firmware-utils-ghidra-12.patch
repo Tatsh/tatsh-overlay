@@ -1,0 +1,22 @@
+--- a/src/main/java/firmware/cbfs/CBFSFileSystem.java
++++ b/src/main/java/firmware/cbfs/CBFSFileSystem.java
+@@ -54,7 +54,7 @@
+ 		monitor.setMessage("Mounting CBFS");
+ 		// Read each CBFS file.
+ 		while (reader.length() - reader.getPointerIndex() > 0) {
+-			monitor.checkCanceled();
++			monitor.checkCancelled();
+ 			monitor.setProgress(reader.getPointerIndex());
+ 
+ 			CBFSFile cbfsFile = new CBFSFile(reader);
+--- a/src/main/java/firmware/uefi_fv/UEFIFirmwareVolumeHeader.java
++++ b/src/main/java/firmware/uefi_fv/UEFIFirmwareVolumeHeader.java
+@@ -104,7 +104,7 @@
+ 		long eofPos = provider.length() - UEFIFirmwareVolumeConstants.UEFI_FV_SIGNATURE_LEN;
+ 		long signaturePosition;
+ 		while ((signaturePosition = reader.getPointerIndex()) < eofPos) {
+-			monitor.checkCanceled();
++			monitor.checkCancelled();
+ 			monitor.setProgress(signaturePosition);
+ 
+ 			int signature = reader.readNextInt();
