@@ -332,9 +332,20 @@ _ghidra-extension_build_module() {
 		JAVA_HOME="$(java-config -O)" || die
 		mkdir -p "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_STATE_HOME}" || die
 
+		# Ghidra's own modules ship their help inside their jars. A module's
+		# TOC_Source.xml may hang its entries off theirs (<tocref id="Appendix">
+		# is Base's), so pass them as dependency help, as Ghidra's Gradle build
+		# does, or GHelpBuilder reports the reference as missing.
+		local dep_help=() jar
+		while IFS= read -r -d '' jar; do
+			unzip -l "${jar}" help/TOC_Source.xml &>/dev/null && dep_help+=( "${jar}" )
+		done < <(find "${ESYSROOT}${GHIDRA_HOME}/Ghidra" -path '*/lib/*.jar' \
+			-not -path '*/Extensions/*' -print0)
+
 		# Generates the help set, map and table of contents.
 		edo java -cp "${classpath}" help.GHelpBuilder \
-			-n "${GHIDRA_EXT_NAME}" -o "${classes}/help" src/main/help/help
+			-n "${GHIDRA_EXT_NAME}" -o "${classes}/help" \
+			-hp "$(IFS=:; echo "${dep_help[*]}")" src/main/help/help
 		cp -r src/main/help/help/. "${classes}/help" || die
 
 		# The full-text search index, which GHelpBuilder does not produce.
