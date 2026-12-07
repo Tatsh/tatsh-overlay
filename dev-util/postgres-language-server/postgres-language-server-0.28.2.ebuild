@@ -1,0 +1,582 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="
+	addr2line@0.25.1
+	adler2@2.0.1
+	ahash@0.8.12
+	aho-corasick@1.1.4
+	allocator-api2@0.2.21
+	anes@0.1.6
+	anstream@0.6.21
+	anstyle-parse@0.2.7
+	anstyle-query@1.1.5
+	anstyle-wincon@3.0.11
+	anstyle@1.0.13
+	anyhow@1.0.101
+	arrayref@0.3.9
+	arrayvec@0.5.2
+	assert_cmd@2.1.2
+	async-channel@1.9.0
+	async-channel@2.5.0
+	async-executor@1.13.3
+	async-global-executor@2.4.1
+	async-io@1.13.0
+	async-io@2.6.0
+	async-lock@2.8.0
+	async-lock@3.4.2
+	async-std@1.13.2
+	async-task@4.7.1
+	async-trait@0.1.89
+	atoi@2.0.0
+	atomic-waker@1.1.2
+	auto_impl@1.3.0
+	autocfg@1.5.0
+	backtrace@0.3.76
+	base64@0.13.1
+	base64@0.22.1
+	base64ct@1.8.3
+	beef@0.5.2
+	bindgen@0.72.1
+	bitflags@1.3.2
+	bitflags@2.10.0
+	blake2b_simd@0.5.11
+	block-buffer@0.10.4
+	blocking@1.6.2
+	bpaf@0.9.23
+	bpaf_derive@0.5.23
+	bstr@1.12.1
+	bumpalo@3.19.1
+	byteorder@1.5.0
+	bytes@1.11.1
+	camino@1.2.2
+	cast@0.3.0
+	cc@1.2.55
+	cexpr@0.6.0
+	cfg-if@1.0.4
+	chrono@0.4.43
+	ciborium-io@0.2.2
+	ciborium-ll@0.2.2
+	ciborium@0.2.2
+	clang-sys@1.8.1
+	clap@4.5.57
+	clap_builder@4.5.57
+	clap_derive@4.5.55
+	clap_lex@0.7.7
+	clippy@0.0.302
+	colorchoice@1.0.4
+	concurrent-queue@2.5.0
+	console@0.15.11
+	const-oid@0.9.6
+	constant_time_eq@0.1.5
+	convert_case@0.6.0
+	cpufeatures@0.2.17
+	crc-catalog@2.4.0
+	crc32fast@1.5.0
+	crc@3.4.0
+	criterion-plot@0.5.0
+	criterion@0.5.1
+	crossbeam-channel@0.5.15
+	crossbeam-deque@0.8.6
+	crossbeam-epoch@0.9.18
+	crossbeam-queue@0.3.12
+	crossbeam-utils@0.8.21
+	crossbeam@0.8.4
+	crunchy@0.2.4
+	crypto-common@0.1.7
+	dashmap@5.5.3
+	dashmap@6.1.0
+	der@0.7.10
+	deranged@0.5.5
+	difflib@0.4.0
+	digest@0.10.7
+	dir-test-macros@0.4.1
+	dir-test@0.4.1
+	directories@5.0.1
+	dirs-sys@0.4.1
+	dirs@1.0.5
+	displaydoc@0.2.5
+	dotenv@0.15.0
+	dotenvy@0.15.7
+	dunce@1.0.5
+	dyn-clone@1.0.20
+	easy-parallel@3.3.1
+	either@1.15.0
+	encode_unicode@1.0.0
+	enumflags2@0.7.12
+	enumflags2_derive@0.7.12
+	env_filter@0.1.4
+	env_logger@0.11.8
+	equivalent@1.0.2
+	errno@0.3.14
+	etcetera@0.8.0
+	event-listener-strategy@0.5.4
+	event-listener@2.5.3
+	event-listener@5.4.1
+	fastrand@1.9.0
+	fastrand@2.3.0
+	find-msvc-tools@0.1.9
+	fixedbitset@0.5.7
+	flate2@1.1.9
+	fluent-uri@0.1.4
+	flume@0.11.1
+	fnv@1.0.7
+	foldhash@0.1.5
+	foldhash@0.2.0
+	form_urlencoded@1.2.2
+	fs_extra@1.3.0
+	futures-channel@0.3.31
+	futures-core@0.3.31
+	futures-executor@0.3.31
+	futures-intrusive@0.5.0
+	futures-io@0.3.31
+	futures-lite@1.13.0
+	futures-lite@2.6.1
+	futures-macro@0.3.31
+	futures-sink@0.3.31
+	futures-task@0.3.31
+	futures-util@0.3.31
+	futures@0.3.31
+	fuzzy-matcher@0.3.7
+	generic-array@0.14.7
+	gethostname@0.2.3
+	getopts@0.2.24
+	getrandom@0.1.16
+	getrandom@0.2.17
+	getrandom@0.3.4
+	getrandom@0.4.1
+	gimli@0.32.3
+	glob@0.3.3
+	globset@0.4.18
+	globwalk@0.9.1
+	gloo-timers@0.3.0
+	half@2.7.1
+	hashbrown@0.12.3
+	hashbrown@0.14.5
+	hashbrown@0.15.5
+	hashbrown@0.16.1
+	hashlink@0.10.0
+	hdrhistogram@7.5.4
+	heck@0.5.0
+	hermit-abi@0.3.9
+	hermit-abi@0.5.2
+	hex@0.4.3
+	hkdf@0.12.4
+	hmac@0.12.1
+	home@0.5.12
+	httparse@1.10.1
+	humansize@2.1.3
+	icu_collections@2.1.1
+	icu_locale_core@2.1.1
+	icu_normalizer@2.1.1
+	icu_normalizer_data@2.1.1
+	icu_properties@2.1.2
+	icu_properties_data@2.1.2
+	icu_provider@2.1.1
+	id-arena@2.3.0
+	idna@1.1.0
+	idna_adapter@1.2.1
+	ignore@0.4.25
+	indexmap@1.9.3
+	indexmap@2.13.0
+	insta@1.46.3
+	instant@0.1.13
+	io-lifetimes@1.0.11
+	is-terminal@0.4.17
+	is_ci@1.2.0
+	is_terminal_polyfill@1.70.2
+	itertools@0.10.5
+	itertools@0.13.0
+	itertools@0.14.0
+	itoa@1.0.17
+	js-sys@0.3.85
+	json-strip-comments@1.0.4
+	json-strip-comments@3.1.0
+	kv-log-macro@1.0.7
+	lazy_static@1.5.0
+	leb128fmt@0.1.0
+	libc@0.2.181
+	libloading@0.8.9
+	libm@0.2.16
+	libmimalloc-sys@0.1.44
+	libredox@0.1.12
+	libsqlite3-sys@0.30.1
+	linux-raw-sys@0.11.0
+	linux-raw-sys@0.3.8
+	linux-raw-sys@0.4.15
+	litemap@0.8.1
+	lock_api@0.4.14
+	log@0.4.29
+	logos-codegen@0.15.1
+	logos-derive@0.15.1
+	logos@0.15.1
+	lru@0.16.4
+	lsp-types@0.94.1
+	lsp-types@0.97.0
+	matchers@0.2.0
+	md-5@0.10.6
+	memchr@2.8.0
+	miette-derive@7.6.0
+	miette@7.6.0
+	mimalloc@0.1.48
+	minimal-lexical@0.2.1
+	miniz_oxide@0.8.9
+	mio@1.1.1
+	multimap@0.10.1
+	newtype-uuid@1.3.2
+	nom@7.1.3
+	ntest@0.9.5
+	ntest_test_cases@0.9.5
+	ntest_timeout@0.9.5
+	nu-ansi-term@0.50.3
+	num-bigint-dig@0.8.6
+	num-conv@0.2.0
+	num-integer@0.1.46
+	num-iter@0.1.45
+	num-traits@0.2.19
+	num_threads@0.1.7
+	object@0.37.3
+	once_cell@1.21.3
+	once_cell_polyfill@1.70.2
+	oorandom@11.1.5
+	option-ext@0.2.0
+	owo-colors@4.2.3
+	oxc_resolver@1.12.0
+	parking@2.2.1
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	path-absolutize@3.1.1
+	path-dedot@3.1.1
+	pem-rfc7468@0.7.0
+	percent-encoding@2.3.2
+	petgraph@0.7.1
+	pin-project-internal@1.1.10
+	pin-project-lite@0.2.16
+	pin-project@1.1.10
+	pin-utils@0.1.0
+	piper@0.2.4
+	pkcs1@0.7.5
+	pkcs8@0.10.2
+	pkg-config@0.3.32
+	plotters-backend@0.3.7
+	plotters-svg@0.3.7
+	plotters@0.3.7
+	polling@2.8.0
+	polling@3.11.0
+	potential_utf@0.1.4
+	powerfmt@0.2.0
+	ppv-lite86@0.2.21
+	predicates-core@1.0.9
+	predicates-tree@1.0.12
+	predicates@3.1.3
+	prettyplease@0.2.37
+	proc-macro-crate@3.4.0
+	proc-macro-error-attr@1.0.4
+	proc-macro-error@1.0.4
+	proc-macro2@1.0.106
+	prost-build@0.13.5
+	prost-derive@0.13.5
+	prost-reflect@0.15.3
+	prost-types@0.13.5
+	prost@0.13.5
+	protox-parse@0.8.0
+	protox@0.8.0
+	pulldown-cmark-escape@0.11.0
+	pulldown-cmark@0.12.2
+	quick-junit@0.5.2
+	quick-xml@0.38.4
+	quote@1.0.44
+	r-efi@5.3.0
+	rand@0.8.6
+	rand_chacha@0.3.1
+	rand_core@0.6.4
+	rayon-core@1.13.0
+	rayon@1.11.0
+	redox_syscall@0.1.57
+	redox_syscall@0.5.18
+	redox_syscall@0.7.0
+	redox_users@0.3.5
+	redox_users@0.4.6
+	regex-automata@0.4.14
+	regex-syntax@0.8.9
+	regex@1.12.3
+	ring@0.17.14
+	rsa@0.9.10
+	rust-argon2@0.8.3
+	rustc-demangle@0.1.27
+	rustc-hash@2.1.1
+	rustc_version@0.4.1
+	rustix@0.37.28
+	rustix@0.38.44
+	rustix@1.1.3
+	rustls-pki-types@1.14.0
+	rustls-webpki@0.103.13
+	rustls@0.23.36
+	rustversion@1.0.22
+	ryu@1.0.23
+	same-file@1.0.6
+	schemars@0.8.22
+	schemars_derive@0.8.22
+	scopeguard@1.2.0
+	semver@1.0.27
+	serde@1.0.228
+	serde_core@1.0.228
+	serde_derive@1.0.228
+	serde_derive_internals@0.29.1
+	serde_json@1.0.149
+	serde_repr@0.1.20
+	serde_spanned@1.0.4
+	serde_test@1.0.177
+	serde_urlencoded@0.7.1
+	sha1@0.10.6
+	sha2@0.10.9
+	sharded-slab@0.1.7
+	shlex@1.3.0
+	signal-hook-registry@1.4.8
+	signature@2.2.0
+	simd-adler32@0.3.8
+	simdutf8@0.1.5
+	similar@2.7.0
+	slab@0.4.12
+	slotmap@1.1.1
+	smallvec@1.15.1
+	socket2@0.4.10
+	socket2@0.6.2
+	spin@0.9.8
+	spki@0.7.3
+	sqlx-core@0.8.6
+	sqlx-macros-core@0.8.6
+	sqlx-macros@0.8.6
+	sqlx-mysql@0.8.6
+	sqlx-postgres@0.8.6
+	sqlx-sqlite@0.8.6
+	sqlx@0.8.6
+	stable_deref_trait@1.2.1
+	static_assertions@1.1.0
+	streaming-iterator@0.1.9
+	stringprep@0.1.5
+	strip-ansi-escapes@0.2.1
+	strsim@0.11.1
+	strum@0.27.2
+	strum_macros@0.27.2
+	subtle@2.6.1
+	supports-color@3.0.2
+	syn@1.0.109
+	syn@2.0.114
+	synstructure@0.13.2
+	target-triple@1.0.0
+	tempfile@3.25.0
+	term@0.5.2
+	termcolor@1.4.1
+	termtree@0.5.1
+	test-log-macros@0.2.19
+	test-log@0.2.19
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.18
+	thiserror@1.0.69
+	thiserror@2.0.18
+	thread_local@1.1.9
+	tikv-jemalloc-sys@0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7
+	tikv-jemallocator@0.6.1
+	time-core@0.1.8
+	time-macros@0.2.27
+	time@0.3.47
+	tinystr@0.8.2
+	tinytemplate@1.2.1
+	tinyvec@1.10.0
+	tinyvec_macros@0.1.1
+	tokio-macros@2.6.0
+	tokio-stream@0.1.18
+	tokio-util@0.7.18
+	tokio@1.49.0
+	toml@0.9.11+spec-1.1.0
+	toml_datetime@0.7.5+spec-1.1.0
+	toml_edit@0.23.10+spec-1.0.0
+	toml_parser@1.0.6+spec-1.1.0
+	toml_writer@1.0.6+spec-1.1.0
+	tower-layer@0.3.3
+	tower-lsp-macros@0.9.0
+	tower-lsp@0.20.0
+	tower-service@0.3.3
+	tower@0.4.13
+	tracing-appender@0.2.4
+	tracing-attributes@0.1.31
+	tracing-bunyan-formatter@0.3.10
+	tracing-core@0.1.36
+	tracing-log@0.1.4
+	tracing-log@0.2.0
+	tracing-serde@0.2.0
+	tracing-subscriber@0.3.22
+	tracing-tree@0.4.1
+	tracing@0.1.44
+	tree-sitter-language@0.1.7
+	tree-sitter@0.25.10
+	trybuild@1.0.115
+	typenum@1.19.0
+	unicase@2.9.0
+	unicode-bidi@0.3.18
+	unicode-ident@1.0.23
+	unicode-normalization@0.1.25
+	unicode-properties@0.1.4
+	unicode-segmentation@1.12.0
+	unicode-width@0.1.14
+	unicode-width@0.2.2
+	unicode-xid@0.2.6
+	unindent@0.2.4
+	untrusted@0.9.0
+	ureq@2.12.1
+	url@2.5.8
+	utf8_iter@1.0.4
+	utf8parse@0.2.2
+	uuid@1.20.0
+	valuable@0.1.1
+	value-bag@1.12.0
+	vcpkg@0.2.15
+	version_check@0.9.5
+	vte@0.14.1
+	wait-timeout@0.2.1
+	waker-fn@1.2.0
+	walkdir@2.5.0
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasi@0.9.0+wasi-snapshot-preview1
+	wasip2@1.0.2+wasi-0.2.9
+	wasip3@0.4.0+wasi-0.3.0-rc-2026-01-06
+	wasite@0.1.0
+	wasm-bindgen-futures@0.4.58
+	wasm-bindgen-macro-support@0.2.108
+	wasm-bindgen-macro@0.2.108
+	wasm-bindgen-shared@0.2.108
+	wasm-bindgen@0.2.108
+	wasm-encoder@0.244.0
+	wasm-metadata@0.244.0
+	wasmparser@0.244.0
+	web-sys@0.3.85
+	webpki-roots@0.26.11
+	webpki-roots@1.0.6
+	which@6.0.3
+	whoami@1.6.1
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.11
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	winapi@0.3.9
+	windows-link@0.2.1
+	windows-sys@0.48.0
+	windows-sys@0.52.0
+	windows-sys@0.59.0
+	windows-sys@0.60.2
+	windows-sys@0.61.2
+	windows-targets@0.48.5
+	windows-targets@0.52.6
+	windows-targets@0.53.5
+	windows_aarch64_gnullvm@0.48.5
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_gnullvm@0.53.1
+	windows_aarch64_msvc@0.48.5
+	windows_aarch64_msvc@0.52.6
+	windows_aarch64_msvc@0.53.1
+	windows_i686_gnu@0.48.5
+	windows_i686_gnu@0.52.6
+	windows_i686_gnu@0.53.1
+	windows_i686_gnullvm@0.52.6
+	windows_i686_gnullvm@0.53.1
+	windows_i686_msvc@0.48.5
+	windows_i686_msvc@0.52.6
+	windows_i686_msvc@0.53.1
+	windows_x86_64_gnu@0.48.5
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnu@0.53.1
+	windows_x86_64_gnullvm@0.48.5
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_gnullvm@0.53.1
+	windows_x86_64_msvc@0.48.5
+	windows_x86_64_msvc@0.52.6
+	windows_x86_64_msvc@0.53.1
+	winnow@0.7.14
+	winsafe@0.0.19
+	wit-bindgen-core@0.51.0
+	wit-bindgen-rust-macro@0.51.0
+	wit-bindgen-rust@0.51.0
+	wit-bindgen@0.51.0
+	wit-component@0.244.0
+	wit-parser@0.244.0
+	writeable@0.6.2
+	yoke-derive@0.8.1
+	yoke@0.8.1
+	zerocopy-derive@0.8.39
+	zerocopy@0.8.39
+	zerofrom-derive@0.1.6
+	zerofrom@0.1.6
+	zeroize@1.8.2
+	zerotrie@0.2.3
+	zerovec-derive@0.11.2
+	zerovec@0.11.5
+	zmij@1.0.20
+"
+
+LLVM_COMPAT=( {19..23} )
+RUST_MIN_VER="1.86.0"
+
+inherit cargo llvm-r2
+
+# The libpg_query git submodule (crates/pgls_query/vendor/libpg_query).
+LIBPG_QUERY_COMMIT="9ac12d29f2ffc0e49de8f4239223d50aaccd1549"
+
+DESCRIPTION="Language server, linter and formatter for PostgreSQL"
+HOMEPAGE="https://pg-language-server.com/ https://github.com/supabase-community/postgres-language-server"
+SRC_URI="
+	https://github.com/supabase-community/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz
+	https://github.com/pganalyze/libpg_query/archive/${LIBPG_QUERY_COMMIT}.tar.gz
+		-> libpg_query-${LIBPG_QUERY_COMMIT}.gh.tar.gz
+	${CARGO_CRATE_URIS}
+"
+
+# libpg_query (bundled C library) is BSD; it embeds PostgreSQL's parser.
+LICENSE="MIT BSD POSTGRESQL"
+# Dependent crate licenses
+LICENSE+="
+	Apache-2.0 BSD-2 BSD CC0-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0
+	Unicode-3.0 ZLIB
+"
+SLOT="0"
+KEYWORDS="~amd64"
+
+# bindgen needs libclang to generate the libpg_query bindings; the SQL grammar
+# is generated with the tree-sitter CLI (which runs grammar.js under Node.js).
+# Any CLI from 0.25 on emits parser ABI 15, which the bundled runtime loads.
+# shellcheck disable=SC2016
+BDEPEND="
+	>=dev-util/tree-sitter-cli-0.25
+	net-libs/nodejs
+	$(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}')
+"
+
+pkg_setup() {
+	llvm-r2_pkg_setup
+	rust_pkg_setup
+}
+
+src_prepare() {
+	default
+	rmdir crates/pgls_query/vendor/libpg_query || die
+	mv "${WORKDIR}/libpg_query-${LIBPG_QUERY_COMMIT}" crates/pgls_query/vendor/libpg_query || die
+}
+
+src_configure() {
+	# Release builds embed their version; without it the binary reports 0.0.0
+	# and treats itself as an unstable build. Exported here so it also reaches
+	# the rebuild that cargo install does in src_install.
+	export PGLS_VERSION="${PV}"
+	cargo_src_configure
+}
+
+src_compile() {
+	cargo_src_compile --package pgls_cli
+}
+
+src_install() {
+	# Installs postgres-language-server and its older name, postgrestools.
+	cargo_src_install --path crates/pgls_cli
+	einstalldocs
+}
