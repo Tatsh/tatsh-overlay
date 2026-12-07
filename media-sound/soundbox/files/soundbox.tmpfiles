@@ -1,0 +1,3 @@
+d /var/lib/soundbox 0750 soundbox soundbox -
+d /var/cache/soundbox 0750 soundbox soundbox -
+L /var/lib/soundbox/cache - - - - /var/cache/soundbox

@@ -1,0 +1,16 @@
+[Unit]
+Description=Mirli (Soundbox) local AI audio generation server
+Documentation=https://github.com/HamSanders/soundbox
+After=network.target
+
+[Service]
+User=soundbox
+Group=soundbox
+Environment=MIRLI_DATA_DIR=/var/lib/soundbox MIRLI_UPDATE_CHECK=0
+Environment=SOUNDBOX_HOST=127.0.0.1 SOUNDBOX_PORT=17494
+EnvironmentFile=-/etc/soundbox.conf
+ExecStart=/usr/bin/soundbox --host ${SOUNDBOX_HOST} --port ${SOUNDBOX_PORT}
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
