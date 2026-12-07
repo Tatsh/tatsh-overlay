@@ -626,6 +626,9 @@ RUST_MIN_VER="1.95.0"
 
 inherit cargo desktop shell-completion xdg
 
+# Interface catalogs (craft-i18n at the AniCraft release; it has pt-BR).
+CRAFT_I18N_COMMIT="d7733f87fd744f6d563e12323732115558e2e51f"
+
 DESCRIPTION="Open-source 2D animation editor written in Rust"
 HOMEPAGE="https://github.com/storytold/anicraft"
 # The craft-libs git dependencies are pinned at eleven revisions, several with
@@ -635,6 +638,8 @@ HOMEPAGE="https://github.com/storytold/anicraft"
 SRC_URI="
 	https://github.com/storytold/anicraft/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-git-db.tar.xz
+	https://github.com/storytold/craft-i18n/archive/${CRAFT_I18N_COMMIT}.tar.gz
+		-> craft-i18n-${CRAFT_I18N_COMMIT}.gh.tar.gz
 	${CARGO_CRATE_URIS}
 "
 
@@ -645,8 +650,10 @@ LICENSE+="
 	Apache-2.0 BSD Boost-1.0 CDLA-Permissive-2.0 IJG ISC MIT MPL-2.0
 	OFL-1.1 UbuntuFontLicense-1.0 Unicode-3.0 ZLIB
 "
+LICENSE+=" fonts? ( OFL-1.1 )"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="fonts"
 
 DEPEND="media-libs/alsa-lib"
 # The window system and Vulkan libraries are loaded at run time.
@@ -659,7 +666,10 @@ RDEPEND="
 	x11-libs/libXi
 	x11-libs/libxkbcommon[X]
 "
-BDEPEND="virtual/pkgconfig"
+BDEPEND="
+	virtual/pkgconfig
+	fonts? ( media-fonts/craft-fonts )
+"
 
 src_prepare() {
 	default
@@ -667,6 +677,10 @@ src_prepare() {
 }
 
 src_compile() {
+	export CRAFT_I18N_DIR="${WORKDIR}/craft-i18n-${CRAFT_I18N_COMMIT}" CRAFT_I18N_REQUIRED=1
+	if use fonts; then
+		export CRAFT_FONTS_DIR="${BROOT}/usr/share/craft-fonts" CRAFT_FONTS_REQUIRED=1
+	fi
 	cargo_src_compile -p anicraft -p anicraft-cli --bins
 	# Built on its own so its dev-dependencies' features stay out of the binaries.
 	cargo_src_compile -p anicraft-cli --example man-and-completions
