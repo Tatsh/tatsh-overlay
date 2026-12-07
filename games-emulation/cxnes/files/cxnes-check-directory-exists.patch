@@ -1,0 +1,11 @@
+--- a/sdl/file_io.c	2026-12-06 20:13:04.290860914 -0500
++++ b/sdl/file_io.c	2026-12-06 20:13:04.305335347 -0500
+@@ -325,7 +325,7 @@
+ 	struct stat stat;
+ 	int rc;
+ 
+-	rc = lstat(path, &stat);
++	rc = lstat(name, &stat);
+ 	if (rc < 0)
+ 		return 0;
+ 
