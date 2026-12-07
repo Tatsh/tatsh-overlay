@@ -1,0 +1,20 @@
+[Unit]
+Description=HyScribe, a Rust replacement for WordPress
+Documentation=https://github.com/hyscaler/HyScribe
+After=network.target mariadb.service mysqld.service
+
+[Service]
+User=hyscribe
+Group=hyscribe
+Environment=HYSCRIBE_HOME=/var/lib/hyscribe
+Environment=HYSCRIBE_ENV_FILE=/etc/hyscribe/hyscribe.env
+WorkingDirectory=/var/lib/hyscribe
+ExecStart=/usr/bin/hyscribe start
+ReadWritePaths=/var/lib/hyscribe /var/cache/hyscribe /etc/hyscribe
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

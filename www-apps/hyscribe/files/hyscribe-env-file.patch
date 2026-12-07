@@ -1,0 +1,100 @@
+--- a/crates/hyscribe/src/setup.rs
++++ b/crates/hyscribe/src/setup.rs
+@@ -13,7 +13,7 @@
+ 
+ use hyscribe_config::setup::{self, Setting};
+ use hyscribe_config::wpconfig::{self, Value};
+-use hyscribe_config::{Config, Database, ENV_FILE, Mode, SALT_KEYS};
++use hyscribe_config::{Config, Database, Mode, SALT_KEYS};
+ use hyscribe_db::{DB_VERSIONS, Db, DbError};
+ use hyscribe_write::install::{Answers, Installed, Plan};
+ 
+@@ -381,14 +381,14 @@
+             "Wrote {} (mode 600)\nStart the site with: ./hyscribe service start\n",
+             path.display()
+         ),
+-        None => format!("Kept {}; nothing written.\n", home.join(ENV_FILE).display()),
++        None => format!("Kept {}; nothing written.\n", hyscribe_config::env_path(home).display()),
+     })
+ }
+ 
+ /// Runs the wizard for the installation in `home`: where `.env` went, or
+ /// `None` when an existing one is kept.
+ pub(crate) fn run(home: &Path, term: &mut Terminal<'_>) -> Result<Option<PathBuf>, String> {
+-    let env = home.join(ENV_FILE);
++    let env = hyscribe_config::env_path(home);
+     let replace = env.symlink_metadata().is_ok();
+     if replace && !term.yes(&format!("{} exists. Replace it", env.display()), false)? {
+         return Ok(None);
+@@ -635,7 +635,7 @@
+ pub(crate) fn write_env(home: &Path, text: &str, replace: bool) -> Result<PathBuf, String> {
+     setup::write(home, text, replace).map_err(failed(format!(
+         "cannot write {}",
+-        home.join(ENV_FILE).display()
++        hyscribe_config::env_path(home).display()
+     )))
+ }
+ 
+--- a/crates/hyscribe-config/src/lib.rs
++++ b/crates/hyscribe-config/src/lib.rs
+@@ -19,6 +19,16 @@
+ /// The file name looked up next to the binary.
+ pub const ENV_FILE: &str = ".env";
+ 
++/// The settings file for the installation in `dir`: `HYSCRIBE_ENV_FILE` when
++/// it is set (so a system service can keep its settings with the rest of the
++/// system's configuration), else `.env` in `dir`.
++pub fn env_path(dir: &Path) -> PathBuf {
++    match std::env::var_os("HYSCRIBE_ENV_FILE") {
++        Some(file) if !file.is_empty() => PathBuf::from(file),
++        _ => dir.join(ENV_FILE),
++    }
++}
++
+ /// The WordPress secret keys and salts, in `wp-config.php` order.
+ pub const SALT_KEYS: [&str; 8] = [
+     "AUTH_KEY",
+@@ -469,7 +479,7 @@
+ ///
+ /// Returns `Ok(None)` when the site has not been set up yet.
+ pub fn load(dir: &Path, env: &HashMap<String, String>) -> Result<Option<Config>, ConfigError> {
+-    let path = dir.join(ENV_FILE);
++    let path = env_path(dir);
+     let mut values = HashMap::new();
+     if path.exists() {
+         check_permissions(&path)?;
+--- a/crates/hyscribe-config/src/setup.rs
++++ b/crates/hyscribe-config/src/setup.rs
+@@ -9,7 +9,7 @@
+ use std::path::{Path, PathBuf};
+ 
+ use crate::wpconfig::{Value, WpConfig, parse_db_host};
+-use crate::{ENV_FILE, SALT_KEYS, SECRET_KEYS};
++use crate::{SALT_KEYS, SECRET_KEYS};
+ 
+ /// The placeholder `wp-config-sample.php` gives every key and salt, which
+ /// `wp_salt()` treats as unset.
+@@ -180,8 +180,10 @@
+ /// permissions), through a new file renamed into place so no reader sees
+ /// half of it. An existing `.env` is replaced only when `replace` is true.
+ pub fn write(dir: &Path, text: &str, replace: bool) -> std::io::Result<PathBuf> {
+-    let path = dir.join(ENV_FILE);
+-    let new = dir.join(format!("{ENV_FILE}.new"));
++    let path = crate::env_path(dir);
++    let mut new = path.clone().into_os_string();
++    new.push(".new");
++    let new = PathBuf::from(new);
+     // Left by an interrupted run; if it cannot go, creating it fails.
+     let _ = std::fs::remove_file(&new);
+     let mut options = std::fs::OpenOptions::new();
+--- a/crates/hyscribe-http/src/admin.rs
++++ b/crates/hyscribe-http/src/admin.rs
+@@ -1040,7 +1040,7 @@
+         .parent()
+         .filter(|home| !home.as_os_str().is_empty())
+         .unwrap_or(std::path::Path::new("."));
+-    let env_file = match std::fs::metadata(home.join(".env")) {
++    let env_file = match std::fs::metadata(hyscribe_config::env_path(home)) {
+         Ok(file) => env_mode(&file),
+         Err(err) if err.kind() == std::io::ErrorKind::NotFound => EnvFile::Missing,
+         Err(_) => EnvFile::Unreadable,

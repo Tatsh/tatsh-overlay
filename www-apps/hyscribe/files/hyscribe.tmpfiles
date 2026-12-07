@@ -1,0 +1,3 @@
+d /var/lib/hyscribe 0750 hyscribe hyscribe -
+d /var/cache/hyscribe 0750 hyscribe hyscribe -
+L /var/lib/hyscribe/cache - - - - /var/cache/hyscribe
