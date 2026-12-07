@@ -801,11 +801,10 @@ inherit cargo desktop xdg
 
 DESCRIPTION="Open-source motion graphics and compositing tool written in Rust"
 HOMEPAGE="https://github.com/storytold/effectcraft"
-# The git dependencies (craft-libs at two revisions with the same crate names
-# and versions, plus egui, winit, vectorcraft and filmcraft forks)
-# cannot be expressed with GIT_CRATES (one commit per crate) or cargo vendor.
-# The git-db tarball holds Cargo's bare clones, shallow at the pinned commits;
-# Cargo checks them out offline.
+# The git dependencies (craft-libs and the egui/winit forks, some at several
+# revisions with the same crate names and versions) cannot be expressed
+# with GIT_CRATES or cargo vendor. The git-db tarball holds Cargo's bare
+# clones, shallow at the pinned commits; Cargo checks them out offline.
 SRC_URI="
 	https://github.com/storytold/effectcraft/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-git-db.tar.xz
@@ -815,12 +814,15 @@ SRC_URI="
 LICENSE="|| ( Apache-2.0 MIT )"
 # craft-libs and the forks
 LICENSE+=" Apache-2.0"
+# Dependent crate licenses
 LICENSE+="
 	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0
 	CDLA-Permissive-2.0 ISC MIT MPL-2.0 UoI-NCSA Unicode-3.0 ZLIB
 "
+LICENSE+=" fonts? ( OFL-1.1 )"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="fonts"
 
 DEPEND="media-libs/alsa-lib"
 # The window system and Vulkan libraries are loaded at run time.
@@ -833,7 +835,10 @@ RDEPEND="
 	x11-libs/libXi
 	x11-libs/libxkbcommon[X]
 "
-BDEPEND="virtual/pkgconfig"
+BDEPEND="
+	virtual/pkgconfig
+	fonts? ( media-fonts/craft-fonts )
+"
 
 src_prepare() {
 	default
@@ -841,6 +846,9 @@ src_prepare() {
 }
 
 src_compile() {
+	if use fonts; then
+		export CRAFT_FONTS_DIR="${BROOT}/usr/share/craft-fonts" CRAFT_FONTS_REQUIRED=1
+	fi
 	cargo_src_compile -p effectcraft -p effectcraft-cli
 }
 
