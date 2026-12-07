@@ -1,0 +1,11 @@
+--- a/Makefile
++++ b/Makefile
+@@ -934,7 +934,7 @@
+ 	$(MODERN_CXX) $(MODERN_CXXFLAGS) $(MODERN_SANITIZER_FLAGS) \
+ 		$^ $(MODERN_SDL_LIBS) $(MODERN_LZO_LIBS) \
+ 		$(MODERN_PLATFORM_LIBS) \
+-		$(MODERN_DEAD_STRIP_FLAGS) -o $@
++		$(MODERN_DEAD_STRIP_FLAGS) $(LDFLAGS) -o $@
+ 
+ run-modern: modern
+ 	@case "$(MODERN_RUN_DIR)" in \
