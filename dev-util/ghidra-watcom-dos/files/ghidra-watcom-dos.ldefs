@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Ghidra extensions cannot add compiler specs to the stock x86 languages, so
+     these variants reuse the x86 processor files and offer the Watcom specs. -->
+<language_definitions>
+  <language processor="x86"
+            endian="little"
+            size="32"
+            variant="Watcom"
+            version="4.9"
+            slafile="../../../../Processors/x86/data/languages/x86.sla"
+            processorspec="../../../../Processors/x86/data/languages/x86.pspec"
+            manualindexfile="../../../../Processors/x86/data/manuals/x86.idx"
+            id="x86:LE:32:watcom">
+    <description>Intel/AMD 32-bit x86, Watcom C/C++</description>
+    <compiler name="Watcom" spec="x86watcom.cspec" id="watcom"/>
+  </language>
+  <language processor="x86"
+            endian="little"
+            size="16"
+            variant="Watcom Real Mode"
+            version="4.9"
+            slafile="../../../../Processors/x86/data/languages/x86.sla"
+            processorspec="../../../../Processors/x86/data/languages/x86-16-real.pspec"
+            manualindexfile="../../../../Processors/x86/data/manuals/x86.idx"
+            id="x86:LE:16:watcom">
+    <description>Intel/AMD 16-bit x86 Real Mode, Watcom C/C++</description>
+    <compiler name="Watcom" spec="x86watcom16.cspec" id="watcom16"/>
+  </language>
+</language_definitions>
