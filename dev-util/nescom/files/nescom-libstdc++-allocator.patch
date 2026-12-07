@@ -1,0 +1,13 @@
+--- a/range.hh	2026-12-06 20:02:57.827615267 -0500
++++ b/range.hh	2026-12-06 20:02:57.843832806 -0500
+@@ -43,8 +43,8 @@
+ class rangecollection
+ {
+     typedef std::map<Key, Valueholder, std::less<Key>,
+-      //typename Allocator::template rebind<std::pair<const Key, Valueholder> >::other
+-                                                       Allocator
++      typename std::allocator_traits<Allocator>::template rebind_alloc<
++                                                       std::pair<const Key, Valueholder> >
+                     > Cont;
+     Cont data;
+ public:
