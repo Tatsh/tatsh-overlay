@@ -1,0 +1,12 @@
+--- a/Insights.cpp
++++ b/Insights.cpp
+@@ -131,7 +131,8 @@
+     {
+         auto expansionLoc = mSm.getExpansionLoc(hashLoc);
+ 
+-        if(expansionLoc.isInvalid() or mSm.isInSystemHeader(expansionLoc)) {
++        // Only the main file's own directives: -include adds one to the <built-in> buffer.
++        if(expansionLoc.isInvalid() or not mSm.isWrittenInMainFile(expansionLoc)) {
+             return;
+         }
+ 

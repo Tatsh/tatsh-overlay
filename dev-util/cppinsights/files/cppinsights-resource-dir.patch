@@ -1,0 +1,25 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -494,6 +494,9 @@
+ endif()
+ 
+ 
++set(INSIGHTS_CLANG_RESOURCE_DIR "${LLVM_LIBDIR}/clang/${LLVM_PACKAGE_VERSION_MAJOR_PLAIN}"
++    CACHE PATH "Clang resource directory with the compiler builtin headers")
++
+ message(STATUS "Generating version.h")
+ 
+ configure_file(
+--- a/version.h.in
++++ b/version.h.in
+@@ -12,8 +12,8 @@
+ 
+ // Build Clang's resource dir and include dir by hand. This is necessary, as we do not always have Clang installed. 
+ // See: https://github.com/MaskRay/ccls/wiki/Install#clang-resource-directory
+-#define INSIGHTS_CLANG_RESOURCE_DIR R"(-resource-dir=@LLVM_LIBDIR@/clang/@LLVM_PACKAGE_VERSION_MAJOR_PLAIN@)"
+-#define INSIGHTS_CLANG_RESOURCE_INCLUDE_DIR R"(-I @LLVM_LIBDIR@/clang/@LLVM_PACKAGE_VERSION_MAJOR_PLAIN@/include)"
++#define INSIGHTS_CLANG_RESOURCE_DIR R"(-resource-dir=@INSIGHTS_CLANG_RESOURCE_DIR@)"
++#define INSIGHTS_CLANG_RESOURCE_INCLUDE_DIR R"(-I @INSIGHTS_CLANG_RESOURCE_DIR@/include)"
+ #define INSIGHTS_LLVM_INCLUDE_DIR R"(-isystem@LLVM_INCLUDE_DIR@/c++/v1)"
+ 
+ #endif /* INSIGHTS_VERSION_H */
