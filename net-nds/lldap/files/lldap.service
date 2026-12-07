@@ -1,0 +1,18 @@
+[Unit]
+Description=LLDAP lightweight LDAP server
+Documentation=https://github.com/lldap/lldap
+After=network.target
+
+[Service]
+User=lldap
+Group=lldap
+WorkingDirectory=/var/lib/lldap
+ExecStart=/usr/bin/lldap run --config-file /etc/lldap/lldap_config.toml
+ReadWritePaths=/var/lib/lldap
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
