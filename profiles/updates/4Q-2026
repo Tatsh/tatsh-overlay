@@ -18,3 +18,4 @@ move dev-embedded/ps2dev dev-games/ps2dev
 move dev-embedded/libdragon-binutils dev-games/libdragon-binutils
 move dev-embedded/libdragon-gcc dev-games/libdragon-gcc
 move dev-embedded/libdragon dev-games/libdragon
+move media-plugins/yt-dlp-srt-fix net-misc/yt-dlp-srt-fix
