@@ -1,0 +1,87 @@
+--- a/MPF.Frontend/Options.cs
++++ b/MPF.Frontend/Options.cs
+@@ -184,6 +184,36 @@
+         #region Default Paths
+ 
+         /// <summary>
++        /// Use the bundled program when present, otherwise one of the given
++        /// commands found on PATH (a system-wide install), otherwise the
++        /// bundled path so the "not found" message still points there.
++        /// </summary>
++        private static string WithPathFallback(string bundledPath, params string[] commands)
++        {
++            if (File.Exists(bundledPath) || SystemEnvironment.IsWindows())
++                return bundledPath;
++
++            string? path = System.Environment.GetEnvironmentVariable("PATH");
++            if (string.IsNullOrEmpty(path))
++                return bundledPath;
++
++            foreach (string command in commands)
++            {
++                foreach (string directory in path!.Split(Path.PathSeparator))
++                {
++                    if (directory.Length == 0)
++                        continue;
++
++                    string candidate = Path.Combine(directory, command);
++                    if (File.Exists(candidate))
++                        return candidate;
++                }
++            }
++
++            return bundledPath;
++        }
++
++        /// <summary>
+         /// Default Aaru path
+         /// </summary>
+         [JsonIgnore]
+@@ -198,9 +228,9 @@
+                     executableName = "aaru";
+ 
+ #if NET20 || NET35
+-                return Path.Combine("Programs", Path.Combine("Aaru", executableName));
++                return WithPathFallback(Path.Combine("Programs", Path.Combine("Aaru", executableName)), "aaru");
+ #else
+-                return Path.Combine("Programs", "Aaru", executableName);
++                return WithPathFallback(Path.Combine("Programs", "Aaru", executableName), "aaru");
+ #endif
+             }
+         }
+@@ -220,9 +250,9 @@
+                     executableName = "DiscImageCreator";
+ 
+ #if NET20 || NET35
+-                return Path.Combine("Programs", Path.Combine("Creator", executableName));
++                return WithPathFallback(Path.Combine("Programs", Path.Combine("Creator", executableName)), "DiscImageCreator.out", "DiscImageCreator");
+ #else
+-                return Path.Combine("Programs", "Creator", executableName);
++                return WithPathFallback(Path.Combine("Programs", "Creator", executableName), "DiscImageCreator.out", "DiscImageCreator");
+ #endif
+             }
+         }
+@@ -242,9 +272,9 @@
+                     executableName = "dreamdump";
+ 
+ #if NET20 || NET35
+-                return Path.Combine("Programs", Path.Combine("Dreamdump", executableName));
++                return WithPathFallback(Path.Combine("Programs", Path.Combine("Dreamdump", executableName)), "dreamdump");
+ #else
+-                return Path.Combine("Programs", "Dreamdump", executableName);
++                return WithPathFallback(Path.Combine("Programs", "Dreamdump", executableName), "dreamdump");
+ #endif
+             }
+         }
+@@ -264,9 +294,9 @@
+                     executableName = Path.Combine("bin", "redumper");
+ 
+ #if NET20 || NET35
+-                return Path.Combine("Programs", Path.Combine("Redumper", executableName));
++                return WithPathFallback(Path.Combine("Programs", Path.Combine("Redumper", executableName)), "redumper");
+ #else
+-                return Path.Combine("Programs", "Redumper", executableName);
++                return WithPathFallback(Path.Combine("Programs", "Redumper", executableName), "redumper");
+ #endif
+             }
+         }
