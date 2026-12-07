@@ -1,0 +1,17 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -87,7 +87,13 @@
+         target_link_libraries(vulkanCapsViewer Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network "${VULKAN_LOADER_INSTALL_DIR}/lib/vulkan-1.lib")
+     else()
+         # Linux...
+-        set(LINUX_LINK_LIBRARIES Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network "${VULKAN_LOADER_INSTALL_DIR}/lib/libvulkan.so")
++        if(VULKAN_LOADER_INSTALL_DIR)
++            set(VULKAN_LOADER "${VULKAN_LOADER_INSTALL_DIR}/lib/libvulkan.so")
++        else()
++            # The system loader, from the default library search path.
++            set(VULKAN_LOADER vulkan)
++        endif()
++        set(LINUX_LINK_LIBRARIES Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network ${VULKAN_LOADER})
+         if(X11)
+             find_package(X11 REQUIRED COMPONENTS xcb)
+             LIST(APPEND LINUX_LINK_LIBRARIES X11::xcb)
