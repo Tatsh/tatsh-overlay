@@ -1,0 +1,23 @@
+From c5e6946c5a0175fc8d524e8c705717a46fa5c5c4 Mon Sep 17 00:00:00 2001
+From: Eduardo San Martin Morote <posva13@gmail.com>
+Date: Mon, 30 Mar 2026 16:18:10 +0200
+Subject: [PATCH] fix: correct N_COLORS to match color_map size
+
+Fixes #84
+---
+ src/sh_color.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/sh_color.h b/src/sh_color.h
+index 7598fee..a0770c7 100644
+--- a/src/sh_color.h
++++ b/src/sh_color.h
+@@ -35,7 +35,7 @@ typedef struct {
+               v; ///< v
+ } color_yuv_t;
+ 
+-#define N_COLORS 247 ///< Number of colors in terminal
++#define N_COLORS 246 ///< Number of colors in terminal
+ //uint32_t color_map[N_COLORS]; ///< palette of the terminal colors in RGB 0x00RRGGBB
+ // yuv equivalents
+ //color_yuv_t yuv_color_map[N_COLORS]; ///< palette of the terminal colors in YUV format
