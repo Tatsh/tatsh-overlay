@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -31,7 +31,7 @@
+         cmake_policy(SET CMP0167 NEW)
+     endif()
+     find_package(Boost REQUIRED)
+-    find_package(Boost COMPONENTS program_options system REQUIRED)
++    find_package(Boost COMPONENTS program_options REQUIRED)
+     if(BUILD_TESTS)
+         find_package(Boost COMPONENTS unit_test_framework REQUIRED)
+     endif()
