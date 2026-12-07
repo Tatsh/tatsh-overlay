@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<use>
+		<flag name="av1">Decode AV1 video with <pkg>media-libs/dav1d</pkg></flag>
+		<flag name="avif">Decode AVIF images with <pkg>media-libs/libavif</pkg></flag>
+		<flag name="h264">Decode H.264 video with <pkg>media-libs/openh264</pkg></flag>
+		<flag name="vp9">Decode VP8/VP9 video with <pkg>media-libs/libvpx</pkg></flag>
+	</use>
+	<upstream>
+		<remote-id type="github">nordstjernen-web/northstar-browser</remote-id>
+	</upstream>
+</pkgmetadata>

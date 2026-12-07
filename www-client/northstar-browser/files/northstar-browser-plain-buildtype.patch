@@ -1,0 +1,30 @@
+--- a/meson.build
++++ b/meson.build
+@@ -72,6 +72,9 @@
+ 
+ ns_buildtype = get_option('buildtype')
+ ns_is_release = (ns_buildtype == 'release' or ns_buildtype == 'minsize')
++# 'plain' is a distribution build: add neither debug flags nor stripping and
++# leave both to the packager's CFLAGS/LDFLAGS.
++ns_is_debug = (ns_buildtype == 'debug' or ns_buildtype == 'debugoptimized')
+ # Every build profile gets -O3 (via default_options optimization=3) plus
+ # dead-section pruning. Northstar Web Browser leans on the optimizer to inline the
+ # lexbor parser walks, QuickJS interpreter dispatch, and our box-layout
+@@ -109,7 +112,7 @@
+     cc.get_supported_link_arguments(['-Wl,-s']),
+     language: 'c',
+   )
+-else
++elif ns_is_debug
+   add_project_arguments(
+     cc.get_supported_arguments(['-g3', '-fno-omit-frame-pointer']),
+     language: 'c',
+@@ -514,7 +517,7 @@
+   # code-generation flags are handed to it.
+   wamr_parent_c_args = cc.get_supported_arguments(
+     hardening_c_flags + ['-ffunction-sections', '-fdata-sections'])
+-  if not ns_is_release
++  if ns_is_debug
+     wamr_parent_c_args += cc.get_supported_arguments(
+       ['-g3', '-fno-omit-frame-pointer'])
+   endif
