@@ -1,0 +1,36 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -20,4 +20,9 @@
+ # vendored static libav (no system ffmpeg); FFMPEG_DIR is set in .cargo/config.toml.
+ # default features (avdevice/avfilter/swscale/postproc) are off since vendor/ only has
+ # avcodec/avformat/avutil/swresample.
+-ffmpeg-the-third = { version = "4.1.0", default-features = false, features = ["codec", "format", "software-resampling", "static"] }
++ffmpeg-the-third = { version = "5.0.0", default-features = false, features = ["codec", "format", "software-resampling"] }
++
++# The vendored static libav in vendor/ is built for Windows; elsewhere link the
++# system FFmpeg.
++[target.'cfg(windows)'.dependencies]
++ffmpeg-the-third = { version = "5.0.0", default-features = false, features = ["static"] }
+--- a/build.rs
++++ b/build.rs
+@@ -8,13 +8,19 @@
+ fn main() {
+     let manifest = env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR");
+ 
++    // The vendored libav archives are Windows-only; other targets link the system
++    // FFmpeg dynamically, which pulls in libopus itself.
++    if env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
++        return;
++    }
++
+     // libopus: avcodec.lib was built against it and carries unresolved opus_* symbols.
+     println!("cargo:rustc-link-search=native={manifest}/vendor/lib");
+     println!("cargo:rustc-link-lib=static=opus");
+ 
+     // Win32 libraries the static libav archives reference (e.g. avutil's BCryptGenRandom).
+     // Listing a lib that ends up unreferenced is harmless to the MSVC linker.
+-    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
++    {
+         for lib in ["bcrypt", "user32", "ole32", "ws2_32", "secur32", "advapi32", "shell32"] {
+             println!("cargo:rustc-link-lib=dylib={lib}");
+         }
