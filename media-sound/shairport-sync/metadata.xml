@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<use>
+		<flag name="airplay2">Support AirPlay 2 (needs <pkg>net-misc/nqptp</pkg> running)</flag>
+		<flag name="mpris">Provide the MPRIS D-Bus interface</flag>
+		<flag name="mqtt">Publish metadata and accept commands over MQTT</flag>
+		<flag name="pipewire">Output audio through <pkg>media-video/pipewire</pkg></flag>
+		<flag name="soxr">Use <pkg>media-libs/soxr</pkg> for interpolation</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">mikebrady/shairport-sync</remote-id>
+	</upstream>
+</pkgmetadata>

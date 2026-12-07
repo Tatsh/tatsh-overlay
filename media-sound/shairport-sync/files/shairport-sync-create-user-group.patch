@@ -1,0 +1,20 @@
+--- a/Makefile.am	2026-12-07 13:37:16.965936409 -0500
++++ b/Makefile.am	2026-12-07 13:37:16.981757472 -0500
+@@ -272,6 +272,8 @@
+ 
+ endif # USE_MPRIS
+ 
++if INSTALL_CREATE_USER_GROUP
++
+ INSTALL_GROUP_TARGET = install-group-local
+ 
+ $(INSTALL_GROUP_TARGET):
+@@ -282,6 +284,8 @@
+ $(INSTALL_USER_TARGET): $(INSTALL_GROUP_TARGET)
+ 	getent passwd shairport-sync &> /dev/null || useradd -r -M -g shairport-sync -s /usr/sbin/nologin -G audio shairport-sync &>/dev/null
+ 
++endif # INSTALL_CREATE_USER_GROUP
++
+ if INSTALL_SYSTEMV_STARTUP
+ 
+ INSTALL_SYSTEMV_TARGET = install-systemv-local
