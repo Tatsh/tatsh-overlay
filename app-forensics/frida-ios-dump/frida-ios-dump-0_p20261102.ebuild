@@ -36,13 +36,7 @@ RDEPEND="
 	')
 "
 
-src_prepare() {
-	default
-	# The agent (dump.js) and the Objective-C bridge it is compiled against are
-	# installed as data, not next to the executable.
-	sed -i "s|^script_dir = .*|script_dir = '${EPREFIX}/usr/share/${PN}'|" dump.py || die
-	grep -q "^script_dir = '${EPREFIX}/usr/share/${PN}'" dump.py || die "script_dir patch failed"
-}
+PATCHES=( "${FILESDIR}/${PN}-installed-data-dir.patch" )
 
 src_install() {
 	insinto "/usr/share/${PN}"

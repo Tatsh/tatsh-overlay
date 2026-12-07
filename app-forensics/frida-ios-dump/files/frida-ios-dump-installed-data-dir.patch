@@ -1,0 +1,12 @@
+--- a/dump.py
++++ b/dump.py
+@@ -27,6 +27,9 @@
+ from concurrent.futures import ThreadPoolExecutor
+ 
+ script_dir = os.path.dirname(os.path.realpath(__file__))
++if not os.path.isfile(os.path.join(script_dir, 'dump.js')):
++    # Installed layout: the agent and its Objective-C bridge live in <prefix>/share.
++    script_dir = os.path.join(sys.prefix, 'share', 'frida-ios-dump')
+ 
+ DUMP_JS = os.path.join(script_dir, 'dump.js')
+ 
