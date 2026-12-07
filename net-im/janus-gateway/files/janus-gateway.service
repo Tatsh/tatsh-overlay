@@ -1,0 +1,15 @@
+[Unit]
+Description=Janus WebRTC server
+Documentation=https://janus.conf.meetecho.com/docs/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=janus
+Group=janus
+ExecStart=/usr/bin/janus --disable-colors
+Restart=on-failure
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

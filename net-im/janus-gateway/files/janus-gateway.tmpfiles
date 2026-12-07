@@ -1,0 +1,2 @@
+d /var/lib/janus 0750 janus janus -
+d /var/lib/janus/recordings 0750 janus janus -

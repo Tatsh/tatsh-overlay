@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<use>
+		<flag name="data-channels">Support WebRTC data channels via <pkg>net-libs/usrsctp</pkg></flag>
+		<flag name="opus">Build the AudioBridge plugin (audio mixing)</flag>
+		<flag name="post-processing">Build janus-pp-rec to convert recordings into media files</flag>
+		<flag name="rest">Build the HTTP REST transport with <pkg>net-libs/libmicrohttpd</pkg></flag>
+		<flag name="websockets">Build the WebSockets transport and event handler</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">meetecho/janus-gateway</remote-id>
+	</upstream>
+</pkgmetadata>
