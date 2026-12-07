@@ -867,6 +867,9 @@ RUST_MIN_VER="1.95.0"
 
 inherit cargo desktop xdg
 
+# craft-i18n.rev: the interface catalogs.
+CRAFT_I18N_COMMIT="e56d26244bbac099bfd42e23fb12f78a4be418a7"
+
 DESCRIPTION="Open-source photo editor written in Rust"
 HOMEPAGE="https://github.com/storytold/photocraft"
 # The git dependencies (craft-libs and the egui/winit forks, some at several
@@ -876,6 +879,8 @@ HOMEPAGE="https://github.com/storytold/photocraft"
 SRC_URI="
 	https://github.com/storytold/photocraft/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-git-db.tar.xz
+	https://github.com/storytold/craft-i18n/archive/${CRAFT_I18N_COMMIT}.tar.gz
+		-> craft-i18n-${CRAFT_I18N_COMMIT}.gh.tar.gz
 	${CARGO_CRATE_URIS}
 "
 
@@ -912,6 +917,7 @@ src_prepare() {
 }
 
 src_compile() {
+	export CRAFT_I18N_DIR="${WORKDIR}/craft-i18n-${CRAFT_I18N_COMMIT}" CRAFT_I18N_REQUIRED=1
 	if use fonts; then
 		export CRAFT_FONTS_DIR="${BROOT}/usr/share/craft-fonts" CRAFT_FONTS_REQUIRED=1
 	fi
