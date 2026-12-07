@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<maintainer type="person">
@@ -6,7 +6,8 @@
 		<name>Andrew Udvare</name>
 	</maintainer>
 	<use>
-		<flag name="fonts">Embed the fallback fonts from <pkg>media-fonts/craft-fonts</pkg> (Japanese, Korean, Hebrew, Indic scripts and UI symbols)</flag>
+		<flag name="fonts">Embed the fallback fonts from <pkg
+			>media-fonts/craft-fonts</pkg> (Japanese, Korean, Hebrew, Indic scripts and UI symbols)</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">storytold/gridcraft</remote-id>
