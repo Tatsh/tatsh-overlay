@@ -398,8 +398,9 @@ _ghidra-extension_retarget() {
 	[[ -f extension.properties ]] || die "${ECLASS}: no extension.properties in ${PWD}"
 	[[ ${GHIDRA_EXT_NAME} ]] || die "${ECLASS}: GHIDRA_EXT_NAME must be set"
 
-	sed -i -e "s/^version=.*$/version=${version}/" \
-		-e "s/^name=.*$/name=${GHIDRA_EXT_NAME}/" extension.properties || die
+	# Java properties allow whitespace around the separator (version = 12.1).
+	sed -i -e "s/^version[[:space:]]*=.*$/version=${version}/" \
+		-e "s/^name[[:space:]]*=.*$/name=${GHIDRA_EXT_NAME}/" extension.properties || die
 	grep -qx "version=${version}" extension.properties ||
 		die "${ECLASS}: failed to set version= in extension.properties"
 	grep -qx "name=${GHIDRA_EXT_NAME}" extension.properties ||
