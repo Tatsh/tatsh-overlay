@@ -1,0 +1,49 @@
+--- a/source/core/uinput.h
++++ b/source/core/uinput.h
+@@ -13,6 +13,7 @@
+ #include <stdio.h>
+ #include <thread>
+ #include <map>
++#include <memory>
+ 
+ struct uinput_ids {
+   std::string device_string;
+--- a/source/core/udev.h
++++ b/source/core/udev.h
+@@ -4,6 +4,7 @@
+ #include <vector>
+ #include <thread>
+ #include <mutex>
++#include <string>
+ #include <unordered_map>
+ 
+ 
+--- a/source/core/profile.cpp
++++ b/source/core/profile.cpp
+@@ -3,6 +3,7 @@
+ #include "event_translators/translators.h"
+ #include "devices/device.h"
+ #include "parser.h"
++#include <string>
+ #include <unordered_set>
+ profile::profile() {
+ }
+--- a/source/core/devices/generic/generic_manager.cpp
++++ b/source/core/devices/generic/generic_manager.cpp
+@@ -1,5 +1,6 @@
+ #include "generic.h"
+ #include <algorithm>
++#include <string>
+ #include <unordered_map>
+ #include <set>
+ 
+--- a/source/plugin/joycon/joycon.h
++++ b/source/plugin/joycon/joycon.h
+@@ -9,6 +9,7 @@
+ #include <errno.h>
+ #include <vector>
+ #include <mutex>
++#include <string>
+ #include <time.h>
+ 
+ #define RIGHT_JOYCON_NAME "Joy-Con (R)"
