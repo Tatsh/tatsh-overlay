@@ -1,0 +1,11 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -26,6 +26,8 @@
+ set_target_properties(aes128 PROPERTIES
+     POSITION_INDEPENDENT_CODE ON
+     OUTPUT_NAME aes128
++    VERSION ${PROJECT_VERSION}
++    SOVERSION ${PROJECT_VERSION_MAJOR}
+ )
+ 
+ if(MSVC)
