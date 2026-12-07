@@ -14,3 +14,4 @@ games-emulation/libretro-np2kai/files/libretro-np2kai-0001-sdl-makefile.libretro
 games-misc/smw/files/smw-0001-use-xdg-paths-for-config-and.patch binary
 media-video/tbc-tools/files/tbc-tools-no-install-cache-update.patch binary
 media-video/vapoursynth-fsrcnn-ncnn-vulkan/files/*.patch binary
+net-p2p/torrent-check/files/torrent-check-forward-declaration.patch binary

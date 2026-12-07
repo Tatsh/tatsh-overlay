@@ -1,0 +1,11 @@
+--- a/torrentcheck.c
++++ b/torrentcheck.c
+@@ -150,6 +150,8 @@
+ 
+ // Return offset of an element in a dict, or -1 if not found
+ // dictKey is a null-terminated string
++int beStepOver(BYTE* benstr,int benstrLen,int benstrOffset);
++
+ int beFindInDict(BYTE* benstr,int benstrLen,int benstrOffset,BYTE* dictKey) {
+ 	BYTE* stringPtr;
+ 	int stringLen;
