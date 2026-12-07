@@ -110,6 +110,7 @@ src_install() {
 }
 
 pkg_postinst() {
+	optfeature "dumping with Aaru" app-forensics/aaru
 	optfeature "dumping with redumper" app-cdr/redumper
 	optfeature "dumping with DiscImageCreator" app-cdr/discimagecreator
 	optfeature "dumping Dreamcast GD-ROMs with dreamdump" app-cdr/dreamdump
