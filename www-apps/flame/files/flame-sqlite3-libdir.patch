@@ -1,0 +1,34 @@
+--- a/node_modules/sqlite3/binding.gyp
++++ b/node_modules/sqlite3/binding.gyp
+@@ -1,7 +1,13 @@
+ {
+   "includes": [ "deps/common-sqlite.gypi" ],
+   "variables": {
+-      "sqlite%":"internal",
++      "variables": {
++        "sqlite%":"internal",
++      },
++      "sqlite%":"<(sqlite)",
++      # Directory holding the external SQLite library; override when it is not
++      # <(sqlite)/lib (for example lib64 on multilib systems).
++      "sqlite_libdir%":"<(sqlite)/lib",
+       "sqlite_libname%":"sqlite3",
+       "module_name": "node_sqlite3",
+   },
+@@ -27,13 +33,13 @@
+                "-l<(sqlite_libname)"
+             ],
+             "conditions": [
+-              [ "OS=='linux'", {"libraries+":["-Wl,-rpath=<@(sqlite)/lib"]} ],
+-              [ "OS!='win'", {"libraries+":["-L<@(sqlite)/lib"]} ]
++              [ "OS=='linux'", {"libraries+":["-Wl,-rpath=<@(sqlite_libdir)"]} ],
++              [ "OS!='win'", {"libraries+":["-L<@(sqlite_libdir)"]} ]
+             ],
+             'msvs_settings': {
+               'VCLinkerTool': {
+                 'AdditionalLibraryDirectories': [
+-                  '<(sqlite)/lib'
++                  '<(sqlite_libdir)'
+                 ],
+               },
+             }

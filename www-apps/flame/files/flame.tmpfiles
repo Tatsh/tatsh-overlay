@@ -1,0 +1,2 @@
+d /var/lib/flame/data 0750 flame flame -
+d /var/lib/flame/public 0750 flame flame -

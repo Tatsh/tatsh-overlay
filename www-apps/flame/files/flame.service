@@ -1,0 +1,18 @@
+[Unit]
+Description=Flame self-hosted start page
+Documentation=https://github.com/pawelmalak/flame
+After=network.target
+
+[Service]
+User=flame
+Group=flame
+# Flame resolves its data and config paths relative to the working directory.
+WorkingDirectory=@APPDIR@
+# VERSION is required: it names the database backups (upstream sets it in .env).
+Environment=NODE_ENV=production PORT=5005 VERSION=@PV@
+EnvironmentFile=-/etc/flame.conf
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
