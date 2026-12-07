@@ -16,8 +16,14 @@ app-misc/deltona:media - Media utilities like wait-for-disc and add-info-json
 app-misc/deltona:string - String utilities like is-ascii and ucwords
 app-misc/deltona:wine - Utilities for Wine like mkwineprefix and wineshell
 app-misc/deltona:www - Internet-related utilities like where-from and chrome-bisect-flags
+app-office/deckcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+app-office/designcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
 app-office/glabels:barcode - Enable barcode support with app-text/barcode
 app-office/glabels:qrcode - Enables QR code support with media-gfx/qrencode
+app-office/gridcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+app-office/pdfcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+app-office/wordcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+app-pda/libirecovery:udev - Install udev rules for devices in Recovery and DFU modes
 dev-games/libdragon:roms - Build the examples and install their N64 ROM images
 dev-games/ps2-ee-binutils:gdb - Build the GNU debugger for the Emotion Engine
 dev-libs/bincookie:tools - Install extra tools
@@ -32,6 +38,7 @@ dev-python/misaki:l10n_en - English localization
 dev-python/numba:tbb - Build with TBB support
 dev-python/snowflake-connector-python:pandas - Enable pandas support
 dev-qt/qtwebkit:video - Enable video playback support
+dev-util/apktool:tools - Add Android SDK build tools support
 dev-util/ghidra-mcp-bin:scripts - Install the Ghidra scripts from upstream's repository, which its release archive does not contain
 games-action/coastline:discord - Show the race in Discord Rich Presence through the local Discord client
 games-action/re3:sanitizer - Build with address sanitiser for better crash logs
@@ -236,6 +243,8 @@ media-fonts/noto:pau-cin-hau - Install font for Pau Cin Hau script
 media-fonts/noto:phagspa - Install for 'Phags-pa script
 media-fonts/noto:runic - Install Runic font
 media-fonts/noto:symbols - Install Symbols fonts
+media-gfx/anicraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+media-gfx/cadcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
 media-gfx/f3d:alembic - Support for Alembic (.abc) files via media-gfx/alembic
 media-gfx/f3d:assimp - Support for FBX, DAE, OFF, DXF, X and 3MF files via media-libs/assimp
 media-gfx/f3d:exr - Support for OpenEXR images via media-libs/openexr
@@ -244,9 +253,23 @@ media-gfx/f3d:occt - Support for STEP, IGES, BREP and XBF files via sci-libs/ope
 media-gfx/f3d:pdal - Support for point cloud file formats via PDAL
 media-gfx/f3d:vdb - Support for OpenVDB (.vdb) files
 media-gfx/f3d:webp - Support for WebP images via media-libs/libwebp
+media-gfx/figcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+media-gfx/lightcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+media-gfx/materialcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+media-gfx/photocraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
 media-gfx/quickpvr:gui - Build the Qt 6 image format plugin (Gwenview and other Qt applications)
 media-gfx/quickpvr:kde - Build the KIO thumbnailer and KFileMetaData extractor for Dolphin
+media-gfx/texturecraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+media-gfx/vectorcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+media-sound/shairport-sync:airplay2 - Support AirPlay 2 (needs net-misc/nqptp running)
+media-sound/shairport-sync:mpris - Provide the MPRIS D-Bus interface
+media-sound/shairport-sync:mqtt - Publish metadata and accept commands over MQTT
+media-sound/shairport-sync:pipewire - Output audio through media-video/pipewire
+media-sound/shairport-sync:soxr - Use media-libs/soxr for interpolation
+media-sound/soundcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
+media-sound/tageditor:webengine - Show file information in a web view using dev-qt/qtwebengine
 media-sound/vgmtrans:gui - Build the Qt interface, which uses the proprietary BASS audio library upstream ships as binaries
+media-video/filmcraft:fonts - Embed the fallback fonts from media-fonts/craft-fonts (Japanese, Korean, Hebrew, Indic scripts and UI symbols)
 media-video/freemkv:gui - Build the GTK4/libadwaita desktop app
 media-video/freemkv:server - Build the unattended rip server and its web UI
 media-video/magewell-pro-capture:weave - Do not enable deinterlacing. Warning: this stops "mwcap-control --video-output-deinterlace ..." from working.
@@ -254,6 +277,11 @@ media-video/tbc-tools:teletext - Enable teletext export in ld-process-vbi
 media-video/vapoursynth:asm - Enable assembler code for x86 CPUs (requires dev-lang/yasm). Only valid on amd64 or x86.
 media-video/vapoursynth:guard-pattern - Adds 32 bytes on the left and the right sides of each frame, fills them with a certain value, and checks their integrity after each filter. It can be used to detect buggy filters that write a little outside the frame.
 net-dns/pihole:cron - Installs cron job
+net-im/janus-gateway:data-channels - Support WebRTC data channels via net-libs/usrsctp
+net-im/janus-gateway:opus - Build the AudioBridge plugin (audio mixing)
+net-im/janus-gateway:post-processing - Build janus-pp-rec to convert recordings into media files
+net-im/janus-gateway:rest - Build the HTTP REST transport with net-libs/libmicrohttpd
+net-im/janus-gateway:websockets - Build the WebSockets transport and event handler
 net-misc/curl-impersonate:clients - Install the curl wrapper scripts
 net-misc/localsend-bin:cli - Install the localsend-cli command line client
 sci-libs/vtk:all-modules - Build all modules
@@ -288,6 +316,10 @@ sys-apps/kylemanna-systemd-utils:tahoe - Install Tahoe-related services
 sys-apps/kylemanna-systemd-utils:youtube - Install YouTube TV service
 www-apps/kokoro-fastapi:standalone - Install service files for standalone mode.
 www-apps/tabbyapi:standalone - Install service files for standalone mode.
+www-client/northstar-browser:av1 - Decode AV1 video with media-libs/dav1d
+www-client/northstar-browser:avif - Decode AVIF images with media-libs/libavif
+www-client/northstar-browser:h264 - Decode H.264 video with media-libs/openh264
+www-client/northstar-browser:vp9 - Decode VP8/VP9 video with media-libs/libvpx
 x11-misc/rom-properties:achievements - Enable achievement pop-ups.
 x11-misc/rom-properties:astc - Enable ASTC texture support
 x11-misc/rom-properties:cli - Build rpcli command.
