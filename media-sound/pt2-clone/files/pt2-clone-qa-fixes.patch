@@ -1,0 +1,22 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d5c9ccf..90c253d 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.7)
++cmake_minimum_required(VERSION 3.10)
+ 
+ project(pt2-clone)
+ 
+diff --git a/release/other/Freedesktop.org Resources/ProTracker 2 clone.desktop b/release/other/Freedesktop.org Resources/ProTracker 2 clone.desktop
+index feb3437..280ac22 100755
+--- a/release/other/Freedesktop.org Resources/ProTracker 2 clone.desktop	
++++ b/release/other/Freedesktop.org Resources/ProTracker 2 clone.desktop	
+@@ -6,7 +6,6 @@ Name[fr]=Clone de ProTracker 2
+ Comment=
+ Exec=pt2-clone
+ Icon=ProTracker 2 clone
+-Path=
+ Terminal=false
+ StartupNotify=false
+ Categories=AudioVideo;Audio;AudioVideoEditing;Sequencer;
