@@ -1,0 +1,26 @@
+--- a/src/main/java/wasm/format/StructureBuilder.java
++++ b/src/main/java/wasm/format/StructureBuilder.java
+@@ -17,6 +17,8 @@
+ 
+ import java.io.IOException;
+ 
++import ghidra.program.model.data.DataTypeDependencyException;
++import ghidra.program.database.data.DataTypeUtilities;
+ import ghidra.app.util.bin.LEB128Info;
+ import ghidra.app.util.bin.StructConverter;
+ import ghidra.program.model.data.ArrayDataType;
+@@ -46,7 +48,13 @@
+ 
+ 			dataType = dataType.clone(dataMgr);
+ 
+-			checkAncestry(dataType);
++			try {
++				// Ghidra 12.2 moved this to DataTypeUtilities and made it checked.
++				DataTypeUtilities.checkAncestry(this, dataType);
++			}
++			catch (DataTypeDependencyException e) {
++				throw new IllegalArgumentException(e.getMessage(), e);
++			}
+ 
+ 			DataTypeComponentImpl dtc;
+ 			int offset = structLength;
