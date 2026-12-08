@@ -172,6 +172,7 @@ basepack
 baserom
 basetest
 bashcomp
+bashlex
 basiliskii
 bassa
 bassavah
@@ -328,6 +329,7 @@ cget
 cglue
 cgns
 cgnslib
+cgzirim
 chailove
 chakma
 cham
@@ -386,6 +388,7 @@ cmakelibs
 cmakelists
 cmakerc
 cmark
+cmarkgfm
 cmdpack
 cmocka
 cmrc
@@ -934,6 +937,7 @@ esysroot
 ethteck
 eukaryot
 evalex
+evals
 evanmiller
 evdev
 eventlists
@@ -947,6 +951,7 @@ existance
 exllamav
 exoddus
 exok
+explainshell
 exprtk
 extconf
 extensionmanager
@@ -1116,6 +1121,7 @@ gearboy
 gearcoleco
 gearsystem
 gekkio
+genai
 genconfig
 gendisc
 genout
@@ -1216,6 +1222,7 @@ guessit
 guicommon
 guidefor
 guidocella
+gunicorn
 gvim
 gwenview
 hackerb
@@ -1293,6 +1300,7 @@ icloudpy
 icudt
 idaapi
 idalib
+idank
 idapro
 idevice
 idna
@@ -1337,6 +1345,7 @@ instanceconnectcli
 instr
 integ
 intellivision
+internetarchive
 interp
 interprocedural
 intervaltree
@@ -1582,6 +1591,7 @@ libchdr
 libcimgui
 libclang
 libclosure
+libcmark
 libco
 libcody's
 libconfig
@@ -1647,6 +1657,7 @@ libimob
 libimobiledevice
 libinfo
 libirecovery
+libjawt's
 libjpeg
 libjq
 libkqueue
@@ -1873,6 +1884,7 @@ lusb
 lutro
 lvulkan
 lwip
+lwjgl
 lxml
 lycheeverse
 lzee
@@ -2100,6 +2112,7 @@ muvsfunc
 mvsfunc
 mvtools
 mwcap
+mwclient
 mwilliamson
 mxmlnkn
 mycmakeargs
@@ -2836,6 +2849,7 @@ sascha
 sasl
 satoh
 saurashtra
+saveweb
 savoirfairelinux
 sbclaude
 scanny
@@ -3139,6 +3153,7 @@ texturecraft
 tgbdual
 thaana
 tham
+theacodes
 thealexbarney
 themida
 themida's
@@ -3430,6 +3445,7 @@ wifi
 wiimm
 wiimms
 wiimote
+wikiteam
 willems
 williballenthin
 wincompatible
@@ -3450,6 +3466,7 @@ woile
 wolfpld
 wolfssl
 wordadd
+wprivate
 wrapt
 writable
 writedup
