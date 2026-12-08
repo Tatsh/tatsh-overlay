@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh disable=SC2034
+
+: "${EXPLAINSHELL_BIND:=127.0.0.1:5000}"
+
+command="/usr/bin/gunicorn"
+command_args="-w 2 --threads 4 --preload -b ${EXPLAINSHELL_BIND} explainshell.web:create_app()"
+command_user="explainshell:explainshell"
+command_background=true
+pidfile="/run/${RC_SVCNAME}.pid"
+supervisor=supervise-daemon
+
+depend() {
+	need net
+	use logger
+}
+
+start_pre() {
+	export DB_PATH=/usr/share/explainshell/explainshell.db DEBUG=false
+}
