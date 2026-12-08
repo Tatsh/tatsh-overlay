@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/virtualjaguar-libretro"
-LIBRETRO_COMMIT_SHA="34696082dbc0448caf23aa4ecb5ed40817cb8da0"
+LIBRETRO_COMMIT_SHA="a8311aaa666a7e5c72fc1526fa22b691bfacb533"
 inherit libretro-core
 
 DESCRIPTION="Virtual Jaguar libretro port (Atari Jaguar)"
