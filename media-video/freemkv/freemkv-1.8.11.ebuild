@@ -95,6 +95,7 @@ CRATES="
 	inout@0.2.5
 	isolang@2.4.0
 	itoa@1.0.18
+	js-sys@0.3.107
 	lazy_static@1.5.1
 	libadwaita-sys@0.7.2
 	libadwaita@0.7.2
@@ -157,6 +158,7 @@ CRATES="
 	rustls-pki-types@1.15.1
 	rustls-webpki@0.103.16
 	rustls@0.23.46
+	rustversion@1.0.23
 	semver@1.0.28
 	serde@1.0.229
 	serde_core@1.0.229
@@ -201,7 +203,7 @@ CRATES="
 	tracing-serde@0.2.0
 	tracing-subscriber@0.3.23
 	tracing@0.1.44
-	typed-path@0.12.3
+	typed-path@0.13.0
 	typenum@1.20.1
 	unicode-ident@1.0.27
 	untrusted@0.9.0
@@ -214,6 +216,10 @@ CRATES="
 	version-compare@0.2.1
 	version_check@0.9.5
 	wasi@0.11.1+wasi-snapshot-preview1
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-bindgen@0.2.130
 	webpki-roots@1.0.10
 	windows-collections@0.3.2
 	windows-core@0.62.2
@@ -250,7 +256,7 @@ CRATES="
 	zerotrie@0.2.5
 	zerovec-derive@0.11.6
 	zerovec@0.11.8
-	zip@9.0.5
+	zip@9.1.3
 	zlib-rs@0.6.8
 	zmij@1.0.23
 	zopfli@0.8.4
@@ -258,11 +264,11 @@ CRATES="
 
 # The freemkv crates are not on crates.io; upstream pulls them from git tags.
 declare -A GIT_CRATES=(
-	[freemkv-engine]='https://github.com/freemkv/freemkv-engine;2c2b426c058a03d2140576f891d655eeb5fce6b1;freemkv-engine-%commit%'
-	[freemkv-i18n]='https://github.com/freemkv/freemkv-i18n;47568fa990a5699815654397bbe00a453bfb7d4b;freemkv-i18n-%commit%'
-	[freemkv-keysources]='https://github.com/freemkv/freemkv-keysources;96cf993c36f6143345c9fe00821ac303238b8602;freemkv-keysources-%commit%'
-	[freemkv-unlock]='https://github.com/freemkv/freemkv-unlock;03933fc05ea6c97751b79f44eb19a274d3441c1f;freemkv-unlock-%commit%'
-	[libfreemkv]='https://github.com/freemkv/libfreemkv;c0c5fffbc0a2fff8c8f1d8e75279b73f855ab3f5;libfreemkv-%commit%'
+	[freemkv-engine]='https://github.com/freemkv/freemkv-engine;2e77d1b276275ff118e4c6303b3f7675bcc6000f;freemkv-engine-%commit%'
+	[freemkv-i18n]='https://github.com/freemkv/freemkv-i18n;4a48f54b0d194e31feae34c8bfa49712d980bcab;freemkv-i18n-%commit%'
+	[freemkv-keysources]='https://github.com/freemkv/freemkv-keysources;cb4b235dc5658442b47434b6848b313bb75346da;freemkv-keysources-%commit%'
+	[freemkv-unlock]='https://github.com/freemkv/freemkv-unlock;dbe4a0b9cf2a67f449612e5b9dad9ad58e01983a;freemkv-unlock-%commit%'
+	[libfreemkv]='https://github.com/freemkv/libfreemkv;61fa081c3b183eeeea4842c01d7e37597d882f87;libfreemkv-%commit%'
 )
 
 RUST_MIN_VER="1.98.1"
