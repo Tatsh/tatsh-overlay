@@ -5,11 +5,11 @@ EAPI=8
 
 inherit toolchain-funcs
 
-MY_COMMIT="014fdd9"
+MY_COMMIT="b26709a2674497d0fa8d39ac6bf50c0b158f31be"
 
 DESCRIPTION="Supermodel fork with Sinden lightgun and ManyMouse support"
 HOMEPAGE="https://github.com/DirtBagXon/model3emu-code-sinden"
-SRC_URI="https://github.com/DirtBagXon/model3emu-code-sinden/archive/refs/tags/${MY_COMMIT}.tar.gz -> ${P}.gh.tar.gz"
+SRC_URI="https://github.com/DirtBagXon/model3emu-code-sinden/archive/${MY_COMMIT}.tar.gz -> ${P}.gh.tar.gz"
 S="${WORKDIR}/model3emu-code-sinden-${MY_COMMIT}"
 
 LICENSE="GPL-3"
