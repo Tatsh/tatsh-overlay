@@ -53,8 +53,6 @@ RDEPEND="${DEPEND}
 PATCHES=(
 	"${FILESDIR}/${PN}-no-install-cache-update.patch"
 	"${FILESDIR}/${PN}-vendor-datadir.patch"
-	# PAL-M is a 30-frame system; VITC frames 25-29 were rejected.
-	"${FILESDIR}/${PN}-vitc-pal-m-30-frame.patch"
 )
 
 pkg_setup() {
