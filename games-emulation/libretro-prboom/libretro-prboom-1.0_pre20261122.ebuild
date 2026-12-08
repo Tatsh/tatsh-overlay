@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/libretro-prboom"
-LIBRETRO_COMMIT_SHA="4849268e7342494193f2bbf2d0128a751cf58da7"
+LIBRETRO_COMMIT_SHA="ab781e69a8bdb1e8b086df960b09a786f69850f1"
 
 inherit libretro libretro-core toolchain-funcs
 
