@@ -3,26 +3,29 @@
 
 EAPI=8
 
-CRATES=""
+CRATES="
+"
 
-RUST_MIN_VER="1.98.0"
+RUST_MIN_VER="1.100.0"
 
 inherit cargo desktop xdg
 
 DESCRIPTION="N64 emulator written in Rust"
 HOMEPAGE="https://github.com/gopher64/gopher64"
-PARALLEL_RDP_STANDALONE_SHA="388d70f5835b352d841d9d9e5a08c5de01470f41"
-RCHEEVOS_SHA="2ad0b8672f68a48148620164510b963039e49eb1"
+PARALLEL_RDP_STANDALONE_SHA="c2d02a6c140775f34eca86b4c7c9af83598eac46"
+RCHEEVOS_SHA="1433173220a7eaede6a9ed7a18e94117be1821e0"
 SRC_URI="https://github.com/${PN}/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	https://github.com/Themaister/parallel-rdp-standalone/archive/${PARALLEL_RDP_STANDALONE_SHA}.tar.gz -> ${PN}-parallel-rdp-standalone-${PARALLEL_RDP_STANDALONE_SHA:0:7}.tar.gz
+	https://github.com/gopher64/parallel-rdp-standalone/archive/${PARALLEL_RDP_STANDALONE_SHA}.tar.gz -> ${PN}-parallel-rdp-standalone-${PARALLEL_RDP_STANDALONE_SHA:0:7}.tar.gz
 	https://github.com/RetroAchievements/rcheevos/archive/${RCHEEVOS_SHA}.tar.gz -> ${PN}-rcheevos-${RCHEEVOS_SHA:0:7}.tar.gz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-crates.tar.xz"
 
 LICENSE="GPL-3"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD-2 BSD BZIP2 Boost-1.0 CC0-1.0 ISC MIT MPL-2.0 UoI-NCSA
-	Unicode-3.0 Unlicense ZLIB
+	Apache-2.0 BSD-2 BSD Boost-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0
+	Unicode-3.0 Unlicense ZLIB BZIP2
+	|| ( CC0-1.0 MIT-0 )
+	|| ( GPL-3 )
 "
 SLOT="0"
 KEYWORDS="~amd64"
@@ -38,6 +41,9 @@ src_prepare() {
 	mv "${WORKDIR}/parallel-rdp-standalone-${PARALLEL_RDP_STANDALONE_SHA}" parallel-rdp/parallel-rdp-standalone || die
 	rmdir retroachievements/rcheevos || die
 	mv "${WORKDIR}/rcheevos-${RCHEEVOS_SHA}" retroachievements/rcheevos || die
+	# Upstream asks for Rust 1.100.1; the newest Rust in Gentoo is 1.100.0 and a point release adds
+	# no language features.
+	sed -e 's/^rust-version = "1.100.1"$/rust-version = "1.100.0"/' -i Cargo.toml || die
 	# Let the toolchain decide; -flto=thin conflicts with the system flags.
 	sed -re '/lto =.*/d' -i Cargo.toml || die
 	sed -re '/.*\.flag\("-flto=thin"\);/d' -i build.rs || die
