@@ -1,0 +1,19 @@
+[Unit]
+Description=CallFS REST API filesystem
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=callfs
+Group=callfs
+WorkingDirectory=/var/lib/callfs
+ExecStart=/usr/bin/callfs server --config /etc/callfs/config.yaml
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/callfs
+
+[Install]
+WantedBy=multi-user.target

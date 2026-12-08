@@ -1,0 +1,15 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh disable=SC2034
+
+command="/usr/bin/callfs"
+command_args="server --config /etc/callfs/config.yaml"
+command_user="callfs:callfs"
+command_background=true
+directory="/var/lib/callfs"
+pidfile="/run/${RC_SVCNAME}.pid"
+supervisor=supervise-daemon
+
+depend() {
+	need net
+	use dns logger postgresql redis
+}
