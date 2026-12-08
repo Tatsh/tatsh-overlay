@@ -1,0 +1,79 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -144,38 +144,45 @@
+ target_link_libraries(${PROJECT_NAME} miniz)
+ 
+ # bullet physics
+-set(BULLET2_MULTITHREADING       ON  CACHE INTERNAL "")
+-set(USE_MSVC_RUNTIME_LIBRARY_DLL ON  CACHE INTERNAL "")
+-set(USE_GRAPHICAL_BENCHMARK      OFF CACHE INTERNAL "")
+-set(BUILD_BULLET2_DEMOS          OFF CACHE INTERNAL "") # No samples
+-set(BUILD_OPENGL3_DEMOS          OFF CACHE INTERNAL "") # No samples
+-set(BUILD_UNIT_TESTS             OFF CACHE INTERNAL "") # No tests
+-set(BUILD_CPU_DEMOS              OFF CACHE INTERNAL "") # No samples
+-set(BUILD_EXTRAS                 OFF CACHE INTERNAL "") # No bugs
+-set(GLFW_BUILD_EXAMPLES          OFF CACHE INTERNAL "")
+-set(GLFW_BUILD_TESTS             OFF CACHE INTERNAL "")
+-set(GLFW_BUILD_DOCS              OFF CACHE INTERNAL "")
+-set(BUILD_BULLET3                OFF CACHE INTERNAL "") # Can use bullet2, bullet3 wants to build examples...
+-add_subdirectory(lib/bullet3)
+-if(NOT MSVC)
+-  target_compile_options(BulletDynamics         PRIVATE -Wno-argument-outside-range)
+-  target_compile_options(BulletInverseDynamics  PRIVATE -Wno-argument-outside-range)
+-  target_compile_options(BulletSoftBody         PRIVATE -Wno-argument-outside-range)
+-  target_compile_options(Bullet3Common          PRIVATE -Wno-argument-outside-range)
+-  target_compile_options(BulletCollision        PRIVATE -Wno-argument-outside-range)
+-  target_compile_options(LinearMath             PRIVATE -Wno-argument-outside-range)
+-endif()
+-if(NOT MSVC AND NOT APPLE AND NOT ${CMAKE_CXX_COMPILER_ID} MATCHES "Clang")
+-  target_compile_options(BulletDynamics         PRIVATE -Wno-stringop-overflow)
+-  target_compile_options(BulletInverseDynamics  PRIVATE -Wno-stringop-overflow)
+-  target_compile_options(BulletSoftBody         PRIVATE -Wno-stringop-overflow)
+-  target_compile_options(Bullet3Common          PRIVATE -Wno-stringop-overflow)
+-  target_compile_options(BulletCollision        PRIVATE -Wno-stringop-overflow)
+-  target_compile_options(LinearMath             PRIVATE -Wno-stringop-overflow)
+-endif()
++option(OPENGOTHIC_SYSTEM_BULLET "Use the system Bullet instead of lib/bullet3" OFF)
++if(OPENGOTHIC_SYSTEM_BULLET)
++  find_package(Bullet REQUIRED)
++  include_directories(${BULLET_INCLUDE_DIRS})
++  target_link_libraries(${PROJECT_NAME} ${BULLET_LIBRARIES})
++else()
++  set(BULLET2_MULTITHREADING       ON  CACHE INTERNAL "")
++  set(USE_MSVC_RUNTIME_LIBRARY_DLL ON  CACHE INTERNAL "")
++  set(USE_GRAPHICAL_BENCHMARK      OFF CACHE INTERNAL "")
++  set(BUILD_BULLET2_DEMOS          OFF CACHE INTERNAL "") # No samples
++  set(BUILD_OPENGL3_DEMOS          OFF CACHE INTERNAL "") # No samples
++  set(BUILD_UNIT_TESTS             OFF CACHE INTERNAL "") # No tests
++  set(BUILD_CPU_DEMOS              OFF CACHE INTERNAL "") # No samples
++  set(BUILD_EXTRAS                 OFF CACHE INTERNAL "") # No bugs
++  set(GLFW_BUILD_EXAMPLES          OFF CACHE INTERNAL "")
++  set(GLFW_BUILD_TESTS             OFF CACHE INTERNAL "")
++  set(GLFW_BUILD_DOCS              OFF CACHE INTERNAL "")
++  set(BUILD_BULLET3                OFF CACHE INTERNAL "") # Can use bullet2, bullet3 wants to build examples...
++  add_subdirectory(lib/bullet3)
++  if(NOT MSVC)
++    target_compile_options(BulletDynamics         PRIVATE -Wno-argument-outside-range)
++    target_compile_options(BulletInverseDynamics  PRIVATE -Wno-argument-outside-range)
++    target_compile_options(BulletSoftBody         PRIVATE -Wno-argument-outside-range)
++    target_compile_options(Bullet3Common          PRIVATE -Wno-argument-outside-range)
++    target_compile_options(BulletCollision        PRIVATE -Wno-argument-outside-range)
++    target_compile_options(LinearMath             PRIVATE -Wno-argument-outside-range)
++  endif()
++  if(NOT MSVC AND NOT APPLE AND NOT ${CMAKE_CXX_COMPILER_ID} MATCHES "Clang")
++    target_compile_options(BulletDynamics         PRIVATE -Wno-stringop-overflow)
++    target_compile_options(BulletInverseDynamics  PRIVATE -Wno-stringop-overflow)
++    target_compile_options(BulletSoftBody         PRIVATE -Wno-stringop-overflow)
++    target_compile_options(Bullet3Common          PRIVATE -Wno-stringop-overflow)
++    target_compile_options(BulletCollision        PRIVATE -Wno-stringop-overflow)
++    target_compile_options(LinearMath             PRIVATE -Wno-stringop-overflow)
++  endif()
+ 
+-include_directories(lib/bullet3/src)
+-target_link_libraries(${PROJECT_NAME} BulletDynamics BulletCollision LinearMath)
++  include_directories(lib/bullet3/src)
++  target_link_libraries(${PROJECT_NAME} BulletDynamics BulletCollision LinearMath)
++endif()
+ 
+ # script for launching in binary directory
+ if(WIN32)
