@@ -8,9 +8,9 @@ inherit cmake desktop multiprocessing xdg
 
 DESCRIPTION="Experimental Symbian OS emulator"
 HOMEPAGE="https://eka2l1.com https://github.com/EKA2L1/EKA2L1"
-SHA="775cd7ae68fa466377eeddcfb44d434f0465fb54"
+SHA="f8ee8b7d7927b5c64e80c6ec3e36722a44a0add1"
 CAPSTONE_SHA="52c66920fc7bfa15fd9626dfd9f646c698aaa99b"
-_DYNARMIC_SHA="855e885288fc21a616ed07ee4437f34abe7c3922"
+_DYNARMIC_SHA="9652aac386b4b62e6e8951b8fa6ddb42dae7d990"
 FFMPEG_SHA="569633bfe198554354afefa59859a871ee28e551"
 LIBFAT_SHA="ea55c7a718780057e7fe0224d7423c4279fd3df7"
 LIBTESS2_SHA="fc52516467dfa124bdd967c15c7cf9faf02a34ca"
@@ -86,7 +86,10 @@ BDEPEND="dev-qt/qttools:6[linguist]
 	virtual/pkgconfig
 	amd64? ( dev-lang/nasm )"
 
-PATCHES=( "${FILESDIR}/${PN}-system-libs.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-cstring.patch"
+	"${FILESDIR}/${PN}-system-libs.patch"
+)
 
 src_prepare() {
 	local ext="${S}/src/external" dir

@@ -1,0 +1,22 @@
+These files call std::memcpy and std::strcmp, which are declared in <cstring>.
+
+--- a/src/emu/common/src/localizer.cpp
++++ b/src/emu/common/src/localizer.cpp
+@@ -24,6 +24,7 @@
+ 
+ #include <fmt/format.h>
+ #include <pugixml.hpp>
++#include <cstring>
+ 
+ namespace eka2l1::common {
+     static const char *LANGUAGE_CODE_ARR[] = {
+--- a/src/emu/cpu/src/arm_analyser_capstone.cpp
++++ b/src/emu/cpu/src/arm_analyser_capstone.cpp
+@@ -22,6 +22,7 @@
+ #include <cpu/arm_analyser_capstone.h>
+ 
+ #include <common/log.h>
++#include <cstring>
+ 
+ namespace eka2l1::arm {
+ 

@@ -1,8 +1,6 @@
 Use system libraries instead of bundled submodules, and never FetchContent libuv.
 Respect user flags in the bundled FFmpeg.
 
-diff --git a/src/emu/kernel/src/codeseg.cpp b/src/emu/kernel/src/codeseg.cpp
-index 183b758b0..300f750a2 100644
 --- a/src/emu/kernel/src/codeseg.cpp
 +++ b/src/emu/kernel/src/codeseg.cpp
 @@ -23,7 +23,7 @@
@@ -14,11 +12,9 @@ index 183b758b0..300f750a2 100644
  #include <utils/consts.h>
  
  #include <algorithm>
-diff --git a/src/external/CMakeLists.txt b/src/external/CMakeLists.txt
-index 7f4e28f72..afd335955 100644
 --- a/src/external/CMakeLists.txt
 +++ b/src/external/CMakeLists.txt
-@@ -17,109 +17,19 @@ set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
+@@ -17,109 +17,19 @@
  # is disabled, and the two we actually need - LZMA for 7z, zlib for zip - are built from the xz and zlib
  # submodules and handed to libarchive below. To add another compression method later, build it here the
  # same way rather than turning its ENABLE_ switch back on.
@@ -109,15 +105,9 @@ index 7f4e28f72..afd335955 100644
 -set(CMAKE_TRY_COMPILE_TARGET_TYPE EXECUTABLE)
 -
 -add_subdirectory(libarchive EXCLUDE_FROM_ALL)
-+# Gentoo: use system libraries. Their imported targets must be visible to src/emu.
-+set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL ON)
-+find_package(PkgConfig REQUIRED)
- 
+-
 -set(CMAKE_TRY_COMPILE_TARGET_TYPE ${EKA2L1_SAVED_TRY_COMPILE_TARGET_TYPE})
-+find_package(ZLIB REQUIRED)
-+add_library(zlibstatic INTERFACE)
-+target_link_libraries(zlibstatic INTERFACE ZLIB::ZLIB)
- 
+-
 -set(BUILD_SHARED_LIBS ${EKA2L1_SAVED_BUILD_SHARED_LIBS})
 -
 -# archive.h declares everything __declspec(dllimport) on Windows unless LIBARCHIVE_STATIC is defined,
@@ -128,6 +118,14 @@ index 7f4e28f72..afd335955 100644
 -    set_property(TARGET liblzma PROPERTY POSITION_INDEPENDENT_CODE ON)
 -    set_property(TARGET archive_static PROPERTY POSITION_INDEPENDENT_CODE ON)
 -endif()
++# Gentoo: use system libraries. Their imported targets must be visible to src/emu.
++set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL ON)
++find_package(PkgConfig REQUIRED)
++
++find_package(ZLIB REQUIRED)
++add_library(zlibstatic INTERFACE)
++target_link_libraries(zlibstatic INTERFACE ZLIB::ZLIB)
++
 +pkg_check_modules(LIBARCHIVE REQUIRED IMPORTED_TARGET libarchive)
 +add_library(archive_static INTERFACE)
 +target_link_libraries(archive_static INTERFACE PkgConfig::LIBARCHIVE)
@@ -137,7 +135,7 @@ index 7f4e28f72..afd335955 100644
  if (ANDROID)
      add_definitions(-DBOOST_ERROR_CODE_HEADER_ONLY
              -DBOOST_SYSTEM_NO_LIB
-@@ -133,17 +43,11 @@ if (ANDROID)
+@@ -133,21 +43,11 @@
  endif()
  
  # PugiXML
@@ -145,12 +143,16 @@ index 7f4e28f72..afd335955 100644
 -    pugixml/src/pugiconfig.hpp
 -    pugixml/src/pugixml.cpp
 -    pugixml/src/pugixml.hpp)
+-
+-target_include_directories(pugixml PUBLIC pugixml/src)
 +find_package(pugixml REQUIRED)
  
--target_include_directories(pugixml PUBLIC pugixml/src)
--
 -# fmt
 -add_subdirectory(fmt)
+-if (ANDROID)
+-    # fmt 11.2 uses malloc/free in a public header without including <stdlib.h>.
+-    target_compile_options(fmt PUBLIC "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include stdlib.h>")
+-endif()
 -add_library(fmt::fmt ALIAS fmt)
 -set (fmt_DIR fmt)
 +find_package(fmt REQUIRED)
@@ -159,7 +161,7 @@ index 7f4e28f72..afd335955 100644
  
  set(CMAKE_REQUIRED_QUIET 1)
  
-@@ -182,31 +86,18 @@ if (EKA2L1_ENABLE_SCRIPTING_ABILITY AND EKA2L1_SCRIPTING_LUA)
+@@ -186,31 +86,18 @@
              set(LUA_DLL_PATH "${CMAKE_CURRENT_SOURCE_DIR}/luajit-android/x86_64/libluajit.so")
  		endif()
      else()
@@ -186,20 +188,21 @@ index 7f4e28f72..afd335955 100644
 -option (SPDLOG_FMT_EXTERNAL "Use external fmt library instead of bundled" ON)
 -
 -add_subdirectory(spdlog)
-+find_package(spdlog REQUIRED)
-+add_library(spdlog INTERFACE)
-+target_link_libraries(spdlog INTERFACE spdlog::spdlog)
- 
+-
 -# GLM
 -option (GLM_TEST_ENABLE "Enable glm tests" OFF)
 -add_subdirectory(glm)
++find_package(spdlog REQUIRED)
++add_library(spdlog INTERFACE)
++target_link_libraries(spdlog INTERFACE spdlog::spdlog)
++
 +find_package(glm REQUIRED)
 +add_library(glm INTERFACE)
 +target_link_libraries(glm INTERFACE glm::glm)
  
  # Dynarmic: disable tests
  option(DYNARMIC_TESTS "Enable dynarmic tests" OFF)
-@@ -227,8 +118,7 @@ set(PLUTOVG_BUILD_EXAMPLES OFF CACHE BOOL "Disable plutovg examples" FORCE)
+@@ -235,8 +122,7 @@
  set(LUNASVG_DISABLE_LOAD_SYSTEM_FONTS ON CACHE BOOL "Skip OS font directories" FORCE)
  add_subdirectory(lunasvg)
  
@@ -209,31 +212,36 @@ index 7f4e28f72..afd335955 100644
  
  if (MSVC)
      add_library(libdemangle
-@@ -243,13 +133,8 @@ target_include_directories(glad PUBLIC glad/include)
+@@ -251,13 +137,8 @@
  
  #stb
  add_library(stb INTERFACE)
 -target_include_directories(stb INTERFACE stb)
--
++target_include_directories(stb INTERFACE /usr/include/stb)
+ 
 -#catch2
 -option (CATCH_BUILD_TESTING "Build catch testing" OFF)
 -option (CATCH_ENABLE_WERROR "Disable catch werror" OFF)
-+target_include_directories(stb INTERFACE /usr/include/stb)
- 
+-
 -add_subdirectory(Catch2)
  
  # Microprofile
  add_library(microprofile STATIC microprofile/microprofile.cpp microprofile/microprofile.h)
-@@ -258,45 +143,15 @@ set_property(TARGET microprofile PROPERTY CXX_STANDARD 11)
+@@ -266,51 +147,15 @@
  target_compile_definitions(microprofile PUBLIC MICROPROFILE_ENABLED=0 MICROPROFILE_GPU_TIMERS=0)
  
  ## XXHash
 -add_library(xxHash STATIC xxHash/xxhash.c)
 -target_include_directories(xxHash PUBLIC xxHash)
+-
+-# Distributions that ship FFmpeg can link it instead of building the bundled one. Their FFmpeg lacks the EPOC Record
+-# demuxer of the bundled fork, and the AMR-NB encoder unless it was built with libopencore-amrnb.
+-option(EKA2L1_USE_SYSTEM_FFMPEG "Link the FFmpeg libraries of the system instead of building the bundled FFmpeg" OFF)
 +pkg_check_modules(XXHASH REQUIRED IMPORTED_TARGET libxxhash)
 +add_library(xxHash INTERFACE)
 +target_link_libraries(xxHash INTERFACE PkgConfig::XXHASH)
  
+-if (NOT EKA2L1_USE_SYSTEM_FFMPEG)
  ## opencore-amr: backs FFmpeg's libopencore_amrnb encoder.
 -set(OPENCORE_AMRNB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/opencore-amr/opencore/codecs_v2/audio/gsm_amr/amr_nb")
 -file(GLOB OPENCORE_AMRNB_SOURCES
@@ -270,6 +278,7 @@ index 7f4e28f72..afd335955 100644
 -    # The fixed-point codec shifts negative values by design; keep UBSan reports to code we maintain.
 -    target_compile_options(opencore-amrnb PRIVATE -x c -w -fno-sanitize=undefined)
 -endif()
+-endif()
 +pkg_check_modules(OPENCORE_AMRNB REQUIRED IMPORTED_TARGET opencore-amrnb)
 +add_library(opencore-amrnb INTERFACE)
 +target_include_directories(opencore-amrnb INTERFACE "${OPENCORE_AMRNB_INCLUDEDIR}/opencore-amrnb")
@@ -277,7 +286,7 @@ index 7f4e28f72..afd335955 100644
  
  if (BUILD_TOOLS)
      find_package(LibClang QUIET)
-@@ -333,7 +188,9 @@ if (NOT EKA2L1_IOS)
+@@ -348,7 +193,9 @@
      # iOS uses a native AURemoteIO audio_driver (see
      # src/emu/drivers/.../audiounit_ios). cubeb's bundled cubeb_audiounit.cpp
      # targets macOS CoreAudio HAL and doesn't cleanly compile on the iOS SDK.
@@ -288,7 +297,7 @@ index 7f4e28f72..afd335955 100644
  endif()
  
  
-@@ -364,18 +221,14 @@ add_subdirectory(libfat)
+@@ -385,18 +232,14 @@
  
  # mbedtls
  # The TLS driver links these targets; bundled test programs stay disabled.
@@ -313,7 +322,7 @@ index 7f4e28f72..afd335955 100644
  
  # miniBae. Later in driver, we will implement the full thing hopefully :D
  file(GLOB MINIBAE_SHARED_SOURCES
-@@ -400,27 +253,19 @@ set (TSF_INCLUDE ${CMAKE_CURRENT_SOURCE_DIR} CACHE INTERNAL "TSF include path")
+@@ -421,27 +264,19 @@
  # SDL2
  # Can't believe in 2022 the official CMake can't still ship a FindSDL2 with the program...
  if (NOT ANDROID AND NOT EKA2L1_IOS)
@@ -347,7 +356,7 @@ index 7f4e28f72..afd335955 100644
  set (BUILD_TESTING OFF CACHE INTERNAL "Enable testing with ctest." FORCE)
  # uvw would otherwise add -stdlib=libc++ as a PUBLIC compile option wherever libc++ is
  # installed, regardless of the standard library the rest of the build links against.
-@@ -431,12 +276,11 @@ add_subdirectory(uvlooper)
+@@ -461,12 +296,11 @@
  
  # UPNP
  
@@ -365,7 +374,7 @@ index 7f4e28f72..afd335955 100644
  
  # libtess2
  
-@@ -462,8 +306,7 @@ target_include_directories(libtess2 PUBLIC libtess2/Include)
+@@ -492,8 +326,7 @@
  add_subdirectory(RectangleBinPack)
  
  # Re2
@@ -375,7 +384,7 @@ index 7f4e28f72..afd335955 100644
  
  # Discord-RPC
  if(ENABLE_DISCORD_RICH_PRESENCE)
-@@ -473,31 +316,11 @@ endif()
+@@ -503,31 +336,11 @@
  add_library(thread-pool INTERFACE)
  target_include_directories(thread-pool INTERFACE thread-pool/include)
  
@@ -410,8 +419,6 @@ index 7f4e28f72..afd335955 100644
  set (LIBCXXABI_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/libcxxabi/include" PARENT_SCOPE)
  set (FRSML_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/FRSML/include" PARENT_SCOPE)
  set (GLM_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/glm" PARENT_SCOPE)
-diff --git a/src/external/ffmpeg/CMakeLists.txt b/src/external/ffmpeg/CMakeLists.txt
-index 51b9696..66e7c9f 100644
 --- a/src/external/ffmpeg/CMakeLists.txt
 +++ b/src/external/ffmpeg/CMakeLists.txt
 @@ -40,7 +40,7 @@ endif()
