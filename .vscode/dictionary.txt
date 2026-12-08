@@ -409,6 +409,7 @@ coleco
 color
 colorama
 colored
+coloredlogs
 colorful
 colorlog
 colors
@@ -429,6 +430,7 @@ configurator
 conftest
 contentunderstanding
 contrib
+conv
 coopdx
 cooperspencer
 copyfile
@@ -695,6 +697,7 @@ dllvm
 dllvmlite
 dlmalloc
 dlopened
+dlpack
 dlsym
 dlua
 dlus
@@ -1006,6 +1009,7 @@ fetchcontent
 ffast
 ffms
 fftw
+fhdk
 fiber
 fidb
 fidbf
@@ -1031,6 +1035,7 @@ flakefinder
 flamewing
 flashcarts
 flashplayer
+flatbuffers
 flavored
 fleep
 floathard
@@ -1388,6 +1393,7 @@ ircama
 irecovery
 iregex
 irem
+irfft
 irix
 iroco
 irssi
@@ -1398,6 +1404,7 @@ isodate
 israpps
 isrc
 isystem
+iterm
 itertools
 itsdangerous
 iuse
@@ -1431,7 +1438,6 @@ jemalloc
 jetpytools
 jgenesis
 jgeumlek
-jiaaro
 jieba
 jinja
 jinliu
@@ -1512,6 +1518,7 @@ kissfft
 kitgen
 kitware
 kiyamou
+kleidi
 klorfmorf
 kmod
 kodi
@@ -1721,6 +1728,7 @@ libreal
 librealcugan
 librealcugannv
 librealesrgan
+libregexp
 libresolv
 librespot
 libressl
@@ -1957,6 +1965,7 @@ materialcraft
 materialui
 math
 matiaskorhonen
+matmul
 matplotlib
 matrirc
 matthewbauer
@@ -2058,6 +2067,7 @@ mkorenkov
 mkwineprefix
 mlabbe
 mlir
+mlops
 mnamer
 mnsg
 mobilephone
@@ -2210,6 +2220,7 @@ nfsw
 nftables
 ngafar
 nghttp
+nhwc
 nicoretti
 nihstro
 nihui
@@ -2217,7 +2228,6 @@ nilbuild
 ninjaopts
 niquests
 njpgdsp
-nkwebkit
 nlohmann
 nlohmannjson
 nltk
@@ -2229,6 +2239,7 @@ noaccess
 nodedir
 nodemon
 nodetest
+noexecstack
 noextract
 nofetch
 nofile
@@ -2309,6 +2320,7 @@ omnisharp
 omnispeak
 onegreyonewhite
 oneshot
+onesided
 onmomo
 onnx
 onnxruntime
@@ -2343,6 +2355,7 @@ openvdb
 openw
 openwifipass
 openxr
+opset
 optfeature
 optflags
 opti
@@ -2698,6 +2711,7 @@ radiotap
 randers
 ranlib
 raphnet
+raphnetraw
 rapidcsv
 rapidfuzz
 rapidgzip
@@ -2785,6 +2799,7 @@ revealjs
 reversebox
 rewx
 rexzhang
+rfft
 rgbds
 rgui
 richgel
@@ -2814,6 +2829,7 @@ romusage
 ronaldoussoren
 roni
 rootdir
+roundtrip
 royshil
 rpcli
 rsdk
@@ -2841,6 +2857,7 @@ rwgame
 ryanmjacobs
 ryubing
 ryujinx
+safeint
 safetensors
 salescompel
 salmoria
@@ -2987,7 +3004,9 @@ socketio
 softcane
 softcap
 softfloat
+softlinking
 softmmu
+softsign
 sompeng
 soname
 sonames
@@ -3101,6 +3120,7 @@ sylheti
 sylotinagri
 symbolicate
 symbolicator
+sympy
 syms
 sysconf
 sysconfdir
@@ -3274,6 +3294,7 @@ unarr
 uncc
 uncompromisable
 unconfigured
+underprovided
 underthesea
 undertheseanlp
 undici
@@ -3369,7 +3390,6 @@ vladikcomper
 vmaf
 volk
 voltron
-vorbisenc
 vosf
 vpic
 vpinball
