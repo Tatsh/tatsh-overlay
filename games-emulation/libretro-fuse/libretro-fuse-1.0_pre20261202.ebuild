@@ -3,7 +3,7 @@
 
 EAPI=8
 LIBRETRO_REPO_NAME="libretro/fuse-libretro"
-LIBRETRO_COMMIT_SHA="7d9826bdc1e4faf658293fa94a16cea81fd26bba"
+LIBRETRO_COMMIT_SHA="17dc5532aa29448a764a922a1b99f57d5e308dde"
 
 inherit libretro-core
 
