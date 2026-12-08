@@ -3,11 +3,11 @@
 
 EAPI=8
 
-inherit desktop xdg
+inherit desktop toolchain-funcs xdg
 
 DESCRIPTION="PumpkinOS is a re-implementation of PalmOS"
 HOMEPAGE="https://github.com/migueletto/PumpkinOS https://pmig96.wordpress.com/category/palmos/"
-SHA="c81ee9eacfdd52cb0e0bea878fbce3d027df20ed"
+SHA="d8652a0e870c6648c41a350c8f18d82abb6c26cd"
 MY_PN="PumpkinOS"
 SRC_URI="https://github.com/migueletto/${MY_PN}/archive/${SHA}.tar.gz -> ${PN}-${SHA:0:7}.tar.gz"
 
@@ -16,7 +16,11 @@ LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
 
-DEPEND="media-libs/libsdl2"
+DEPEND="
+	media-libs/alsa-lib
+	media-libs/libsdl2[opengl]
+	virtual/opengl
+"
 RDEPEND="${DEPEND}"
 
 PATCHES=( "${FILESDIR}/${PN}-0001-copy-vfs.patch" )
@@ -27,28 +31,11 @@ src_prepare() {
 }
 
 src_compile() {
-	local DIR _ROOT dir
-	pushd src || die
-	DIR=$(pwd -P)
-	_ROOT="${DIR}/.."
-	for dir in bin lib tools vfs/app_card/PALM/Programs vfs/app_install vfs/app_storage registry; do
-		if [ ! -d "${_ROOT}/${dir}" ]; then
-			mkdir -p "${_ROOT}/${dir}" || die
-		fi
-	done
-	for dir in pilrc prcbuild; do
-		if [ -d "$dir" ]; then
-			pushd "$dir" && emake "ROOT=${_ROOT}" BITS=64
-			popd || die
-		fi
-	done
-	for dir in libpit lua liblsdl2 libpumpkin libos libshell linux BOOT Launcher Preferences Command Edit LuaSyntax MemoPad AddressBook ToDoList DateBook; do
-		if [ -d "$dir" ]; then
-			pushd "$dir" && emake "ROOT=${_ROOT}" OSNAME=GNU/Linux BITS=64
-			popd || die
-		fi
-	done
-	popd || die
+	# Pin the optional modules instead of letting the Makefile probe /usr/include. Modules link
+	# against earlier ones, so the top level must be serial (each module runs make -j itself).
+	emake -j1 -C src CC="$(tc-getCC)" OSNAME=GNU/Linux BITS=64 WINDOW_MODULE=liblsdl2 \
+		UNICORN_MODULE= \
+		EXTRA_MODULES="liblsdl2 libaalsa linux Edit MemoPad AddressBook ToDoList DateBook"
 }
 
 src_install() {
