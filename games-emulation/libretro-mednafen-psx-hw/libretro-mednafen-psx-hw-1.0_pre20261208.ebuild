@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/beetle-psx-libretro"
-LIBRETRO_COMMIT_SHA="cb4577ab8b2171d8c838e777bbd863e46e1815c4"
+LIBRETRO_COMMIT_SHA="f55413f4a3d6ca925d29bf8f40cfa03e63fa7c66"
 
 inherit libretro-core toolchain-funcs
 
