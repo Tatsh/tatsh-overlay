@@ -3,7 +3,7 @@
 
 EAPI=8
 
-LIBRETRO_COMMIT_SHA="1b988c491e31f1cc768572f3d68f45e69d194e5b"
+LIBRETRO_COMMIT_SHA="c260cd54bcfbc10bd831088f0a349b613737d80f"
 
 DESCRIPTION="Libretro info files required for libretro cores"
 HOMEPAGE="https://github.com/libretro/libretro-super"
