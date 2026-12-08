@@ -1,0 +1,110 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -12,6 +12,8 @@
+ option(ONFS_BUILD_TOOLS "Build asset, audio and rendering developer tools" OFF)
+ option(ONFS_BUILD_GRAPHICS_TESTS "Build tests requiring an OpenGL context" OFF)
+ option(ONFS_BUILD_ORACLE_BRIDGES "Build original-executable comparison bridges" OFF)
++option(ONFS_SYSTEM_LIBS "Use the system FreeType, Bullet, GLEW and GLFW instead of lib/" OFF)
++option(ONFS_BUILD_TESTS "Build the tests (needs lib/googletest)" ON)
+ 
+ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake" ${CMAKE_MODULE_PATH})
+@@ -154,6 +156,9 @@
+         src/Menu/TrackPreviewCache.cpp)
+ 
+ list(REMOVE_ITEM SOURCE_FILES src/main.cpp resources/asset/icon.rc)
++if (ONFS_SYSTEM_LIBS)
++    list(REMOVE_ITEM SOURCE_FILES lib/glew-cmake/src/glew.c)
++endif ()
+ list(REMOVE_DUPLICATES SOURCE_FILES)
+ add_library(OpenNFSRuntime STATIC ${SOURCE_FILES})
+ add_executable(OpenNFS src/main.cpp resources/asset/icon.rc)
+@@ -172,11 +177,16 @@
+ include_directories(include)
+ 
+ #[[FREETYPE]]
++if (ONFS_SYSTEM_LIBS)
++    find_package(Freetype REQUIRED)
++    list(APPEND ONFS_LIBRARIES Freetype::Freetype)
++else ()
+ set(FT_DISABLE_HARFBUZZ ON CACHE BOOL "Disable HarfBuzz (used for improving auto-hinting of OpenType fonts).")
+ set(FT_DISABLE_BROTLI ON CACHE BOOL "Disable support of compressed WOFF2 fonts.")
+ add_subdirectory(lib/freetype2)
+ include_directories(lib/freetype2/include)
+ list(APPEND ONFS_LIBRARIES freetype)
++endif ()
+ 
+ #[[LibOpenNFS]]
+ add_subdirectory(lib/LibOpenNFS)
+@@ -194,6 +204,11 @@
+ list(APPEND ONFS_LIBRARIES g3log)
+ 
+ #[[Bullet Configuration]]
++if (ONFS_SYSTEM_LIBS)
++    find_package(Bullet REQUIRED)
++    include_directories(${BULLET_INCLUDE_DIRS})
++    list(APPEND ONFS_LIBRARIES ${BULLET_LIBRARIES})
++else ()
+ set(USE_MSVC_RUNTIME_LIBRARY_DLL ON CACHE BOOL "" FORCE)
+ set(BUILD_BULLET2_DEMOS OFF CACHE BOOL "" FORCE)
+ set(BUILD_CLSOCKET OFF CACHE BOOL "" FORCE)
+@@ -206,18 +221,32 @@
+ add_subdirectory(lib/bullet3)
+ include_directories(lib/bullet3/src)
+ list(APPEND ONFS_LIBRARIES BulletDynamics BulletCollision LinearMath Bullet3Common)
++endif ()
+ 
+ #[[GLEW Configuration]]
++if (ONFS_SYSTEM_LIBS)
++    find_package(GLEW REQUIRED)
++    list(APPEND ONFS_LIBRARIES GLEW::GLEW)
++else ()
+ add_subdirectory(lib/glew-cmake)
+ list(APPEND ONFS_LIBRARIES libglew_static)
++endif ()
+ 
+ #[[GLFW Configuration]]
++if (ONFS_SYSTEM_LIBS)
++    find_package(glfw3 REQUIRED)
++    list(APPEND ONFS_LIBRARIES glfw)
++    find_path(STB_INCLUDE_DIR stb_image_write.h PATH_SUFFIXES stb REQUIRED)
++    include_directories(${STB_INCLUDE_DIR})
++else ()
++include_directories(lib/glfw/deps)
+ set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+ set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+ set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+ set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
+ add_subdirectory(lib/glfw)
+ list(APPEND ONFS_LIBRARIES glfw)
++endif ()
+ 
+ #[[OpenGL Configuration]]
+ find_package(OpenGL REQUIRED)
+@@ -237,6 +266,7 @@
+ endif ()
+ 
+ #[[Google Test Framework Configuration]]
++if (ONFS_BUILD_TESTS)
+ set(gtest_force_shared_crt ON CACHE BOOL "Prevent overriding the parent project's compiler/linker setting")
+ # Build only the Google Test components used by our test targets.
+ add_subdirectory(lib/googletest EXCLUDE_FROM_ALL)
+@@ -259,6 +289,7 @@
+     add_test(${_test_name} ${_test_name})
+     set_tests_properties(${_test_name} PROPERTIES TIMEOUT 10)
+ endforeach ()
++endif ()
+ 
+ #[[Link Up Ting]]
+ target_link_libraries(OpenNFSRuntime PUBLIC ${ONFS_LIBRARIES})
+--- a/src/Menu/TrackPreviewCache.cpp
++++ b/src/Menu/TrackPreviewCache.cpp
+@@ -8,7 +8,7 @@
+ #include <json/json.hpp>
+ #define STB_IMAGE_WRITE_STATIC
+ #define STB_IMAGE_WRITE_IMPLEMENTATION
+-#include "../../lib/glfw/deps/stb_image_write.h"
++#include <stb_image_write.h>
+ 
+ namespace OpenNFS {
+     TrackPreviewCache::~TrackPreviewCache() {
