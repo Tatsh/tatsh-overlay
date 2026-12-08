@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/Genesis-Plus-GX"
-LIBRETRO_COMMIT_SHA="f27655b592ef43f317272d79883bcaa10d3ac8ad"
+LIBRETRO_COMMIT_SHA="51348f65738b0c75f4b8b4488fbc67645e3769af"
 inherit libretro-core
 
 DESCRIPTION="libretro implementation of Genesis Plus GX. \
