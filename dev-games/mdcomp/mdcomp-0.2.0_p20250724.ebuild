@@ -5,12 +5,12 @@ EAPI=8
 
 inherit cmake flag-o-matic
 
-MY_TAG="snapshot-v0.2.0.20211206"
+COMMIT="72c6df405a75d322c5b3722da46c3abb864d3793"
 
 DESCRIPTION="Assorted compression formats for the Sega Mega Drive"
 HOMEPAGE="https://github.com/flamewing/mdcomp"
-SRC_URI="https://github.com/flamewing/mdcomp/archive/refs/tags/${MY_TAG}.tar.gz -> ${P}.gh.tar.gz"
-S="${WORKDIR}/${PN}-${MY_TAG}"
+SRC_URI="https://github.com/flamewing/mdcomp/archive/${COMMIT}.tar.gz -> ${P}.gh.tar.gz"
+S="${WORKDIR}/${PN}-${COMMIT}"
 
 LICENSE="LGPL-3"
 SLOT="0"
