@@ -1,0 +1,23 @@
+--- a/Makefile
++++ b/Makefile
+@@ -246,8 +246,10 @@
+ 
+ SRCS += $(SRCS_$(BUILD))
+ 
++# Packages and libraries listed in BUNDLED_PACKAGES / BUNDLED_LIBRARIES always
++# use the copies in third_party, even when the system has them.
+ define CHECK_PKG
+-ifeq ($(shell pkg-config --exists $(1) && echo true || echo false),true)
++ifeq ($(if $(filter $(1),$(BUNDLED_PACKAGES)),false,$(shell pkg-config --exists $(1) && echo true || echo false)),true)
+ PACKAGES += $(1)
+ else
+ CPPFLAGS += $(CPPFLAGS_pkg_$(1))
+@@ -257,7 +259,7 @@
+ endef
+ 
+ define CHECK_LIB
+-ifeq ($(shell echo "int main(){}" | gcc -x c - -l$(1) -Wl,--no-as-needed -Wl,--unresolved-symbols=ignore-all -Wl,--no-undefined -o /dev/null 1> /dev/null 2> /dev/null && echo true || echo false),true)
++ifeq ($(if $(filter $(1),$(BUNDLED_LIBRARIES)),false,$(shell echo "int main(){}" | gcc -x c - -l$(1) -Wl,--no-as-needed -Wl,--unresolved-symbols=ignore-all -Wl,--no-undefined -o /dev/null 1> /dev/null 2> /dev/null && echo true || echo false)),true)
+ LDFLAGS += -l$(1)
+ else
+ CPPFLAGS += $(CPPFLAGS_lib_$(1))
