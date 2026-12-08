@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/beetle-vb-libretro"
-LIBRETRO_COMMIT_SHA="d5ae54c8e23b573a3b34e888b2d48a588027e92c"
+LIBRETRO_COMMIT_SHA="3d8052cfee21bf3987545edc684c37f150155d4f"
 inherit libretro-core
 
 DESCRIPTION="Beetle VB libretro port (Nintendo Virtual Boy, Mednafen fork)"
