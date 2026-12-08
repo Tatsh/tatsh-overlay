@@ -76,7 +76,7 @@ index 5ec54a00..5b82ad7d 100644
  		ON)
 +endif()
 +if(NOT USE_SYSTEM_TRACY AND NOT (CMAKE_BUILD_TYPE STREQUAL "Release"))
- 	option(TRACY_NO_FRAME_IMAGE, ON)
+ 	option(TRACY_NO_FRAME_IMAGE OFF)
  
  	add_library(tracy STATIC tracy/public/TracyClient.cpp)
 -- 

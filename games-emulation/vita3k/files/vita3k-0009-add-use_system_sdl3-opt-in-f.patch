@@ -75,17 +75,13 @@ index f7697a7a..6db384f6 100644
  		"USE_SYSTEM_STB:external/stb"
  	)
  
-@@ -132,7 +133,9 @@ target_include_directories(imgui PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/imgui"
- add_library(miniz STATIC miniz/miniz.c miniz/miniz.h)
- target_include_directories(miniz PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/miniz")
+@@ -81,5 +82,5 @@ target_include_directories(miniz PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/miniz")
  
--add_subdirectory(sdl)
-+if(NOT USE_SYSTEM_SDL3)
-+	add_subdirectory(sdl)
-+endif()
+-if(NOT VITA3K_USE_SYSTEM_SDL)
++if(NOT VITA3K_USE_SYSTEM_SDL AND NOT USE_SYSTEM_SDL3)
+ 	add_subdirectory(sdl)
+ endif()
  
- # Cubeb setup, from https://github.com/RPCS3/rpcs3/blob/master/3rdparty/cubeb/CMakeLists.txt
- set(BUILD_SHARED_LIBS FALSE CACHE BOOL "Don't build shared libs")
 -- 
 2.54.0
 
