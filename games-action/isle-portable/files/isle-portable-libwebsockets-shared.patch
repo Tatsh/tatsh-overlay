@@ -1,0 +1,18 @@
+Link the libwebsockets target that a shared-only build exports (websockets_shared).
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -725,7 +725,12 @@
+       PROPERTIES SKIP_PRECOMPILE_HEADERS ON
+     )
+     target_compile_definitions(lego1 PRIVATE ISLE_USE_LWS)
+-    target_link_libraries(lego1 PRIVATE websockets)
++    # A shared-only libwebsockets build exports websockets_shared, not websockets.
++    if(TARGET websockets_shared AND NOT TARGET websockets)
++      target_link_libraries(lego1 PRIVATE websockets_shared)
++    else()
++      target_link_libraries(lego1 PRIVATE websockets)
++    endif()
+   endif()
+ endif()
+ 

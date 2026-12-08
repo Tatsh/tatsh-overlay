@@ -10,7 +10,7 @@ PYTHON_COMPAT=( python3_{12..15} )
 inherit cmake flag-o-matic python-any-r1 xdg
 
 # Upstream's only tag is a rolling "continuous" one, so this pins a commit.
-MY_COMMIT="6711f1a17b1cc9c6e904b6ce610f89445b972a80"
+MY_COMMIT="b052095253dcb70370dddb30c12db88e8dc89f12"
 # Submodules. Everything else is resolved from the system with
 # DOWNLOAD_DEPENDENCIES=OFF.
 LIBSMACKER_COMMIT="b3d4e97e0c95d5259d858495a5addd2d93bce5f4"
@@ -43,7 +43,10 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 BDEPEND="${PYTHON_DEPS}"
 
-PATCHES=( "${FILESDIR}/${PN}-vendor-libweaver.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-libwebsockets-shared.patch"
+	"${FILESDIR}/${PN}-vendor-libweaver.patch"
+)
 
 src_prepare() {
 	rm -rf 3rdparty/libsmacker 3rdparty/miniaudio || die
