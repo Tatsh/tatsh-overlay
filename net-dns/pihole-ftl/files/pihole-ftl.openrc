@@ -1,7 +1,7 @@
 #!/sbin/openrc-run
 # shellcheck shell=sh disable=SC2034
 
-: "${PI_HOLE_SCRIPT_DIR:=/usr/@LIBDIR@/pihole/Templates}"
+: "${PI_HOLE_SCRIPT_DIR:=/usr/@LIBDIR@/pihole}"
 
 command="/usr/bin/pihole-FTL"
 command_user="pihole:pihole"
