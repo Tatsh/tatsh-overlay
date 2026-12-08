@@ -1,0 +1,1 @@
+{ "pattern_version": "^A(\\d+)$", "replace_version": "0_alpha\\1" }
