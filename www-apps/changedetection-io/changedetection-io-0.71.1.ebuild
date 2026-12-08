@@ -5,7 +5,7 @@ EAPI=8
 
 PYPI_PN="changedetection.io"
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{13..14} )
 
 inherit distutils-r1 pypi systemd
 
@@ -18,10 +18,11 @@ KEYWORDS="~amd64"
 # Optional and not packaged: gevent (SOCKETIO_MODE=gevent), pyppeteer-ng and pyppeteerstealth (the
 # Puppeteer fetcher), litellm and rank-bm25 (LLM features). orjson (deprecated in ::gentoo) only
 # speeds up JSON; the stdlib is used without it.
+# The MCP server (authlib, mcp-types) loads on first use; mcp-types is not packaged.
 RDEPEND="acct-group/changedetection
 	acct-user/changedetection
 	app-arch/brotli[python,${PYTHON_USEDEP}]
-	>=dev-python/apprise-2.0.1[${PYTHON_USEDEP}]
+	>=dev-python/apprise-2.3.0[${PYTHON_USEDEP}]
 	dev-python/arrow[${PYTHON_USEDEP}]
 	>=dev-python/babel-2.18.0[${PYTHON_USEDEP}]
 	>=dev-python/beautifulsoup4-4.15.0[${PYTHON_USEDEP}]
@@ -45,10 +46,10 @@ RDEPEND="acct-group/changedetection
 	<dev-python/flask-socketio-6[${PYTHON_USEDEP}]
 	>=dev-python/flask-wtf-1.3[${PYTHON_USEDEP}]
 	>=dev-python/greenlet-3.5.6[${PYTHON_USEDEP}]
-	>=dev-python/inscriptis-2.7[${PYTHON_USEDEP}]
+	>=dev-python/inscriptis-2.7.7[${PYTHON_USEDEP}]
 	>=dev-python/jinja2-3.1[${PYTHON_USEDEP}]
 	dev-python/jq[${PYTHON_USEDEP}]
-	>=dev-python/jsonpath-ng-1.9.1[${PYTHON_USEDEP}]
+	>=dev-python/jsonpath-ng-1.16.0[${PYTHON_USEDEP}]
 	>=dev-python/jsonschema-4.26.0[${PYTHON_USEDEP}]
 	dev-python/linkify-it-py[${PYTHON_USEDEP}]
 	dev-python/loguru[${PYTHON_USEDEP}]
@@ -57,26 +58,27 @@ RDEPEND="acct-group/changedetection
 	dev-python/openpyxl[${PYTHON_USEDEP}]
 	dev-python/paho-mqtt[${PYTHON_USEDEP}]
 	dev-python/panzi-json-logic[${PYTHON_USEDEP}]
-	>=dev-python/pluggy-1.6[${PYTHON_USEDEP}]
+	>=dev-python/pluggy-1.7[${PYTHON_USEDEP}]
 	dev-python/price-parser[${PYTHON_USEDEP}]
 	dev-python/psutil[${PYTHON_USEDEP}]
 	dev-python/puremagic[${PYTHON_USEDEP}]
-	>=dev-python/pydantic-2.13.5[${PYTHON_USEDEP}]
+	>=dev-python/pydantic-2.14.3[${PYTHON_USEDEP}]
 	dev-python/pysocks[${PYTHON_USEDEP}]
-	>=dev-python/python-engineio-4.14.0[${PYTHON_USEDEP}]
-	>=dev-python/python-socketio-5.17.0[${PYTHON_USEDEP}]
+	>=dev-python/python-engineio-4.15.1[${PYTHON_USEDEP}]
+	>=dev-python/python-socketio-5.18.1[${PYTHON_USEDEP}]
 	dev-python/pytz[${PYTHON_USEDEP}]
 	dev-python/rapidfuzz[${PYTHON_USEDEP}]
 	>=dev-python/referencing-0.37.0[${PYTHON_USEDEP}]
+	>=dev-python/regex-2026.11.15[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
 	dev-python/requests-file[${PYTHON_USEDEP}]
 	>=dev-python/segno-1.6.6[${PYTHON_USEDEP}]
-	>=dev-python/selenium-4.50.0[${PYTHON_USEDEP}]
+	>=dev-python/selenium-4.52.0[${PYTHON_USEDEP}]
 	>=dev-python/timeago-1.0[${PYTHON_USEDEP}]
 	dev-python/tzdata[${PYTHON_USEDEP}]
-	>=dev-python/validators-0.35[${PYTHON_USEDEP}]
+	>=dev-python/validators-0.36[${PYTHON_USEDEP}]
 	>=dev-python/werkzeug-3.1.9[${PYTHON_USEDEP}]
-	>=dev-python/wtforms-3.2[${PYTHON_USEDEP}]"
+	>=dev-python/wtforms-3.3[${PYTHON_USEDEP}]"
 
 src_prepare() {
 	# Upstream pins exact versions and lists optional and test-only packages here; Portage handles
