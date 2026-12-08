@@ -20,6 +20,7 @@ KEYWORDS="~amd64"
 # shellcheck disable=SC2016
 RDEPEND="
 	>=dev-python/ansilogs-1.2.0[${PYTHON_USEDEP}]
+	>=dev-python/apple-symbols-0.0.5[${PYTHON_USEDEP}]
 	>=dev-python/asgiwebdav-2.0.1[${PYTHON_USEDEP}]
 	dev-python/asn1[${PYTHON_USEDEP}]
 	>=dev-python/av-14.0.0[${PYTHON_USEDEP}]
@@ -33,7 +34,7 @@ RDEPEND="
 	dev-python/hyperframe[${PYTHON_USEDEP}]
 	dev-python/ifaddr[${PYTHON_USEDEP}]
 	dev-python/ipython[${PYTHON_USEDEP}]
-	>=dev-python/ipsw-parser-1.9.0[${PYTHON_USEDEP}]
+	>=dev-python/ipsw-parser-1.9.2[${PYTHON_USEDEP}]
 	>=dev-python/opack2-0.2.0[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
 	dev-python/pillow[${PYTHON_USEDEP}]
@@ -41,7 +42,7 @@ RDEPEND="
 	>=dev-python/pmd-pytcp-0.3.9[${PYTHON_USEDEP}]
 	dev-python/prompt-toolkit[${PYTHON_USEDEP}]
 	dev-python/psutil[${PYTHON_USEDEP}]
-	>=dev-python/pycrashreport-2.0.0[${PYTHON_USEDEP}]
+	>=dev-python/pycrashreport-2.11.0[${PYTHON_USEDEP}]
 	dev-python/pygments[${PYTHON_USEDEP}]
 	>=dev-python/pygnuutils-0.0.7[${PYTHON_USEDEP}]
 	>=dev-python/pyimg4-0.8.8[${PYTHON_USEDEP}]
