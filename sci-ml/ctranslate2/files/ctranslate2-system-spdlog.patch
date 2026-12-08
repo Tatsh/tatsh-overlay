@@ -1,0 +1,16 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -113,7 +113,12 @@
+ endif()
+ 
+ find_package(Threads)
+-add_subdirectory(third_party/spdlog EXCLUDE_FROM_ALL)
++option(CTRANSLATE2_SYSTEM_SPDLOG "Use the system spdlog instead of third_party/spdlog" OFF)
++if(CTRANSLATE2_SYSTEM_SPDLOG)
++  find_package(spdlog REQUIRED)
++else()
++  add_subdirectory(third_party/spdlog EXCLUDE_FROM_ALL)
++endif()
+ 
+ set(PRIVATE_INCLUDE_DIRECTORIES
+   ${CMAKE_CURRENT_SOURCE_DIR}/src
