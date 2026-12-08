@@ -21,7 +21,7 @@ DEPEND="dev-libs/gmp:=
 	sys-libs/libtermcap-compat
 	sys-libs/readline:="
 RDEPEND="${DEPEND}"
-BDEPEND="app-editors/vim-core" # needed for xxd
+BDEPEND="dev-util/xxd"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-0001-cmake-gate-install-time-setc.patch"
