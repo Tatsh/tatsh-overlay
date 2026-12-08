@@ -7,7 +7,9 @@ inherit udev
 
 DESCRIPTION="Fine tune write cache and buffer limits for USB storage devices"
 HOMEPAGE="https://gitlab.manjaro.org/fhdk/udev-usb-sync"
-SRC_URI="https://gitlab.manjaro.org/fhdk/${PN}/-/archive/${PV}/${P}.tar.bz2"
+# Manjaro's GitHub copy of gitlab.manjaro.org/fhdk/udev-usb-sync, which carries the same tags.
+SRC_URI="https://github.com/manjaro-contrib/applications-${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz"
+S="${WORKDIR}/applications-${P}"
 
 LICENSE="MIT"
 SLOT="0"
