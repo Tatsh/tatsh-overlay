@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit check-reqs cmake flag-o-matic python-any-r1 toolchain-funcs
 
@@ -11,8 +11,8 @@ DESCRIPTION="Microsoft DirectX Shader Compiler which is based on LLVM/Clang"
 HOMEPAGE="https://github.com/microsoft/DirectXShaderCompiler"
 # Submodules pinned by the release tag.
 DIRECTX_HEADERS_SHA="980971e835876dc0cde415e8f9bc646e64667bf7"
-SPIRV_HEADERS_SHA="496543121ce6419f23d6fa5d7194ba66c36212d2"
-SPIRV_TOOLS_SHA="ef96ed763b43b59b33b31b362f09a02b729fa1c9"
+SPIRV_HEADERS_SHA="fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
+SPIRV_TOOLS_SHA="340b4c41f92610d914abbf3754ba2354856a580f"
 SRC_URI="https://github.com/microsoft/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/microsoft/DirectX-Headers/archive/${DIRECTX_HEADERS_SHA}.tar.gz
 		-> ${PN}-DirectX-Headers-${DIRECTX_HEADERS_SHA}.tar.gz
