@@ -58,6 +58,7 @@ alttp
 alucryd
 amiiboc
 amiri
+amosshi
 analyzer
 analyzers
 analyzing
@@ -117,6 +118,7 @@ ashuttl
 asio
 asmflags
 asmlnk
+asottile
 assimp
 astc
 astdr
@@ -157,6 +159,7 @@ awslabs
 ayatana
 azahar
 babelfish
+backblaze
 backgroundremover
 bamum
 bandai
@@ -193,6 +196,7 @@ bfcodec
 bgreenwell
 bhaiksuki
 binarycookies
+binaryinternals
 binaryornot
 binchecks
 bincomp
@@ -234,6 +238,7 @@ bomberman
 bomutils
 boringssl
 botan
+botfactory
 boto
 botocore
 boykopovar
@@ -316,6 +321,7 @@ certbuilder
 certifi
 certstrap
 cffi
+cfgv
 cflags
 cfnetwork
 cget
@@ -412,6 +418,7 @@ commoncrypto
 concurrentqueue
 confd
 configd
+configfactory
 configobj
 configparser
 configura
@@ -433,6 +440,7 @@ corna
 cowlib
 cpack
 cparser
+cpio
 cplugins
 cppflags
 cppinsights
@@ -450,6 +458,7 @@ createdb
 createuser
 creds
 crfsuite
+cristoper
 crlbuilder
 croco
 crocods
@@ -561,6 +570,7 @@ ddownload
 ddrivers
 ddspp
 ddynarmic
+deadlib
 deark
 deathkiller
 deband
@@ -630,6 +640,7 @@ dheadless
 dhewm
 dhlsl
 dhwview
+diag
 dialog
 dialogs
 dicdir
@@ -1000,6 +1011,7 @@ filmcraft
 filt
 finalburn
 finalburnneo
+findbugs
 findmy
 findname
 findpegtl
@@ -1073,6 +1085,7 @@ fugashi
 fulfill
 funcs
 funcy
+fusepy
 fvsfunc
 fvwrite
 fxcfg
@@ -1607,6 +1620,7 @@ libfreemkv
 libfrida
 libfriidump
 libftdi
+libfuse
 libfvad
 libgcc
 libgcrypt
@@ -1841,6 +1855,7 @@ lovesegfault
 lowresnx
 lpthread
 lpulse
+lrzip
 lsdvd
 lssecret
 lstdc
@@ -1976,6 +1991,7 @@ metainfo
 metalbindings
 metapackage
 metroid
+mfusepy
 mgba
 mgree
 miao
@@ -2016,6 +2032,7 @@ miscfilters
 miscompiles
 mish
 misshexa
+mistune
 miurahr
 mizo
 mknod
@@ -2046,6 +2063,7 @@ mpfr
 mpris
 mqtt
 mrboom
+mrexodia
 mrlotfi
 msaa
 msdf
@@ -2083,6 +2101,7 @@ mvsfunc
 mvtools
 mwcap
 mwilliamson
+mxmlnkn
 mycmakeargs
 myconf
 myctestargs
@@ -2299,6 +2318,7 @@ openrc
 openrw
 openvcl
 openvdb
+openw
 openwifipass
 openxr
 optfeature
@@ -2355,6 +2375,7 @@ pawelmalak
 pcercuei
 pcfx
 pckey
+pcodes
 pcores
 pcre
 pcsc
@@ -2562,6 +2583,7 @@ pyopenssl
 pypa
 pyparsebluray
 pyparsing
+pypdf
 pypdfium
 pyperclip
 pypi
@@ -2573,6 +2595,7 @@ pyppeteer
 pyppeteerstealth
 pyproject
 pypy
+pyquery
 pyrate
 pyrdfa
 pyrepl
@@ -2657,9 +2680,13 @@ ranlib
 raphnet
 rapidcsv
 rapidfuzz
+rapidgzip
 rapidjson
 rapidyaml
+rarfile
 raspberrypi
+ratarmount
+ratarmountcore
 raviqqe
 rawio
 rcheevos
@@ -2838,6 +2865,7 @@ scummvm
 sdcc
 sdccman
 sdist
+sdkharness
 sdksrc
 sdlflags
 sdlpop
@@ -2845,6 +2873,7 @@ seatools
 sebastianbiallas
 seccomp
 secp
+seekable
 seemoo
 segfaults
 segno
@@ -2921,9 +2950,11 @@ smlab
 smmap
 smol
 smsplus
+snaipe
 snakeyaml
 sndfile
 sndh
+sndhdr
 sndio
 snes
 snesrev
@@ -2940,6 +2971,8 @@ sompeng
 soname
 sonames
 sonicnext
+sopel
+sopel's
 soptik
 sorasompeng
 sosedoff
@@ -2970,6 +3003,7 @@ splt
 spvr
 spvremapper
 sqlalchemy
+sqlar
 sqlfluff
 sqlitedict
 squirreljme
@@ -3020,6 +3054,7 @@ submitit
 subobject
 subpackages
 subslot
+subvolumes
 suidsgid
 sulix
 suntec
@@ -3090,10 +3125,12 @@ terminaltables
 terryso
 testdata
 testfloat
+testformatter
 testkit
 testout
 testrun
 testrunner
+testwavedecoder
 tetris
 texinfo
 textextract
@@ -3137,6 +3174,7 @@ tinyobjloader
 tinysoundfont
 tinysparql
 tinyxml
+tiocgwinsz
 tirhuta
 tisserand
 tjugotre
@@ -3500,6 +3538,7 @@ yetmorecode
 yifanlu
 ymfm
 youcompleteme
+youknowone
 yubi
 yuzu
 zarchive
@@ -3516,6 +3555,7 @@ zeroconf
 zerocopy
 zerofill
 zerokilo
+zeromcp
 zeux
 zfssnap
 zherczeg
@@ -3533,6 +3573,7 @@ zortos
 zrepl
 zsign
 zsmooth
+zstandard
 zstd
 zstd's
 zulko
