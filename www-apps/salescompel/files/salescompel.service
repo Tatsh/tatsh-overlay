@@ -1,0 +1,18 @@
+[Unit]
+Description=SalesCompel CRM server
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=salescompel
+Group=salescompel
+EnvironmentFile=/etc/salescompel/salescompel.env
+ExecStart=/usr/bin/salescompel serve --assets /usr/share/salescompel/web
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

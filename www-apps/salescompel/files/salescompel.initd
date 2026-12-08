@@ -1,0 +1,22 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh disable=SC2034
+
+command="/usr/bin/salescompel"
+command_args="serve --assets /usr/share/salescompel/web ${SALESCOMPEL_ARGS}"
+command_user="salescompel:salescompel"
+command_background=true
+pidfile="/run/${RC_SVCNAME}.pid"
+supervisor=supervise-daemon
+
+depend() {
+	need net
+	use dns logger postgresql
+}
+
+start_pre() {
+	set -a
+	# shellcheck disable=SC1091
+	. /etc/salescompel/salescompel.env
+	set +a
+	export DATABASE_URL AUTH_DATABASE_URL MIGRATION_DATABASE_URL
+}

@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh disable=SC2034
+
+command="/usr/bin/salescompel"
+command_args="metadata worker"
+command_user="salescompel:salescompel"
+command_background=true
+pidfile="/run/${RC_SVCNAME}.pid"
+supervisor=supervise-daemon
+
+depend() {
+	need net
+	use dns logger postgresql
+}
+
+start_pre() {
+	set -a
+	# shellcheck disable=SC1091
+	. /etc/salescompel/salescompel.env
+	set +a
+}
