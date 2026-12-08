@@ -461,6 +461,7 @@ cstring
 csvlens
 csvw
 ctest
+ctranslate
 ctypes
 cuda
 cudaarchs
@@ -1818,6 +1819,7 @@ loadexec
 loadspec
 localsearch
 localsend
+localvocal
 lodepng
 logit
 loguru
@@ -2744,6 +2746,7 @@ romusage
 ronaldoussoren
 roni
 rootdir
+royshil
 rpcli
 rsdk
 rshk
@@ -2863,6 +2866,7 @@ sideloading
 siedit
 sigsegv
 sigurasg
+silero
 simeji
 simfile
 simonlindholm
@@ -3343,11 +3347,13 @@ webone
 webosbrew
 webp
 webroot
+webvtt
 werkzeug
 werror
 wextra
 wfuse
 whatsnew
+whispercpp
 whitestar
 wiedenbauer
 wifi
