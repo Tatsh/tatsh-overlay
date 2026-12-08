@@ -9,7 +9,7 @@ inherit cmake python-single-r1
 
 DESCRIPTION="A code-completion & code-comprehension server"
 HOMEPAGE="https://github.com/ycm-core/ycmd"
-SHA="a290328810cec343fc4df23ff86936cfa7630687"
+SHA="8b35e2f7e109602e98e7803bd725d67904e99484"
 SRC_URI="https://github.com/ycm-core/ycmd/archive/${SHA}.tar.gz -> ${P}.tar.gz"
 
 S="${WORKDIR}/${PN}-${SHA}/cpp"
