@@ -1,0 +1,15 @@
+--- a/client/src/App.js
++++ b/client/src/App.js
+@@ -115,7 +115,11 @@
+       }
+ 
+       if (!ffmpegLoaded) {
+-        await ffmpeg.load();
++        // Load the ffmpeg core shipped with the app instead of from unpkg.com.
++        await ffmpeg.load({
++          coreURL: "/ffmpeg/ffmpeg-core.js",
++          wasmURL: "/ffmpeg/ffmpeg-core.wasm",
++        });
+         ffmpegLoaded = true;
+       }
+ 

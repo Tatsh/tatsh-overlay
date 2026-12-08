@@ -1,0 +1,20 @@
+[Unit]
+Description=SeekTune song recognition server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=seek-tune
+Group=seek-tune
+WorkingDirectory=/var/lib/seek-tune
+EnvironmentFile=-/etc/seek-tune/seek-tune.env
+ExecStart=/usr/bin/seek-tune serve -proto http -p 5000
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/seek-tune
+
+[Install]
+WantedBy=multi-user.target

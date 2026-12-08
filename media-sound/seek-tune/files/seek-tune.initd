@@ -1,0 +1,24 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh disable=SC2034
+
+command="/usr/bin/seek-tune"
+command_args="serve -proto http -p ${SEEK_TUNE_PORT:-5000}"
+command_user="seek-tune:seek-tune"
+command_background=true
+directory="/var/lib/seek-tune"
+pidfile="/run/${RC_SVCNAME}.pid"
+supervisor=supervise-daemon
+
+depend() {
+	need net
+	use dns logger
+}
+
+start_pre() {
+	if [ -r /etc/seek-tune/seek-tune.env ]; then
+		set -a
+		# shellcheck disable=SC1091
+		. /etc/seek-tune/seek-tune.env
+		set +a
+	fi
+}
