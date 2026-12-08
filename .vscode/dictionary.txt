@@ -514,6 +514,7 @@ dalsa
 danielgatis
 danielpaulus
 danyps
+darch
 darhkfox
 darkdetect
 darkmode
@@ -759,6 +760,7 @@ dozshcomp
 dpackage
 dpdfjs
 dpir
+dplatform
 dpng
 dport
 dprefer
@@ -783,6 +785,7 @@ droe
 dromid
 drunet
 dsalescompel
+dsdl
 dshadps
 dsirit
 dskip
@@ -1188,6 +1191,7 @@ gomodule
 gomp
 gonetz
 goodwithtech
+googlesource
 goos
 gopls
 goretk
@@ -1378,6 +1382,7 @@ ipadiff
 ipatool
 ipinfo
 ipsw
+ipswd's
 ipython
 ircama
 irecovery
@@ -1422,6 +1427,7 @@ jcfg
 jdeps
 jeepney
 jehna
+jemalloc
 jetpytools
 jgenesis
 jgeumlek
@@ -1485,6 +1491,7 @@ kelftool
 kempster
 kenix
 kernelbuild
+kernelcaches
 kerneldir
 keycodemapdb
 keym
@@ -1547,6 +1554,7 @@ ldlibs
 ldmakit
 ldpath
 ldsp
+lemenkov
 lepcha
 leveladj
 levelmon
@@ -1560,6 +1568,7 @@ lfreeimage
 lfreetype
 lftdi
 lgskit
+libaalsa
 libada
 libadrenotools
 libadwaita
@@ -1687,7 +1696,6 @@ libobjc
 libogc
 libogg
 libopenmpt
-libos
 libpcap
 libpciaccess
 libpcre
@@ -1697,7 +1705,6 @@ libpe
 libpg
 libpicofe
 libpietendo
-libpit
 libplatform
 libplist
 libplugin
@@ -1705,7 +1712,6 @@ libproj
 libpsl
 libpthread
 libpulse
-libpumpkin
 libpwasio
 libquadmath
 libquasselc
@@ -1732,7 +1738,6 @@ libsdl
 libseccomp
 libsecret
 libshared
-libshell
 libslirp
 libsmacker
 libsndfile
@@ -1800,6 +1805,7 @@ libxkbfile
 libxpc
 libyaml
 libyaz
+libyuv
 libz
 libzip
 libzrif
@@ -2148,6 +2154,7 @@ nasm
 nativeaot
 nativefiledialog
 nbconvert
+nbgv
 nccgroup
 ncnn
 ncursesw
@@ -2155,10 +2162,12 @@ ndebug
 ndejong
 neko
 neocd
+nerdbank
 nescom
 nesdev
 neslink
 nestopia
+netanelc
 netcat
 netcoreapp
 netd
@@ -2436,7 +2445,6 @@ pietendo
 pigyon
 pihole
 pilotwings
-pilrc
 pinia
 pinmame
 pipcl
@@ -2493,7 +2501,6 @@ ppccfg
 pppps
 ppsspp
 prboom
-prcbuild
 preinst
 premake
 prerm
@@ -3092,6 +3099,8 @@ swscale
 swyddfa
 sylheti
 sylotinagri
+symbolicate
+symbolicator
 syms
 sysconf
 sysconfdir
@@ -3281,7 +3290,6 @@ unihandecode
 unistd
 unittests
 unitypack
-unixsdl
 unixsocket
 unjbt
 unleashedrecomp
@@ -3355,7 +3363,6 @@ virtx
 vishen
 viskores
 vitaquake
-vitc
 vite
 vixl
 vladikcomper
@@ -3524,7 +3531,6 @@ xoptions
 xorg
 xpet
 xpeviewer
-xpinmame
 xplo
 xplus
 xpwn
