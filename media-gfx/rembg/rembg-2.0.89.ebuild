@@ -4,8 +4,8 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=poetry
-# Upstream supports 3.11, but the onnxruntime bindings start at 3.12.
-PYTHON_COMPAT=( python3_{12..14} )
+# Upstream supports 3.11, but sci-libs/onnxruntime (guru) supports 3.13 and later.
+PYTHON_COMPAT=( python3_{13..14} )
 
 inherit distutils-r1 pypi
 
