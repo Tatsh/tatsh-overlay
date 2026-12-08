@@ -7,7 +7,7 @@ LLVM_COMPAT=( {18..23} )
 
 inherit cmake llvm-r2
 
-SHA="7269579e16d0107af4a255ed01a9785edc5d3c54"
+SHA="538a29944ca9140a32806fb7108aae1fe67b9f34"
 DESCRIPTION="Darling's fork of cctools and ld64 (Mach-O linker, ar, ranlib, lipo)"
 HOMEPAGE="https://github.com/darlinghq/cctools-port https://www.darlinghq.org/"
 SRC_URI="https://github.com/darlinghq/cctools-port/archive/${SHA}.tar.gz -> ${P}.tar.gz"
