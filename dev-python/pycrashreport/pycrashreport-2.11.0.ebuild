@@ -12,11 +12,14 @@ inherit distutils-r1 pypi
 DESCRIPTION="Parser for Apple's crash reports"
 HOMEPAGE="https://github.com/doronz88/pycrashreport https://pypi.org/project/pycrashreport/"
 
-LICENSE="GPL-3"
+LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="
+	>=dev-python/apple-symbols-0.0.5[${PYTHON_USEDEP}]
+	dev-python/rich[${PYTHON_USEDEP}]
+	>=dev-python/symbolicator-server-0.6.0[${PYTHON_USEDEP}]
 	dev-python/typer[${PYTHON_USEDEP}]
 "
 
