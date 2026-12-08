@@ -7,8 +7,8 @@ inherit qmake-utils xdg desktop
 
 DESCRIPTION="PE file viewer/editor for Linux, macOS and Windows"
 HOMEPAGE="https://github.com/horsicq/XPEViewer"
-SRC_URI="https://github.com/horsicq/XPEViewer/releases/download/${PV}/xpeviewer_sourcecode_${PV}.tar.gz -> ${P}.tar.gz"
-S="${WORKDIR}/xpeviewer_sourcecode_${PV}"
+# Tag with its submodules; upstream published the tag without the source release asset.
+SRC_URI="https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-full.tar.xz"
 
 LICENSE="MIT"
 SLOT="0"
