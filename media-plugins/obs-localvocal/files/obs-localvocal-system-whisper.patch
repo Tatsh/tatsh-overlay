@@ -1,0 +1,81 @@
+--- a/cmake/BuildWhispercpp.cmake
++++ b/cmake/BuildWhispercpp.cmake
+@@ -165,19 +165,29 @@
+ 
+   if(USE_SYSTEM_WHISPERCPP)
+     # Use a system/prefix-installed whisper.cpp
+-    find_path(Whispercpp_INCLUDE_DIR NAMES whisper.h REQUIRED)
++    # Distributions may install whisper.cpp under a whisper.cpp subdirectory to avoid clashing with a system ggml.
++    find_path(
++      Whispercpp_INCLUDE_DIR
++      NAMES whisper.h
++      PATH_SUFFIXES whisper.cpp REQUIRED)
++    find_library(
++      Whispercpp_LIBRARY
++      NAMES whisper
++      PATH_SUFFIXES whisper.cpp REQUIRED)
+     cmake_path(GET Whispercpp_INCLUDE_DIR PARENT_PATH Whispercpp_PREFIX)
++    cmake_path(GET Whispercpp_LIBRARY PARENT_PATH Whispercpp_LIB_DIR)
+     message(STATUS "Using system whisper.cpp at ${Whispercpp_PREFIX}")
+ 
+     set(WHISPER_SOURCE_DIR "${Whispercpp_PREFIX}")
+-    set(WHISPER_LIB_DIR "${Whispercpp_PREFIX}")
++    set(WHISPER_INCLUDE_DIR "${Whispercpp_INCLUDE_DIR}")
++    set(WHISPER_LIB_DIR "${Whispercpp_LIB_DIR}")
+     set(WHISPER_LIBRARY_TYPE SHARED)
+     set(WHISPER_LIBRARIES Whisper GGML GGMLBase)
+ 
+     # GGMLBase is optional depending on the whisper.cpp build configuration
+     find_library(
+       GGMLBase_LIB ggml-base
+-      PATHS "${Whispercpp_PREFIX}/lib"
++      PATHS "${Whispercpp_LIB_DIR}"
+       NO_DEFAULT_PATH)
+     if(NOT GGMLBase_LIB)
+       list(REMOVE_ITEM WHISPER_LIBRARIES GGMLBase)
+--- a/cmake/BuildWhispercppHelpers.cmake
++++ b/cmake/BuildWhispercppHelpers.cmake
+@@ -38,7 +38,7 @@
+   lib_name(${COMPONENT} WHISPER_COMPONENT_IMPORT_LIB)
+ 
+   if(UNIX AND NOT APPLE)
+-    if(${LINUX_SOURCE_BUILD})
++    if(LINUX_SOURCE_BUILD OR USE_SYSTEM_WHISPERCPP)
+       set(STATIC_PATH ${SOURCE_DIR})
+       set(SHARED_PATH ${SOURCE_DIR})
+       set(SHARED_BIN_PATH ${SOURCE_DIR})
+@@ -77,6 +77,9 @@
+ 
+ # Add a Whisper component to the build
+ function(ADD_WHISPER_COMPONENT COMPONENT LIB_TYPE SOURCE_DIR LIB_DIR)
++  if(NOT WHISPER_INCLUDE_DIR)
++    set(WHISPER_INCLUDE_DIR "${SOURCE_DIR}/include")
++  endif()
+   whisper_lib_paths(${COMPONENT} ${LIB_DIR} WHISPER_STATIC_LIB_PATH WHISPER_SHARED_LIB_PATH WHISPER_SHARED_MODULE_PATH)
+   lib_name(${COMPONENT} WHISPER_COMPONENT_IMPORT_LIB)
+ 
+@@ -104,12 +107,15 @@
+       set_target_properties(${COMPONENT} PROPERTIES IMPORTED_LOCATION "${WHISPER_SHARED_LIB_PATH}")
+       set_target_properties(${COMPONENT} PROPERTIES IMPORTED_IMPLIB "${WHISPER_STATIC_LIB_PATH}")
+     endif()
+-    set_target_properties(${COMPONENT} PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${SOURCE_DIR}/include")
++    set_target_properties(${COMPONENT} PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${WHISPER_INCLUDE_DIR}")
+     target_link_libraries(Whispercpp INTERFACE ${COMPONENT})
+   endif()
+ endfunction()
+ 
+ function(ADD_WHISPER_RUNTIME_MODULE COMPONENT SOURCE_DIR LIB_DIR)
++  if(NOT WHISPER_INCLUDE_DIR)
++    set(WHISPER_INCLUDE_DIR "${SOURCE_DIR}/include")
++  endif()
+   whisper_lib_paths(${COMPONENT} ${LIB_DIR} WHISPER_STATIC_LIB_PATH WHISPER_SHARED_LIB_PATH WHISPER_SHARED_MODULE_PATH)
+   lib_name(${COMPONENT} WHISPER_COMPONENT_IMPORT_LIB)
+ 
+@@ -137,6 +143,6 @@
+     set_target_properties(${COMPONENT} PROPERTIES IMPORTED_LOCATION "${WHISPER_SHARED_LIB_PATH}")
+     set_target_properties(${COMPONENT} PROPERTIES IMPORTED_IMPLIB "${WHISPER_STATIC_LIB_PATH}")
+     set_target_properties(${COMPONENT} PROPERTIES IMPORTED_NO_SONAME TRUE)
+-    set_target_properties(${COMPONENT} PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${SOURCE_DIR}/include")
++    set_target_properties(${COMPONENT} PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${WHISPER_INCLUDE_DIR}")
+   endif()
+ endfunction()
