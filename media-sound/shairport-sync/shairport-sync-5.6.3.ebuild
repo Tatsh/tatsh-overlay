@@ -13,8 +13,8 @@ SRC_URI="https://github.com/mikebrady/shairport-sync/archive/refs/tags/${PV}.tar
 LICENSE="MIT BSD"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="airplay2 +alsa jack mpris mqtt pipewire pulseaudio +soxr"
-REQUIRED_USE="|| ( alsa jack pipewire pulseaudio )"
+IUSE="airplay2 +alsa mpris mqtt pipewire pulseaudio +soxr"
+REQUIRED_USE="|| ( alsa pipewire pulseaudio )"
 
 DEPEND="
 	dev-libs/libconfig:=
@@ -29,7 +29,6 @@ DEPEND="
 		sys-apps/util-linux
 	)
 	alsa? ( media-libs/alsa-lib )
-	jack? ( virtual/jack )
 	mpris? ( dev-libs/glib:2 )
 	mqtt? ( app-misc/mosquitto )
 	pipewire? ( media-video/pipewire:= )
@@ -70,7 +69,6 @@ src_configure() {
 		--without-create-user-group
 		"$(use_with airplay2 airplay-2)"
 		"$(use_with alsa)"
-		"$(use_with jack)"
 		"$(use_with mpris dbus-interface)"
 		"$(use_with mpris mpris-interface)"
 		"$(use_with mqtt mqtt-client)"
