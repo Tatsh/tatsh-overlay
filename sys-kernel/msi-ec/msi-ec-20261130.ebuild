@@ -7,7 +7,7 @@ inherit linux-mod-r1
 
 DESCRIPTION="Kernel module for the embedded controller of MSI laptops"
 HOMEPAGE="https://github.com/BeardOverflow/msi-ec"
-SHA="b1bf9e3f9d0465934ffcfc4f02729725b0ee1973"
+SHA="593622c3fab38e3eea31d8682b50ff2a701206ad"
 SRC_URI="https://github.com/BeardOverflow/msi-ec/archive/${SHA}.tar.gz -> ${P}-${SHA:0:7}.tar.gz"
 S="${WORKDIR}/${PN}-${SHA}"
 LICENSE="GPL-2"
