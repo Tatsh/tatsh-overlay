@@ -5,6 +5,10 @@
 		<email>audvare@gmail.com</email>
 		<name>Andrew Udvare</name>
 	</maintainer>
+	<use>
+		<flag name="fonts">Embed the fallback fonts from <pkg
+			>media-fonts/craft-fonts</pkg> (Japanese, Korean, Hebrew, Indic scripts and UI symbols)</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">storytold/wordcraft</remote-id>
 	</upstream>
