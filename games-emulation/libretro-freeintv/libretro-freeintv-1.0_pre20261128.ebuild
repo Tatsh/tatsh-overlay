@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/FreeIntv"
-LIBRETRO_COMMIT_SHA="428915baf2bfc032fc03e645f4f8f9c6c3144979"
+LIBRETRO_COMMIT_SHA="23fdc03330c31dc7c866ef216a74baf25e4095e5"
 inherit libretro-core
 
 DESCRIPTION="FreeIntv libretro port (Mattel Intellivision)"
