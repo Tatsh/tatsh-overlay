@@ -7,9 +7,9 @@ inherit font
 
 DESCRIPTION="Google's font family that aims to support all the world's languages"
 HOMEPAGE="https://fonts.google.com/noto https://github.com/notofonts/notofonts.github.io"
-SHA="noto-monthly-release-2026.11.01"
-SRC_URI="https://github.com/notofonts/notofonts.github.io/archive/refs/tags/${SHA}.tar.gz -> ${P}.tar.gz"
-S="${WORKDIR}/${PN}fonts.github.io-${SHA}"
+MY_TAG="noto-monthly-release-${PV:0:4}.${PV:4:2}.${PV:6:2}"
+SRC_URI="https://github.com/notofonts/notofonts.github.io/archive/refs/tags/${MY_TAG}.tar.gz -> ${P}.gh.tar.gz"
+S="${WORKDIR}/${PN}fonts.github.io-${MY_TAG}"
 LICENSE="OFL-1.1"
 SLOT="0"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~mips ~ppc ~ppc64 ~sparc ~x86"

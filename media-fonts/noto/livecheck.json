@@ -1,1 +1,1 @@
-{ "branch": "main" }
+{ "pattern_version": "^noto-monthly-release-(\\d{4})\\.(\\d{2})\\.(\\d{2})$", "replace_version": "\\1\\2\\3" }
