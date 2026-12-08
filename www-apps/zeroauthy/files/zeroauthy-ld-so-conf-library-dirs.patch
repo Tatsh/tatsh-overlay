@@ -1,0 +1,90 @@
+--- a/internal/noderunner/landlock_linux.go
++++ b/internal/noderunner/landlock_linux.go
+@@ -8,6 +8,7 @@
+ 	"os"
+ 	"path/filepath"
+ 	"runtime"
++	"strings"
+ 	"unsafe"
+ 
+ 	"golang.org/x/sys/unix"
+@@ -23,6 +24,10 @@
+ 		triplet = "aarch64-linux-gnu"
+ 	}
+ 	dirs := []string{"/lib", "/lib64", "/usr/lib", "/usr/lib64", "/lib/" + triplet, "/usr/lib/" + triplet}
++	// Distributions also keep runtime libraries elsewhere (e.g. Gentoo's
++	// libstdc++ under /usr/lib/gcc/<chost>/<version>); the loader finds them
++	// through ld.so.conf.
++	dirs = append(dirs, ldSoConfDirs("/etc/ld.so.conf", 0)...)
+ 	var visit func(string) error
+ 	visit = func(name string) error {
+ 		real, err := filepath.EvalSymlinks(name)
+@@ -58,7 +63,9 @@
+ 			found := false
+ 			for _, dir := range dirs {
+ 				path := filepath.Join(dir, lib)
+-				if _, err := os.Stat(path); err == nil {
++				// Skip libraries for another ABI, such as the 32-bit copies a
++				// multilib system keeps in /usr/lib, as the loader does.
++				if _, err := os.Stat(path); err == nil && sameELFTarget(path, f) {
+ 					if err := visit(path); err != nil {
+ 						return err
+ 					}
+@@ -75,7 +82,8 @@
+ 	if err := visit(node); err != nil {
+ 		return nil, err
+ 	}
+-	for _, p := range []string{"/etc/ssl/openssl.cnf", "/dev/null", "/dev/urandom", "/etc/resolv.conf", "/etc/hosts", "/etc/nsswitch.conf", "/etc/ssl/certs", "/usr/share/zoneinfo"} {
++	// ld.so.cache lets the loader find the ld.so.conf directories granted above.
++	for _, p := range []string{"/etc/ld.so.cache", "/etc/ssl/openssl.cnf", "/dev/null", "/dev/urandom", "/etc/resolv.conf", "/etc/hosts", "/etc/nsswitch.conf", "/etc/ssl/certs", "/usr/share/zoneinfo"} {
+ 		if _, err := os.Stat(p); err == nil {
+ 			files = append(files, p)
+ 		}
+@@ -83,6 +91,47 @@
+ 	return files, nil
+ }
+ 
++// sameELFTarget reports whether the ELF file at path has the class and machine
++// of ref.
++func sameELFTarget(path string, ref *elf.File) bool {
++	f, err := elf.Open(path)
++	if err != nil {
++		return false
++	}
++	defer f.Close()
++	return f.Class == ref.Class && f.Machine == ref.Machine
++}
++
++// ldSoConfDirs returns the library directories listed in an ld.so.conf file,
++// following its include directives.
++func ldSoConfDirs(path string, depth int) []string {
++	data, err := os.ReadFile(path)
++	if err != nil || depth > 8 {
++		return nil
++	}
++	var dirs []string
++	for _, line := range strings.Split(string(data), "\n") {
++		if i := strings.IndexByte(line, '#'); i >= 0 {
++			line = line[:i]
++		}
++		line = strings.TrimSpace(line)
++		if rest, ok := strings.CutPrefix(line, "include"); ok && rest != "" && (rest[0] == ' ' || rest[0] == '\t') {
++			for _, pattern := range strings.Fields(rest) {
++				if !filepath.IsAbs(pattern) {
++					pattern = filepath.Join(filepath.Dir(path), pattern)
++				}
++				matches, _ := filepath.Glob(pattern)
++				for _, m := range matches {
++					dirs = append(dirs, ldSoConfDirs(m, depth+1)...)
++				}
++			}
++		} else if filepath.IsAbs(line) {
++			dirs = append(dirs, line)
++		}
++	}
++	return dirs
++}
++
+ func applyLandlock(spec sandboxSpec) error {
+ 	abi, _, errno := unix.Syscall(unix.SYS_LANDLOCK_CREATE_RULESET, 0, 0, unix.LANDLOCK_CREATE_RULESET_VERSION)
+ 	if errno != 0 {
