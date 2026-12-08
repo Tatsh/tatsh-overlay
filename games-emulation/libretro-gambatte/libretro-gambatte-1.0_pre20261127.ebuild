@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/gambatte-libretro"
-LIBRETRO_COMMIT_SHA="77f2567d718b8973d02caa2daa8dce4953faf811"
+LIBRETRO_COMMIT_SHA="b14881d382d251c75dcf465ccc9e0f1e1bb39ca9"
 inherit libretro-core
 
 DESCRIPTION="Gambatte libretro port (Nintendo Game Boy / Game Boy Color)"
