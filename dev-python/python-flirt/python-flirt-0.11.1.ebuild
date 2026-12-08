@@ -5,18 +5,17 @@ EAPI=8
 CRATES="
 	addr2line@0.27.1
 	adler2@2.0.1
-	adler32@1.2.0
 	aho-corasick@1.1.5
-	android_system_properties@0.1.6
+	android_system_properties@0.1.7
 	anes@0.1.6
-	anstream@1.0.0
-	anstyle-parse@1.0.0
-	anstyle-query@1.1.5
-	anstyle-wincon@3.0.11
-	anstyle@1.0.14
-	anyhow@1.0.104
+	anstream@1.0.1
+	anstyle-parse@1.0.1
+	anstyle-query@1.1.6
+	anstyle-wincon@3.0.12
+	anstyle@1.0.15
+	anyhow@1.0.105
 	ar@0.9.0
-	arc-swap@1.9.3
+	arc-swap@1.9.5
 	async-trait@0.1.92
 	autocfg@1.5.1
 	backtrace@0.3.77
@@ -26,11 +25,11 @@ CRATES="
 	bitflags@2.13.2
 	bitvec@1.1.1
 	block-buffer@0.10.4
-	bumpalo@3.20.3
-	byteorder@1.5.0
-	bytes@1.12.1
+	bumpalo@3.20.4
+	byteorder@1.5.1
+	bytes@1.12.2
 	cast@0.3.0
-	cc@1.11.0
+	cc@1.13.0
 	cexpr@0.6.0
 	cfg-if@1.0.5
 	chrono@0.4.45
@@ -38,16 +37,16 @@ CRATES="
 	ciborium-ll@0.2.2
 	ciborium@0.2.2
 	clang-sys@1.9.1
-	clap@4.6.7
-	clap_builder@4.6.7
-	clap_lex@1.1.1
+	clap@4.6.10
+	clap_builder@4.6.10
+	clap_lex@1.1.2
 	cmake@0.1.58
-	colorchoice@1.0.5
+	colorchoice@1.0.6
 	console@0.15.11
 	console_error_panic_hook@0.1.7
 	core-foundation-sys@0.8.7
 	cpufeatures@0.2.17
-	crc32fast@1.5.4
+	crc32fast@1.5.6
 	criterion-plot@0.5.0
 	criterion@0.5.1
 	crossbeam-deque@0.8.8
@@ -61,8 +60,8 @@ CRATES="
 	either@1.19.0
 	encode_unicode@1.0.0
 	fern@0.7.1
-	find-msvc-tools@0.1.15
-	flate2@1.1.10
+	find-msvc-tools@0.1.17
+	flate2@1.1.11
 	funty@2.0.0
 	generic-array@0.14.7
 	gimli@0.34.0
@@ -74,21 +73,21 @@ CRATES="
 	hex@0.4.3
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
-	inflate@0.4.5
 	is-terminal@0.4.17
 	is_terminal_polyfill@1.70.2
 	itertools@0.10.5
 	itertools@0.13.0
 	itertools@0.14.0
-	itoa@1.0.18
+	itoa@1.0.19
 	js-sys@0.3.77
 	lazy_static@1.5.1
 	libc@0.2.191
 	libloading@0.8.9
 	log@0.4.35
-	memchr@2.8.3
+	memchr@2.8.4
 	memmap2@0.5.10
 	minimal-lexical@0.2.1
+	miniz_oxide@0.8.9
 	miniz_oxide@0.9.1
 	nom@7.1.3
 	nu-ansi-term@0.50.3
@@ -98,7 +97,7 @@ CRATES="
 	once_cell@1.21.4
 	once_cell_polyfill@1.70.2
 	oorandom@11.1.5
-	pin-project-lite@0.2.17
+	pin-project-lite@0.2.19
 	pkg-config@0.3.34
 	plain@0.2.3
 	plotters-backend@0.3.7
@@ -121,11 +120,11 @@ CRATES="
 	radium@0.7.0
 	rayon-core@1.13.0
 	rayon@1.12.0
-	regex-automata@0.4.18
-	regex-syntax@0.8.11
-	regex@1.13.1
+	regex-automata@0.4.19
+	regex-syntax@0.8.12
+	regex@1.13.2
 	rustc-demangle@0.1.28
-	rustc-hash@2.1.3
+	rustc-hash@2.1.4
 	rustversion@1.0.23
 	ruzstd@0.7.3
 	same-file@1.0.6
@@ -134,20 +133,20 @@ CRATES="
 	serde@1.0.229
 	serde_core@1.0.229
 	serde_derive@1.0.229
-	serde_json@1.0.154
+	serde_json@1.0.157
 	sha256@1.6.0
 	sha2@0.10.9
 	shlex@1.3.0
 	shlex@2.0.1
 	simd-adler32@0.3.10
-	smallvec@1.16.4
+	smallvec@1.16.6
 	static_assertions@1.1.0
 	strsim@0.11.1
 	syn@1.0.109
 	syn@2.0.119
-	syn@3.0.9
+	syn@3.0.10
 	tap@1.0.1
-	target-lexicon@0.13.5
+	target-lexicon@0.13.6
 	thiserror-impl@2.0.21
 	thiserror@2.0.21
 	tinytemplate@1.2.1
@@ -159,7 +158,7 @@ CRATES="
 	unicorn-engine@2.1.5
 	utf8parse@0.2.2
 	version_check@0.9.5
-	walkdir@2.5.0
+	walkdir@2.5.1
 	wasm-bindgen-backend@0.2.100
 	wasm-bindgen-macro-support@0.2.100
 	wasm-bindgen-macro@0.2.100
@@ -171,9 +170,11 @@ CRATES="
 	windows-core@0.62.2
 	windows-implement@0.60.2
 	windows-interface@0.59.3
+	windows-link@0.101.0
 	windows-link@0.2.1
 	windows-result@0.4.1
 	windows-strings@0.5.1
+	windows-sys@0.101.0
 	windows-sys@0.59.0
 	windows-sys@0.61.2
 	windows-targets@0.52.6
@@ -186,9 +187,9 @@ CRATES="
 	windows_x86_64_gnullvm@0.52.6
 	windows_x86_64_msvc@0.52.6
 	wyz@0.5.1
-	zerocopy-derive@0.8.63
-	zerocopy@0.8.63
-	zlib-rs@0.6.8
+	zerocopy-derive@0.8.66
+	zerocopy@0.8.66
+	zlib-rs@0.6.9
 	zmij@1.0.23
 	zydis@4.1.1
 "
