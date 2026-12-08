@@ -7,7 +7,7 @@ inherit autotools desktop fcaps flag-o-matic xdg
 
 DESCRIPTION="Macintosh emulator (updated fork)"
 HOMEPAGE="https://github.com/kanjitalk755/macemu"
-SHA="0e5dbae4adcf4630ed78d1c59d59095bc25f2a48"
+SHA="cd4d15058182c4835ecc1fbfb14fccd749ef2ae3"
 SRC_URI="https://github.com/kanjitalk755/macemu/archive/${SHA}.tar.gz -> ${P}.tar.gz
 	https://sheepshaver.cebix.net/images/sheep.png -> ${PN}-icon.png"
 
