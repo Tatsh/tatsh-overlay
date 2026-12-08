@@ -18,7 +18,6 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 LICENSE="Apache-2.0"
 KEYWORDS="~amd64"
 
-PATCHES=( "${FILESDIR}/${PN}-ghidra-12.2.patch" )
 IUSE="scripts"
 
 src_prepare() {
