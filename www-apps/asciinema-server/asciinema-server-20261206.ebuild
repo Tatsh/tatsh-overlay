@@ -4,32 +4,27 @@
 EAPI=8
 
 CRATES="
-	adler2@2.0.1
-	avt@0.17.0
-	bytemuck@1.24.0
-	cfg-if@1.0.4
-	crc32fast@1.5.0
-	equivalent@1.0.2
-	flate2@1.1.9
-	hashbrown@0.16.0
+	avt@0.21.0
+	cfg-if@1.0.5
+	crc32fast@1.5.4
+	equivalent@1.0.3
+	flate2@1.1.10
+	hashbrown@0.17.1
 	heck@0.5.0
-	indexmap@2.12.0
-	inventory@0.3.21
-	libloading@0.8.9
-	miniz_oxide@0.8.9
-	proc-macro2@1.0.103
-	quote@1.0.41
-	regex-lite@0.1.8
-	rgb@0.8.52
-	rustler@0.37.0
-	rustler_codegen@0.37.0
-	rustversion@1.0.22
-	simd-adler32@0.3.8
-	syn@2.0.108
-	unicode-ident@1.0.20
-	unicode-width@0.1.14
+	indexmap@2.14.2
+	inventory@0.3.25
+	libc@0.2.191
+	libloading@0.9.0
+	proc-macro2@1.0.107
+	quote@1.0.47
+	rustler@0.39.0
+	rustler_codegen@0.39.0
+	rustversion@1.0.23
+	syn@3.0.9
+	unicode-ident@1.0.27
+	unicode-width@0.2.3
 	windows-link@0.2.1
-	zlib-rs@0.6.0
+	zlib-rs@0.6.8
 "
 
 RUST_MIN_VER="1.82.0"
@@ -55,9 +50,9 @@ SRC_URI="
 "
 S="${WORKDIR}/${PN}-${PV}"
 
-# Apache-2.0 is upstream's own. The rest cover the crates linked into the
-# three Rust NIFs under native/.
-LICENSE="Apache-2.0 ISC MIT Unicode-3.0 ZLIB"
+LICENSE="Apache-2.0"
+# Dependent crate licenses
+LICENSE+=" Apache-2.0 ISC Unicode-3.0 ZLIB"
 SLOT="0"
 KEYWORDS="~amd64"
 
@@ -72,7 +67,6 @@ BDEPEND="
 	dev-lang/elixir
 	dev-lang/erlang
 	dev-util/esbuild:*
-	dev-util/tailwindcss
 "
 
 PATCHES=(
@@ -111,8 +105,8 @@ src_compile() {
 	esbuild="$(find "${ESYSROOT}/usr/bin" -maxdepth 1 -name 'esbuild-*' -type f |
 		sort -V | tail -n1)"
 	[[ -x ${esbuild} ]] || die "no esbuild binary in ${ESYSROOT}/usr/bin"
-	local -x ESBUILD_PATH="${esbuild}"
-	local -x TAILWIND_PATH="${ESYSROOT}/usr/bin/tailwindcss"
+	# Upstream reads MIX_ESBUILD_PATH instead of downloading esbuild.
+	local -x MIX_ESBUILD_PATH="${esbuild}"
 
 	edo mix deps.compile --no-deps-check
 	edo mix compile --no-deps-check
