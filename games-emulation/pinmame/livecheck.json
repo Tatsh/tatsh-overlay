@@ -1,0 +1,1 @@
+{ "pattern_version": "^v?(\\d+(?:\\.\\d+)*)-(\\d+)-g?[0-9a-f]+$", "replace_version": "\\1_p\\2" }

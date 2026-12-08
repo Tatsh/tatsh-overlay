@@ -3,11 +3,11 @@
 
 EAPI=8
 
-inherit flag-o-matic toolchain-funcs
+inherit cmake flag-o-matic
 
 # Upstream tags are `git describe` form v<base>-<count>-<hash>; map to
 # <base>_p<count> with the resolved commit.
-COMMIT="6589fc5734853e00c0412d415f4e29af2dc475af"
+COMMIT="22e78fd5d1a800ca4e12eb5caccbc47fc257d6b3"
 
 DESCRIPTION="Pinball Multiple Arcade Machine Emulator (MAME derivative)"
 HOMEPAGE="https://github.com/vpinball/pinmame"
@@ -20,28 +20,31 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 DEPEND="
-	media-libs/alsa-lib
-	media-libs/libsdl
+	media-libs/libsdl3
 	virtual/zlib
-	x11-libs/libX11
-	x11-libs/libXext
 "
 RDEPEND="${DEPEND}"
-BDEPEND="virtual/pkgconfig"
 
-src_compile() {
-	# The MAME-derived tree hardcodes -fomit-frame-pointer and an old X11R6
-	# path; keep -fcommon for its pre-C99 tentative definitions.
+src_prepare() {
+	# Upstream dropped the SDL 1.2 makefile; the SDL3 port is the command line build now.
+	cp cmake/sdl3pinmame/CMakeLists.txt CMakeLists.txt || die
+	# Respect the user's flags: no forced link-time optimisation.
+	sed -i '/CMAKE_INTERPROCEDURAL_OPTIMIZATION_[A-Z]* TRUE/d' CMakeLists.txt || die
+	cmake_src_prepare
+}
+
+src_configure() {
+	# Pre-C99 tentative definitions in the MAME-derived tree.
 	append-flags -fcommon
-	emake -f makefile.unixsdl \
-		CC="$(tc-getCC)" \
-		CPP="$(tc-getCXX)" \
-		LD="$(tc-getCXX)" \
-		PREFIX="${EPREFIX}/usr" \
-		SDL_CONFIG="${ESYSROOT}/usr/bin/sdl-config"
+	local mycmakeargs=(
+		-DARCH=x64
+		-DPLATFORM=linux
+		-DSDL3PINMAME_SYSTEM_SDL=ON
+	)
+	cmake_src_configure
 }
 
 src_install() {
-	newbin xpinmame.sdl pinmame
+	newbin "${BUILD_DIR}/sdl3pinmame" pinmame
 	einstalldocs
 }
