@@ -7,7 +7,7 @@ inherit cmake flag-o-matic
 
 # The commit that llvm-mos-sdk 23.4.0 was released with. llvm-mos has no
 # versioned releases.
-MY_COMMIT="a40207a371b60ff787ece46817d9c0f62eada719"
+MY_COMMIT="0152fc1a84cba2d4abd862b5a373f4ce252d23d6"
 
 DESCRIPTION="LLVM, Clang and LLD for the MOS 6502 and related processors"
 HOMEPAGE="https://llvm-mos.org/ https://github.com/llvm-mos/llvm-mos"
