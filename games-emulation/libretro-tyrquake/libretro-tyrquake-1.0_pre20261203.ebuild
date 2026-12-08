@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/tyrquake"
-LIBRETRO_COMMIT_SHA="67db338ff4d27fdbcead61d4e54938d758ae62cb"
+LIBRETRO_COMMIT_SHA="956701d7ddddeb57f3ace660482c053c78c07418"
 
 inherit libretro-core
 
