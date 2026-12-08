@@ -198,7 +198,7 @@ CRATES="
 	serde@1.0.229
 	serde_core@1.0.229
 	serde_derive@1.0.229
-	serde_json@1.0.154
+	serde_json@1.0.157
 	serde_path_to_error@0.1.20
 	serde_urlencoded@0.7.1
 	sha1@0.11.0
@@ -335,6 +335,7 @@ S="${WORKDIR}/HyScribe-${PV}"
 
 # Embedded WordPress assets and themes.
 LICENSE="AGPL-3+ GPL-2+ GPL-3+"
+# Dependent crate licenses
 LICENSE+="
 	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD
 	CDLA-Permissive-2.0 IJG ISC MIT Unicode-3.0 ZLIB
