@@ -17,7 +17,7 @@ KEYWORDS="~amd64"
 
 # shellcheck disable=SC2016
 RDEPEND="
-	>=dev-python/dbus-fast-1.83.0[${PYTHON_USEDEP}]
+	>=dev-python/dbus-fast-4.0.0[${PYTHON_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/typing-extensions-4.7.0[${PYTHON_USEDEP}]
 	' python3_11)
