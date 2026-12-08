@@ -20,8 +20,8 @@ KEYWORDS="~amd64"
 
 RDEPEND="
 	>=dev-python/pdfminer-six-20260107[${PYTHON_USEDEP}]
-	>=dev-python/pillow-12.2.0[${PYTHON_USEDEP}]
-	>=dev-python/pypdfium2-bin-5.9.0[${PYTHON_USEDEP}]
+	>=dev-python/pillow-13.0.0[${PYTHON_USEDEP}]
+	>=dev-python/pypdfium2-bin-5.15.2[${PYTHON_USEDEP}]
 "
 # The conversion tests compare against DataFrames.
 BDEPEND="test? ( dev-python/pandas[${PYTHON_USEDEP}] )"
