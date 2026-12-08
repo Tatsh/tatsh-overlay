@@ -1,0 +1,27 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DISTUTILS_USE_PEP517=setuptools
+PYTHON_COMPAT=( python3_{12..15} )
+
+inherit distutils-r1 pypi
+
+DESCRIPTION="Python stand-in for ipswd's symbol server"
+HOMEPAGE="https://github.com/netanelc305/symbolicator-server https://pypi.org/project/symbolicator-server/"
+
+# Upstream publishes no licence.
+LICENSE="all-rights-reserved"
+SLOT="0"
+KEYWORDS="~amd64"
+RESTRICT="bindist mirror"
+
+RDEPEND="
+	dev-python/rich[${PYTHON_USEDEP}]
+	>=dev-python/typer-0.23.2[${PYTHON_USEDEP}]
+"
+BDEPEND="dev-python/setuptools-scm[${PYTHON_USEDEP}]"
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
