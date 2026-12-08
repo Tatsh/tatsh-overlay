@@ -1,0 +1,12 @@
+getuid() is declared in <unistd.h>, which main.cpp relied on getting transitively.
+
+--- a/OSBindings/SDL/main.cpp	2026-12-08 06:34:36.007976954 -0500
++++ b/OSBindings/SDL/main.cpp	2026-12-08 06:34:36.008991358 -0500
+@@ -37,6 +37,7 @@
+ #include <memory>
+ #include <pwd.h>
+ #include <sys/stat.h>
++#include <unistd.h>
+ 
+ #include <SDL.h>
+ 

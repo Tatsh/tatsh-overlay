@@ -6,7 +6,7 @@ EAPI=8
 inherit cmake
 
 MY_PN="CLK"
-MY_TAG="2026-11-29"
+MY_TAG="${PV:3:4}-${PV:7:2}-${PV:9:2}"
 
 DESCRIPTION="Multi-system 8/16-bit emulator focused on cycle accuracy"
 HOMEPAGE="https://github.com/TomHarte/CLK"
@@ -23,6 +23,8 @@ DEPEND="
 	virtual/zlib
 "
 RDEPEND="${DEPEND}"
+
+PATCHES=( "${FILESDIR}/${PN}-sdl-unistd.patch" )
 
 src_configure() {
 	local mycmakeargs=(
