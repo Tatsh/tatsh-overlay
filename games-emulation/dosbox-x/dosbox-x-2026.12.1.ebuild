@@ -7,7 +7,7 @@ inherit autotools
 
 DESCRIPTION="Cross-platform DOS emulation package"
 HOMEPAGE="https://dosbox-x.com/"
-MY_PV="2026.08.31"
+MY_PV="$(ver_cut 1).$(printf %02d "$(ver_cut 2)").$(printf %02d "$(ver_cut 3)")"
 SRC_URI="https://github.com/joncampbell123/${PN}/archive/refs/tags/${PN}-v${MY_PV}.tar.gz"
 
 S="${WORKDIR}/${PN}-${PN}-v${MY_PV}"
@@ -44,7 +44,6 @@ BDEPEND="dev-lang/nasm"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-fix-rpath.patch"
-	"${FILESDIR}/${PN}-invert-1624f04.patch"
 )
 
 src_prepare() {
