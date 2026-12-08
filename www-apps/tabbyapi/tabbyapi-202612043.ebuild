@@ -9,7 +9,7 @@ inherit distutils-r1 systemd
 
 DESCRIPTION="An OAI compatible exllamav3 API that's both lightweight and fast"
 HOMEPAGE="https://github.com/theroyallab/tabbyAPI"
-COMMIT="47281587fafbd69e50aaf77c7626f390811126b6"
+COMMIT="5a9afb1620734c22aeb46af86cdd6642ea7fa970"
 SRC_URI="https://github.com/theroyallab/tabbyAPI/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.tar.gz"
 S="${WORKDIR}/tabbyAPI-${COMMIT}"
 LICENSE="AGPL-3"
