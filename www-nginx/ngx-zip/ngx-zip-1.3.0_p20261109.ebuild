@@ -6,7 +6,7 @@ EAPI=8
 inherit nginx-module
 
 # Past the 1.3.0 tag; no newer release is cut. This is the commit RomM uses.
-MY_COMMIT="a9f9afa441117831cc712a832c98408b3f0416f6"
+MY_COMMIT="a17f1c12b5726fed0504ce30cefce476a0ef5da5"
 
 DESCRIPTION="NGINX module to assemble ZIP archives on the fly from upstream files"
 HOMEPAGE="https://github.com/evanmiller/mod_zip"
