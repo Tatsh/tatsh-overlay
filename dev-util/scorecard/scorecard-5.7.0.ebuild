@@ -19,7 +19,7 @@ KEYWORDS="~amd64"
 # The end to end tests are ginkgo based and need a real GitHub token.
 RESTRICT="mirror test"
 
-BDEPEND=">=dev-lang/go-1.25.6"
+BDEPEND=">=dev-lang/go-1.27.4"
 
 src_compile() {
 	# Upstream's Makefile takes these from git, which a release tarball cannot
