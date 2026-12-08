@@ -7,7 +7,7 @@ DESCRIPTION="Android SDK Build Tools"
 HOMEPAGE="https://developer.android.com/studio/releases/build-tools"
 # https://androidsdkoffline.blogspot.com/p/android-sdk-build-tools.html
 SRC_URI="https://dl.google.com/android/repository/build-tools_r${PV}_linux.zip"
-S="${WORKDIR}/android-16"
+S="${WORKDIR}/android-37.0"
 
 LICENSE="android"
 SLOT="0"
@@ -36,6 +36,6 @@ src_install() {
 
 	for linkfile in aapt aapt2 apksigner dexdump zipalign
 	do
-		dosym "${EPREFIX}${ANDROID_SDK_BUILD_TOOLS_DIR}/$linkfile" /usr/bin/$linkfile
+		dosym -r "${ANDROID_SDK_BUILD_TOOLS_DIR}/${linkfile}" "/usr/bin/${linkfile}"
 	done
 }
