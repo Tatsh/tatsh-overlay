@@ -7,7 +7,7 @@ inherit cmake xdg
 
 DESCRIPTION="glabels label designer (now in Qt)"
 HOMEPAGE="https://github.com/j-evins/glabels-qt"
-SHA="2a92bfffc739436a046a38e0a8cd8302e64bad10"
+SHA="203c72a1f71e014599c2b46525021a9f43a8a2a8"
 SRC_URI="https://github.com/j-evins/${PN}-qt/archive/${SHA}.tar.gz -> ${P}-${SHA:0:7}.tar.gz"
 
 S="${WORKDIR}/${PN}-qt-${SHA}"
