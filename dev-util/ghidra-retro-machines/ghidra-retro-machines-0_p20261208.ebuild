@@ -20,7 +20,7 @@ inherit edo java-utils-2 ghidra-extension
 
 # Upstream has never tagged a release, so this is a snapshot of the default
 # branch.
-MY_COMMIT="3aeb76c6de507427dc989f2be39bf60eb0c6d453"
+MY_COMMIT="2981c002c7210d27c9e5cec36f4f05d57678e3f6"
 
 DESCRIPTION="Ghidra processor modules and loaders for retro home computers"
 HOMEPAGE="https://github.com/CBongo/ghidra-retro-machines"
