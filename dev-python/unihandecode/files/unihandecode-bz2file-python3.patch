@@ -1,0 +1,22 @@
+--- a/unihandecode/gencodemap/unicodepoints.py
++++ b/unihandecode/gencodemap/unicodepoints.py
+@@ -19,7 +19,7 @@
+ 
+     def run(self, dest):
+         out_fn = dest + '.bz2'
+-        outfile = bz2.BZ2File(out_fn, 'w', 1024**2, 9)
++        outfile = bz2.BZ2File(out_fn, 'w', compresslevel=9)
+         try:
+             cPickle.dump((self.CODEPOINTS, len(self.CODEPOINTS)), outfile, protocol=2)
+         finally:
+--- a/unihandecode/gencodemap/unihan_conv.py
++++ b/unihandecode/gencodemap/unihan_conv.py
+@@ -48,7 +48,7 @@
+         self.process_readings(source, tbl)
+         max_len = max(max_len, len(tbl))
+         out_fn = dest + '.bz2'
+-        outfile = bz2.BZ2File(out_fn, 'w', 1024**2, 9)
++        outfile = bz2.BZ2File(out_fn, 'w', compresslevel=9)
+         try:
+             cPickle.dump((tbl, max_len), outfile, protocol=2)
+         finally:

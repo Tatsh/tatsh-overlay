@@ -1,0 +1,75 @@
+--- a/unihandecode/jadecoder.py
++++ b/unihandecode/jadecoder.py
+@@ -17,11 +17,15 @@
+ Copyright (c) 2010,2015,2018 Hiroshi Miura
+ '''
+ 
+-import os,re
++import re
++import unicodedata
+ 
+ from unihandecode.unidecoder import Unidecoder
+ import pykakasi
+ 
++KANJI = re.compile(u'[\u3400-\u9fff\uf900-\ufaff]')
++
++
+ class Jadecoder(Unidecoder):
+     kakasi = None
+     codepoints = {}
+@@ -29,15 +33,45 @@
+     def __init__(self):
+         self._load_codepoints('ja')
+         self.kakasi = pykakasi.kakasi()
+-        self.kakasi.setMode("J","a")
+-        self.kakasi.setMode("E","a")
+-        self.kakasi.setMode("H","a")
+-        self.kakasi.setMode("K","a")
+-        self.kakasi.setMode("s", True)
+-        self.kakasi.setMode("C", True)
+-        self.conv=self.kakasi.getConverter()
+ 
+-    def decode(self, text):
+-            result=self.conv.do(text)
+-            return re.sub('[^\x00-\x7f]', lambda x: self.replace_point(x.group()),result)
++    def _words(self, text):
++        # pykakasi 2.x can stop after a character it cannot read (e.g. a
++        # simplified Chinese one); convert whatever it skipped again.
++        while text:
++            pos = 0
++            for item in self.kakasi.convert(text):
++                orig = item['orig']
++                if not text.startswith(orig, pos):
++                    break
++                pos += len(orig)
++                word = item['hepburn']
++                if not word:
++                    word = re.sub(u'[^\x00-\x7f]', lambda x: self.replace_point(x.group()), orig)
++                elif KANJI.search(orig):
++                    word = word.capitalize()
++                yield word
++            if pos == 0:
++                yield self.replace_point(text[0])
++                pos = 1
++            text = text[pos:]
+ 
++    def decode(self, text):
++        # Compose decomposed kana; map other combining marks through the
++        # code point table instead of letting them become separate words.
++        text = unicodedata.normalize('NFC', text)
++        # Keep the prolonged sound mark and middle dot as ASCII, which
++        # pykakasi 2.x would expand into a doubled vowel or drop.
++        text = text.replace(u'\u30fc', u'-').replace(u'\u30fb', u'.')
++        text = u''.join(self.replace_point(c) if unicodedata.combining(c) or unicodedata.category(c) == 'Me' else c
++                        for c in text)
++        result = u''
++        for word in self._words(text):
++            word = word.strip()
++            if not word:
++                continue
++            # Punctuation attaches to the preceding word.
++            if result and (result.endswith(u'-') or not (word[0].isalnum() or word[0] in u'\'(')):
++                result += word
++            else:
++                result += (u' ' if result else u'') + word
++        return re.sub(u'[^\x00-\x7f]', lambda x: self.replace_point(x.group()), result)
