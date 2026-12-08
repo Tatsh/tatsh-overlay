@@ -15,7 +15,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND=">=dev-python/lxml-5.4.0[${PYTHON_USEDEP}]
-	<dev-python/lxml-6.2.0[${PYTHON_USEDEP}]
+	<dev-python/lxml-7.0.0[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.32.3[${PYTHON_USEDEP}]"
 
 EPYTEST_IGNORE=(
