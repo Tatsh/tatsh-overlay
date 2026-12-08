@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/vice-libretro"
-LIBRETRO_COMMIT_SHA="5ebe7d333ab15be57a9dde5f46c29a5bbd5f44f8"
+LIBRETRO_COMMIT_SHA="9dba3735d988a857a596cabcc0281ad20bcc90e4"
 
 inherit libretro-core
 
