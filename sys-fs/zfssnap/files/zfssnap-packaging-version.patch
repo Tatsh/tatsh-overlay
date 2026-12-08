@@ -1,0 +1,26 @@
+--- a/src/zfssnap.py
++++ b/src/zfssnap.py
+@@ -11,13 +11,13 @@
+ import fcntl
+ import time
+ import fnmatch
+-from distutils.version import StrictVersion
+ import hashlib
+ import json
+ import contextlib
+ from collections import defaultdict
+ 
+ import yaml
++from packaging.version import Version
+ from dateutil.relativedelta import relativedelta
+ 
+ try:
+@@ -906,7 +906,7 @@
+                         metadata.label, src_dir, file_prefix)
+                     continue
+ 
+-                if StrictVersion(metadata.version) > StrictVersion(VERSION):
++                if Version(metadata.version) > Version(VERSION):
+                     raise ReplicationException(
+                         'The incoming snapshot was generated using zfssnap '
+                         'v%s, while this receiver is using the older zfssnap v%s. '
