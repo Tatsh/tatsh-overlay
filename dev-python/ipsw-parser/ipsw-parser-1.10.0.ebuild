@@ -22,6 +22,7 @@ RDEPEND="
 	>=dev-python/pyimg4-0.8.8[${PYTHON_USEDEP}]
 	dev-python/remotezip2[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
+	dev-python/rich[${PYTHON_USEDEP}]
 	dev-python/typer[${PYTHON_USEDEP}]
 "
 
