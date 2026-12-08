@@ -22,10 +22,120 @@ compiler as the rest of the build.
 
 Signed-off-by: Andrew Udvare <audvare@gmail.com>
 ---
+diff --git a/cmake/architecture.cmake b/cmake/architecture.cmake
+--- a/cmake/architecture.cmake
++++ b/cmake/architecture.cmake
+@@ -200,7 +200,7 @@
+     foreach (slice IN LISTS LIPO_SLICES)
+         list(APPEND inputs "$<TARGET_FILE:${slice}>")
+     endforeach ()
+-    set(lipo "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo")
++    set(lipo "${CCTOOLS_LIPO}")
+ 
+     # The command's output is a stamp, with the fat file as a byproduct: CMake takes a dependency on
+     # the file an imported target is located at for a dependency on that target, and would then drop
+diff --git a/cmake/darling_exe.cmake b/cmake/darling_exe.cmake
+--- a/cmake/darling_exe.cmake
++++ b/cmake/darling_exe.cmake
+@@ -52,7 +52,7 @@
+ 	list(LENGTH exe_archs exe_arch_count)
+ 	if (exe_arch_count GREATER 1)
+ 		# The driver joins the slices with lipo
+-		target_compile_options(${exe} PRIVATE "SHELL:-B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
++		target_compile_options(${exe} PRIVATE "SHELL:-B ${CCTOOLS_LIPO_DIR}/")
+ 		add_dependencies(${exe} lipo)
+ 	endif ()
+ 
+diff --git a/cmake/darling_lib.cmake b/cmake/darling_lib.cmake
+--- a/cmake/darling_lib.cmake
++++ b/cmake/darling_lib.cmake
+@@ -79,7 +79,7 @@
+ 			LINK_FLAGS " -Wl,-current_version,${DYLIB_CURRENT_VERSION} ")
+ 	endif (DYLIB_CURRENT_VERSION)
+ 
+-	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS  " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
++	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS  " -B ${CCTOOLS_LIPO_DIR}/")
+ 	add_dependencies(${name} lipo)
+ 
+ 	darling_arch_flags(lib_arch_flags ${lib_archs})
+@@ -129,7 +129,7 @@
+ FUNCTION(make_fat)
+ 	darling_arch_flags(fat_arch_flags ${DARLING_ARCHS})
+ 	set_property(TARGET ${ARGV} APPEND_STRING PROPERTY
+-		COMPILE_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/ ${fat_arch_flags}")
++		COMPILE_FLAGS " -B ${CCTOOLS_LIPO_DIR}/ ${fat_arch_flags}")
+ 	set_property(TARGET ${ARGV} APPEND_STRING PROPERTY
+ 		LINK_FLAGS " ${fat_arch_flags}")
+ 	foreach(tgt ${ARGV})
+@@ -325,7 +325,7 @@
+ 	# Set through COMPILE_OPTIONS rather than COMPILE_FLAGS: a caller that sets COMPILE_FLAGS on the
+ 	# library afterwards (for a -D, say) replaces that property, which would silently drop the
+ 	# slices and leave an object file for the default slice only.
+-	target_compile_options(${name} PRIVATE "SHELL:-B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
++	target_compile_options(${name} PRIVATE "SHELL:-B ${CCTOOLS_LIPO_DIR}/")
+ 
+ 	foreach (arch IN LISTS object_archs)
+ 		target_compile_options(${name} PRIVATE "SHELL:-arch ${arch}")
+diff --git a/cmake/darling_ppc.cmake b/cmake/darling_ppc.cmake
+--- a/cmake/darling_ppc.cmake
++++ b/cmake/darling_ppc.cmake
+@@ -49,7 +49,7 @@
+ set(DARLING_PPC_RANLIB "${DARLING_PPC_TOOLCHAIN}/bin/${DARLING_PPC_TRIPLE}-ranlib")
+ 
+ # Darling's ld64 is one binary for every architecture; it is selected with -arch.
+-set(DARLING_PPC_LD "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ld64/src/${APPLE_TARGET_TRIPLET_PRIMARY}-ld")
++set(DARLING_PPC_LD "${CCTOOLS_LD}")
+ 
+ # GCC's own headers (stddef.h, stdarg.h, ...); -nostdinc drops them together with the default SDK.
+ execute_process(COMMAND "${DARLING_PPC_GCC}" -print-file-name=include
+diff --git a/cmake/darling_static_lib.cmake b/cmake/darling_static_lib.cmake
+--- a/cmake/darling_static_lib.cmake
++++ b/cmake/darling_static_lib.cmake
+@@ -16,12 +16,12 @@
+ 		return()
+ 	endif ()
+ 
+-	set(CMAKE_AR "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ar/${APPLE_TARGET_TRIPLET_PRIMARY}-ar")
+-	set(CMAKE_RANLIB "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ar/${APPLE_TARGET_TRIPLET_PRIMARY}-ranlib")
++	set(CMAKE_AR "${CCTOOLS_AR}")
++	set(CMAKE_RANLIB "${CCTOOLS_RANLIB}")
+ 	add_library(${name} STATIC ${STATIC_LIB_SOURCES})
+ 
+-	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
+-	set_property(TARGET ${name} APPEND_STRING PROPERTY LINK_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
++	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS " -B ${CCTOOLS_LIPO_DIR}/")
++	set_property(TARGET ${name} APPEND_STRING PROPERTY LINK_FLAGS " -B ${CCTOOLS_LIPO_DIR}/")
+ 	add_dependencies(${name} lipo)
+ 
+ 	darling_arch_flags(static_arch_flags ${static_archs})
+diff --git a/cmake/darling_swift.cmake b/cmake/darling_swift.cmake
+--- a/cmake/darling_swift.cmake
++++ b/cmake/darling_swift.cmake
+@@ -116,7 +116,7 @@
+ 	endif()
+ 	set(fat_dir "${CMAKE_CURRENT_BINARY_DIR}/swift-objects/${name}.fat")
+ 	file(MAKE_DIRECTORY "${fat_dir}")
+-	set(lipo "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo")
++	set(lipo "${CCTOOLS_LIPO}")
+ 	list(LENGTH ${prefix}_${first_arch} object_count)
+ 	math(EXPR last "${object_count} - 1")
+ 	set(fat_objects)
+diff --git a/cmake/dsym.cmake b/cmake/dsym.cmake
+--- a/cmake/dsym.cmake
++++ b/cmake/dsym.cmake
+@@ -12,7 +12,7 @@
+ 	if (DSYMUTIL_EXE AND build_type MATCHES debug)
+ 
+ 		add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/${target}.dSYM" DEPENDS "${target}" COMMAND ${CMAKE_COMMAND} -E env
+-			"PATH='${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc:$ENV{PATH}'"
++			"PATH='${CCTOOLS_LIPO_DIR}:$ENV{PATH}'"
+ 			"${DSYMUTIL_EXE}" "-flat" "-o" "${target}.dSYM" "$<TARGET_FILE:${target}>")
+ 
+ 		add_custom_target("${target}-dSYM" ALL DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/${target}.dSYM" getuuid lipo)
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -319,6 +319,32 @@ include(darling_swift)
+@@ -401,6 +401,32 @@
  # Whether this is an Android build; the subdirectories use the result
  darling_host_is_android(DARLING_ANDROID_HOST)
  
@@ -57,166 +167,31 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +
  add_subdirectory(src)
  
- verify_sdk_header_include()
-diff --git a/cmake/darling_framework.cmake b/cmake/darling_framework.cmake
---- a/cmake/darling_framework.cmake
-+++ b/cmake/darling_framework.cmake
-@@ -253,7 +253,7 @@ function(add_separated_framework name)
- 		if (FRAMEWORK_CIRCULAR_DEPENDENCIES)
- 			add_dependencies(${my_name}_${APPLE_ARCH_64BIT}_firstpass ${my_name}_${APPLE_ARCH_32BIT}_firstpass)
- 			add_custom_command(TARGET ${my_name}_${APPLE_ARCH_64BIT}_firstpass POST_BUILD
--				COMMAND ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo
-+				COMMAND ${CCTOOLS_LIPO}
- 					-arch ${APPLE_ARCH_32BIT} $<TARGET_FILE:${my_name}_${APPLE_ARCH_32BIT}_firstpass>
- 					-arch ${APPLE_ARCH_64BIT} $<TARGET_FILE:${my_name}_${APPLE_ARCH_64BIT}_firstpass>
- 					-create
-@@ -273,7 +273,7 @@ function(add_separated_framework name)
- 
- 		add_dependencies(${my_name}_${APPLE_ARCH_64BIT} ${my_name}_${APPLE_ARCH_32BIT})
- 		add_custom_command(TARGET ${my_name}_${APPLE_ARCH_64BIT} POST_BUILD
--			COMMAND ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo
-+			COMMAND ${CCTOOLS_LIPO}
- 				-arch ${APPLE_ARCH_32BIT} $<TARGET_FILE:${my_name}_${APPLE_ARCH_32BIT}>
- 				-arch ${APPLE_ARCH_64BIT} $<TARGET_FILE:${my_name}_${APPLE_ARCH_64BIT}>
- 				-create
-@@ -292,7 +292,7 @@ function(add_separated_framework name)
- 	elseif (BUILD_TARGET_32BIT)
- 		if (FRAMEWORK_CIRCULAR_DEPENDENCIES)
- 			add_custom_command(TARGET ${my_name}_${APPLE_ARCH_32BIT}_firstpass POST_BUILD
--				COMMAND ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo
-+				COMMAND ${CCTOOLS_LIPO}
- 					-arch ${APPLE_ARCH_32BIT} $<TARGET_FILE:${my_name}_${APPLE_ARCH_32BIT}_firstpass>
- 					-create
- 					-output
-@@ -310,7 +310,7 @@ function(add_separated_framework name)
- 		endif (FRAMEWORK_CIRCULAR_DEPENDENCIES)
- 
- 		add_custom_command(TARGET ${my_name}_${APPLE_ARCH_32BIT} POST_BUILD
--			COMMAND ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo
-+			COMMAND ${CCTOOLS_LIPO}
- 				-arch ${APPLE_ARCH_32BIT} $<TARGET_FILE:${my_name}_${APPLE_ARCH_32BIT}>
- 				-create
- 				-output
-@@ -328,7 +328,7 @@ function(add_separated_framework name)
- 	elseif (BUILD_TARGET_64BIT)
- 		if (FRAMEWORK_CIRCULAR_DEPENDENCIES)
- 			add_custom_command(TARGET ${my_name}_${APPLE_ARCH_64BIT}_firstpass POST_BUILD
--				COMMAND ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo
-+				COMMAND ${CCTOOLS_LIPO}
- 					-arch ${APPLE_ARCH_64BIT} $<TARGET_FILE:${my_name}_${APPLE_ARCH_64BIT}_firstpass>
- 					-create
- 					-output
-@@ -346,7 +346,7 @@ function(add_separated_framework name)
- 		endif (FRAMEWORK_CIRCULAR_DEPENDENCIES)
- 
- 		add_custom_command(TARGET ${my_name}_${APPLE_ARCH_64BIT} POST_BUILD
--			COMMAND ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo
-+			COMMAND ${CCTOOLS_LIPO}
- 				-arch ${APPLE_ARCH_64BIT} $<TARGET_FILE:${my_name}_${APPLE_ARCH_64BIT}>
- 				-create
- 				-output
-diff --git a/cmake/darling_lib.cmake b/cmake/darling_lib.cmake
---- a/cmake/darling_lib.cmake
-+++ b/cmake/darling_lib.cmake
-@@ -41,7 +41,7 @@ FUNCTION(add_darling_library name)
- 			LINK_FLAGS " -Wl,-current_version,${DYLIB_CURRENT_VERSION} ")
- 	endif (DYLIB_CURRENT_VERSION)
- 
--	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS  " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
-+	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS  " -B ${CCTOOLS_LIPO_DIR}/")
- 	add_dependencies(${name} lipo)
- 
- 	if (BUILD_TARGET_64BIT AND NOT DARLING_LIB_32BIT_ONLY)
-@@ -63,7 +63,7 @@ ENDFUNCTION(add_darling_library)
- FUNCTION(make_fat)
- 	if (BUILD_TARGET_32BIT AND BUILD_TARGET_64BIT)
- 		set_property(TARGET ${ARGV} APPEND_STRING PROPERTY
--			COMPILE_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/ -arch ${APPLE_ARCH_32BIT} -arch ${APPLE_ARCH_64BIT}")
-+			COMPILE_FLAGS " -B ${CCTOOLS_LIPO_DIR}/ -arch ${APPLE_ARCH_32BIT} -arch ${APPLE_ARCH_64BIT}")
- 		set_property(TARGET ${ARGV} APPEND_STRING PROPERTY
- 			LINK_FLAGS " -arch ${APPLE_ARCH_32BIT} -arch ${APPLE_ARCH_64BIT}")
- 		foreach(tgt ${ARGV})
-@@ -71,7 +71,7 @@ FUNCTION(make_fat)
- 		endforeach(tgt)
- 	elseif (BUILD_TARGET_32BIT)
- 		set_property(TARGET ${ARGV} APPEND_STRING PROPERTY
--			COMPILE_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/ -arch ${APPLE_ARCH_32BIT}")
-+			COMPILE_FLAGS " -B ${CCTOOLS_LIPO_DIR}/ -arch ${APPLE_ARCH_32BIT}")
- 		set_property(TARGET ${ARGV} APPEND_STRING PROPERTY
- 			LINK_FLAGS " -arch ${APPLE_ARCH_32BIT}")
- 		foreach(tgt ${ARGV})
-@@ -79,7 +79,7 @@ FUNCTION(make_fat)
- 		endforeach(tgt)
- 	elseif (BUILD_TARGET_64BIT)
- 		set_property(TARGET ${ARGV} APPEND_STRING PROPERTY
--			COMPILE_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/ -arch ${APPLE_ARCH_64BIT}")
-+			COMPILE_FLAGS " -B ${CCTOOLS_LIPO_DIR}/ -arch ${APPLE_ARCH_64BIT}")
- 		set_property(TARGET ${ARGV} APPEND_STRING PROPERTY
- 			LINK_FLAGS " -arch ${APPLE_ARCH_64BIT}")
- 		foreach(tgt ${ARGV})
-@@ -179,7 +179,7 @@ function(add_darling_object_library name)
- 
- 	add_library(${name} OBJECT ${files})
- 	add_dependencies(${name} lipo)
--	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
-+	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS " -B ${CCTOOLS_LIPO_DIR}/")
- 
- 	if (BUILD_TARGET_32BIT AND NOT OBJECT_LIB_64BIT_ONLY)
- 		set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS " -arch ${APPLE_ARCH_32BIT}")
-diff --git a/cmake/darling_static_lib.cmake b/cmake/darling_static_lib.cmake
---- a/cmake/darling_static_lib.cmake
-+++ b/cmake/darling_static_lib.cmake
-@@ -6,12 +6,12 @@ include(darling_lib)
- function(add_darling_static_library name)
- 	cmake_parse_arguments(STATIC_LIB "FAT;64BIT_ONLY;32BIT_ONLY" "" "SOURCES" ${ARGN})
- 
--	set(CMAKE_AR "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ar/${APPLE_TARGET_TRIPLET_PRIMARY}-ar")
--	set(CMAKE_RANLIB "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ar/${APPLE_TARGET_TRIPLET_PRIMARY}-ranlib")
-+	set(CMAKE_AR "${CCTOOLS_AR}")
-+	set(CMAKE_RANLIB "${CCTOOLS_RANLIB}")
- 	add_library(${name} STATIC ${STATIC_LIB_SOURCES})
- 
--	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
--	set_property(TARGET ${name} APPEND_STRING PROPERTY LINK_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
-+	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS " -B ${CCTOOLS_LIPO_DIR}/")
-+	set_property(TARGET ${name} APPEND_STRING PROPERTY LINK_FLAGS " -B ${CCTOOLS_LIPO_DIR}/")
- 	add_dependencies(${name} lipo)
- 
- 	if (BUILD_TARGET_64BIT AND NOT STATIC_LIB_32BIT_ONLY)
-diff --git a/cmake/dsym.cmake b/cmake/dsym.cmake
---- a/cmake/dsym.cmake
-+++ b/cmake/dsym.cmake
-@@ -12,7 +12,7 @@ function(dsym target)
- 	if (DSYMUTIL_EXE AND build_type MATCHES debug)
- 
- 		add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/${target}.dSYM" DEPENDS "${target}" COMMAND ${CMAKE_COMMAND} -E env
--			"PATH='${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc:$ENV{PATH}'"
-+			"PATH='${CCTOOLS_LIPO_DIR}:$ENV{PATH}'"
- 			"${DSYMUTIL_EXE}" "-flat" "-o" "${target}.dSYM" "$<TARGET_FILE:${target}>")
- 
- 		add_custom_target("${target}-dSYM" ALL DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/${target}.dSYM" getuuid lipo)
+ # The Linux part alone compiles no SDK header, so it builds without the submodules the headers link into
 diff --git a/cmake/mig.cmake b/cmake/mig.cmake
 --- a/cmake/mig.cmake
 +++ b/cmake/mig.cmake
-@@ -1,6 +1,4 @@
+@@ -2,8 +2,6 @@
+ set(MIG_CMAKE_FILE "${CMAKE_CURRENT_LIST_FILE}")
+ 
  function(mig defFileName)
 -        set(MIG_EXECUTABLE "${CMAKE_BINARY_DIR}/build-mig")
 -
          if (NOT MIG_USER_SOURCE_SUFFIX)
                  set (MIG_USER_SOURCE_SUFFIX "User.c")
          endif (NOT MIG_USER_SOURCE_SUFFIX)
-@@ -64,6 +62,7 @@ function(mig defFileName)
+@@ -95,6 +93,7 @@
  				${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/${dirName}
  			COMMAND
  				${MIG_EXECUTABLE}
 +				-cc ${CMAKE_C_COMPILER}
  				-arch ${MIG_ARCH}
- 				-target ${MIG_TARGET_TRIPLET_PRIMARY}
+ 				${MIG_TARGET_ARGS}
  				-user ${CMAKE_CURRENT_BINARY_DIR}/${relativeName}${MIG_ARCH_SUFFIX}${MIG_USER_SOURCE_SUFFIX}
 diff --git a/cmake/use_ld64.cmake b/cmake/use_ld64.cmake
 --- a/cmake/use_ld64.cmake
 +++ b/cmake/use_ld64.cmake
-@@ -2,7 +2,7 @@ include(swift_dylib_map)
+@@ -2,7 +2,7 @@
  
  FUNCTION(use_ld64 target)
  	set_property(TARGET ${target} APPEND_STRING PROPERTY
@@ -225,7 +200,7 @@ diff --git a/cmake/use_ld64.cmake b/cmake/use_ld64.cmake
  
  	add_swift_dylib_map(${target})
  
-@@ -15,8 +15,8 @@ FUNCTION(use_ld64 target)
+@@ -15,8 +15,8 @@
  	endif()
  
  	set_property(TARGET ${target} APPEND_STRING PROPERTY
@@ -236,10 +211,21 @@ diff --git a/cmake/use_ld64.cmake b/cmake/use_ld64.cmake
  -target ${APPLE_TARGET_TRIPLET_PRIMARY} -Wl,-Z \
  -Wl,-sdk_version,${CMAKE_OSX_DEPLOYMENT_TARGET} \
  -Wl,-dylib_file,/usr/lib/system/libsystem_c.dylib:${CMAKE_BINARY_DIR}/src/external/libc/libsystem_c_firstpass.dylib \
+diff --git a/src/buildtools/CMakeLists.txt b/src/buildtools/CMakeLists.txt
+--- a/src/buildtools/CMakeLists.txt
++++ b/src/buildtools/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ project(buildtools)
+ 
+-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/../external/cctools-port/cctools/include)
++include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CCTOOLS_INCLUDE_DIR})
+ 
+ add_executable(getuuid getuuid.c)
+ add_executable(elfdep elfdep.c)
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -80,10 +80,23 @@ set(DARLING_SDK_RELATIVE_PATH "Developer/Platforms/MacOSX.platform/Developer/SDK
+@@ -85,10 +85,23 @@
  set(DARLING_ROOT_RELATIVE_TO_SDK "../../../../../..")
  
  if (NOT DARLING_CROSS_BUILD)
@@ -267,7 +253,7 @@ diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
  
  	#add_subdirectory(util)
  	#add_subdirectory(libmach-o)
-@@ -248,7 +261,13 @@ add_subdirectory(startup)
+@@ -302,7 +315,13 @@
  
  include_directories(${CMAKE_SOURCE_DIR}/basic-headers)
  
@@ -280,9 +266,9 @@ diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
 +	add_subdirectory(external/bootstrap_cmds)
 +endif()
  
- add_definitions(
- 	-D__APPLE__
-@@ -261,8 +280,8 @@ add_definitions(
+ # The rest is the Mach-O part of Darling, which is the same for every host architecture.
+ # DARLING_BUILD_MACHO=OFF builds and installs only the Linux part above.
+@@ -324,8 +343,8 @@
  	-DPLATFORM_MacOSX
  )
  
@@ -293,21 +279,48 @@ diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
  #set(CMAKE_ASM_COMPILER "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/as/${APPLE_TARGET_TRIPLET_PRIMARY}-as")
  
  # set macOS deployment version
-diff --git a/src/buildtools/CMakeLists.txt b/src/buildtools/CMakeLists.txt
---- a/src/buildtools/CMakeLists.txt
-+++ b/src/buildtools/CMakeLists.txt
-@@ -1,6 +1,6 @@
- project(buildtools)
+diff --git a/src/external/libc/CMakeLists.txt b/src/external/libc/CMakeLists.txt
+--- a/src/external/libc/CMakeLists.txt
++++ b/src/external/libc/CMakeLists.txt
+@@ -175,7 +175,7 @@
+ 	set(libc_intel_variant_targets libc-gen_pre1050 libc-gen_noinode64 libc-sys_noinode64)
+ 	darling_arch_flags(libc_intel_arch_flags ${libc_intel_archs})
+ 	set_property(TARGET ${libc_intel_variant_targets} APPEND_STRING PROPERTY
+-		COMPILE_FLAGS " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/ ${libc_intel_arch_flags}")
++		COMPILE_FLAGS " -B ${CCTOOLS_LIPO_DIR}/ ${libc_intel_arch_flags}")
+ 	foreach (tgt IN LISTS libc_intel_variant_targets)
+ 		add_dependencies(${tgt} lipo)
+ 		list(APPEND libc_intel_variant_objects $<TARGET_OBJECTS:${tgt}>)
+diff --git a/src/external/objc4/runtime/CMakeLists.txt b/src/external/objc4/runtime/CMakeLists.txt
+--- a/src/external/objc4/runtime/CMakeLists.txt
++++ b/src/external/objc4/runtime/CMakeLists.txt
+@@ -144,18 +144,18 @@
+ 	# instruction is the braa in TailCallBlockInvoke.
+ 	add_library(objc-trampolines-arm64e-obj OBJECT objc-blocktramps-arm64.S)
+ 	set_property(TARGET objc-trampolines-arm64e-obj APPEND_STRING PROPERTY COMPILE_FLAGS
+-		" -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/ -arch ${APPLE_ARCH_64BIT} -Xclang -fptrauth-calls")
++		" -B ${CCTOOLS_LIPO_DIR}/ -arch ${APPLE_ARCH_64BIT} -Xclang -fptrauth-calls")
  
--include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/../external/cctools-port/cctools/include)
-+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CCTOOLS_INCLUDE_DIR})
+ 	set(OBJC_TRAMPOLINES_ARM64E "${CMAKE_CURRENT_BINARY_DIR}/libobjc-trampolines-arm64e.dylib")
+ 	set(OBJC_TRAMPOLINES_FAT "${CMAKE_CURRENT_BINARY_DIR}/libobjc-trampolines-fat.dylib")
+-	set(LIPO "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/lipo")
++	set(LIPO "${CCTOOLS_LIPO}")
  
- add_executable(getuuid getuuid.c)
- add_executable(elfdep elfdep.c)
+ 	add_custom_command(OUTPUT ${OBJC_TRAMPOLINES_ARM64E}
+ 		COMMAND ${CMAKE_C_COMPILER}
+ 			-target ${APPLE_TARGET_TRIPLET_64BIT} -mmacosx-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET}
+ 			-shared -nostdlib -arch arm64e
+-			-fuse-ld=${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ld64/src/${APPLE_TARGET_TRIPLET_64BIT}-ld
+-			-B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ld64/src/
++			-fuse-ld=${CCTOOLS_LD}
++			-B ${CCTOOLS_LD_DIR}/
+ 			-Wl,-dylib_install_name,${DYLIB_INSTALL_NAME}
+ 			-Wl,-compatibility_version,${DYLIB_COMPAT_VERSION}
+ 			-Wl,-current_version,${DYLIB_CURRENT_VERSION}
 diff --git a/src/libm/CMakeLists.txt b/src/libm/CMakeLists.txt
 --- a/src/libm/CMakeLists.txt
 +++ b/src/libm/CMakeLists.txt
-@@ -345,8 +345,8 @@ add_circular(system_m FAT
+@@ -465,8 +465,8 @@
  
  install(TARGETS system_m DESTINATION libexec/darling/usr/lib/system)
  
@@ -315,6 +328,30 @@ diff --git a/src/libm/CMakeLists.txt b/src/libm/CMakeLists.txt
 -set(CMAKE_RANLIB "${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/ar/${APPLE_TARGET_TRIPLET_PRIMARY}-ranlib")
 +set(CMAKE_AR "${CCTOOLS_AR}")
 +set(CMAKE_RANLIB "${CCTOOLS_RANLIB}")
- add_darling_static_library(system_m_static SOURCES ${libm_sources} $<TARGET_OBJECTS:system_m_extra>)
- make_fat(system_m_static)
+ # One archive per slice, joined into system_m_static with lipo
+ foreach (arch IN LISTS DARLING_ARCHS)
+ 	set(libm_static_objects $<TARGET_OBJECTS:system_m_${arch}>)
+diff --git a/src/tools/codesign/tests/CMakeLists.txt b/src/tools/codesign/tests/CMakeLists.txt
+--- a/src/tools/codesign/tests/CMakeLists.txt
++++ b/src/tools/codesign/tests/CMakeLists.txt
+@@ -8,7 +8,7 @@
+ 	${CMAKE_CURRENT_SOURCE_DIR}/../signature.c
+ 	${CMAKE_SOURCE_DIR}/src/buildtools/adhoc-sign.c)
+ target_compile_definitions(codesign-signature-check PRIVATE ADHOC_SIGN_LIBRARY)
+-target_include_directories(codesign-signature-check PRIVATE ${CMAKE_SOURCE_DIR}/src/external/cctools-port/cctools/include)
++target_include_directories(codesign-signature-check PRIVATE ${CCTOOLS_INCLUDE_DIR})
+ target_link_libraries(codesign-signature-check PRIVATE OpenSSL::Crypto)
+ add_test(NAME codesign_signature
+ 	COMMAND codesign-signature-check ${CMAKE_SOURCE_DIR}/src/external/darlingserver/tests/fixtures/codesign)
+diff --git a/tests/adhoc-sign/CMakeLists.txt b/tests/adhoc-sign/CMakeLists.txt
+--- a/tests/adhoc-sign/CMakeLists.txt
++++ b/tests/adhoc-sign/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ # signature checks (the parser and page verification used under the `enforce` policy)
  
+ add_executable(adhoc-sign-check check.c)
+-target_include_directories(adhoc-sign-check PRIVATE ${CMAKE_SOURCE_DIR}/src/external/cctools-port/cctools/include)
++target_include_directories(adhoc-sign-check PRIVATE ${CCTOOLS_INCLUDE_DIR})
+ target_link_libraries(adhoc-sign-check PRIVATE darlingserver_dc_codesign)
+ 
+ # darlingserver's fixtures, signed by Apple's codesign on macOS

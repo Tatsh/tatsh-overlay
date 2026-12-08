@@ -20,15 +20,15 @@ Signed-off-by: Andrew Udvare <audvare@gmail.com>
 diff --git a/src/startup/darling.c b/src/startup/darling.c
 --- a/src/startup/darling.c
 +++ b/src/startup/darling.c
-@@ -26,6 +26,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+@@ -27,6 +27,7 @@
  #include <errno.h>
  #include <fcntl.h>
  #include <sys/stat.h>
 +#include <dirent.h>
  #include <signal.h>
  #include <stdbool.h>
- #include <sched.h>
-@@ -548,6 +549,11 @@ int main(int argc, char ** argv)
+ #include <stdint.h>
+@@ -674,6 +675,11 @@
  	if (!resolveProgramArgument(argc, argv))
  		return 1;
  
@@ -37,10 +37,10 @@ diff --git a/src/startup/darling.c b/src/startup/darling.c
 +	linkHostDirectories();
 +#endif
 +
- 	if (strcmp(argv[1], "shell") == 0)
+ 	if (strcmp(argv[1], "open") == 0)
  	{
- 		// Spawn the shell
-@@ -2241,3 +2247,53 @@ void checkPrefixOwner()
+ 		// The guest's open(1) (argv[1] is "open"), on the files resolveProgramArgument() named in the guest
+@@ -2717,3 +2723,53 @@
  		exit(1);
  	}
  }
@@ -97,7 +97,7 @@ diff --git a/src/startup/darling.c b/src/startup/darling.c
 diff --git a/src/startup/darling.h b/src/startup/darling.h
 --- a/src/startup/darling.h
 +++ b/src/startup/darling.h
-@@ -40,6 +40,10 @@ int checkPrefixDir(void);
+@@ -40,6 +40,10 @@
  // Creates the given directory, exit()ing if not possible
  void createDir(const char* path);
  
