@@ -689,6 +689,9 @@ RUST_MIN_VER="1.95.0"
 
 inherit cargo desktop shell-completion xdg
 
+# craft-i18n.rev: the interface catalogs.
+CRAFT_I18N_COMMIT="3cb11a36a58c5eabfd3a768448b55fdf086885bf"
+
 DESCRIPTION="Open-source 3D texture painting workflow written in Rust"
 HOMEPAGE="https://github.com/storytold/texturecraft"
 # The git dependencies (craft-libs at two revisions with the same crate names
@@ -699,6 +702,8 @@ HOMEPAGE="https://github.com/storytold/texturecraft"
 SRC_URI="
 	https://github.com/storytold/texturecraft/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-git-db.tar.xz
+	https://github.com/storytold/craft-i18n/archive/${CRAFT_I18N_COMMIT}.tar.gz
+		-> craft-i18n-${CRAFT_I18N_COMMIT}.gh.tar.gz
 	${CARGO_CRATE_URIS}
 "
 
@@ -710,8 +715,10 @@ LICENSE+="
 	CDLA-Permissive-2.0 IJG ISC MIT MPL-2.0 OFL-1.1
 	UbuntuFontLicense-1.0 Unicode-3.0 ZLIB
 "
+LICENSE+=" fonts? ( OFL-1.1 )"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="fonts"
 
 # The window system and Vulkan libraries are loaded at run time.
 RDEPEND="
@@ -722,7 +729,10 @@ RDEPEND="
 	x11-libs/libXi
 	x11-libs/libxkbcommon[X]
 "
-BDEPEND="virtual/pkgconfig"
+BDEPEND="
+	virtual/pkgconfig
+	fonts? ( media-fonts/craft-fonts )
+"
 
 src_prepare() {
 	default
@@ -730,6 +740,10 @@ src_prepare() {
 }
 
 src_compile() {
+	export CRAFT_I18N_DIR="${WORKDIR}/craft-i18n-${CRAFT_I18N_COMMIT}" CRAFT_I18N_REQUIRED=1
+	if use fonts; then
+		export CRAFT_FONTS_DIR="${BROOT}/usr/share/craft-fonts" CRAFT_FONTS_REQUIRED=1
+	fi
 	cargo_src_compile -p texturecraft -p texturecraft-cli --bins
 	# Built on its own so its dev-dependencies' features stay out of the binaries.
 	cargo_src_compile -p texturecraft-cli --example man-and-completions
@@ -748,7 +762,7 @@ src_install() {
 	domenu "packaging/linux/${app_id}.desktop"
 	insinto /usr/share/mime/packages
 	newins "packaging/linux/${app_id}.mime.xml" "${app_id}.xml"
-	sed -e "s/@VERSION@/${PV}/g" -e "s/@DATE@/2026-12-06/g" \
+	sed -e "s/@VERSION@/${PV}/g" -e "s/@DATE@/2026-12-07/g" \
 		"packaging/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"
