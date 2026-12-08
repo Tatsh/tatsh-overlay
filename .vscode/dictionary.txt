@@ -47,6 +47,7 @@ aliftype
 allarches
 allenc
 alloca
+alluredir
 alsa
 altgraph
 alti
@@ -83,6 +84,7 @@ apktool
 appdir
 appdirs
 appico
+appicon
 appindicator
 appium
 appium's
@@ -133,6 +135,7 @@ audiofile
 audioop
 authlib
 authorware
+authy
 autobuild
 autocfg
 autoclean
@@ -260,6 +263,7 @@ buchmueller
 buffoni
 buginese
 buhid
+buildinfo
 buildmode
 buildonly
 buildtype
@@ -278,6 +282,7 @@ byteswapped
 cacerts
 cachetools
 cadcraft
+callfs
 calloc
 cambi
 caminandes
@@ -324,6 +329,7 @@ changedetection
 changedetectionio
 changeme
 chaoticgd
+chapar
 chardet
 chatnet
 chatnets
@@ -387,6 +393,7 @@ codeman
 codespell
 codspeed
 coff
+cogentcore
 coincurve
 coinhsl
 coleco
@@ -442,9 +449,7 @@ crcmod
 createdb
 createuser
 creds
-cretz
 crfsuite
-cristoper
 crlbuilder
 croco
 crocods
@@ -707,7 +712,6 @@ doctest
 documentintelligence
 dodir
 dodoc
-doenvd
 doexe
 dofishcomp
 dofuuz
@@ -764,6 +768,7 @@ drivendataorg
 droe
 dromid
 drunet
+dsalescompel
 dshadps
 dsirit
 dskip
@@ -832,6 +837,7 @@ eapis
 eapply
 eautoreconf
 ebegin
+ebogdum
 eboreg
 ebuilds
 ecargo
@@ -870,7 +876,6 @@ elgato
 elia
 ellenoff
 elog
-elwinar
 emable
 emaint
 emake
@@ -1236,6 +1241,7 @@ hidraw
 higan
 hinterwaeldlers
 hiro
+hkbakke
 hkdf
 hkmodd
 hlsl
@@ -1270,6 +1276,7 @@ hyscaler
 hyscribe
 icecream
 ichunjo
+icloudpy
 icudt
 idaapi
 idalib
@@ -1309,6 +1316,7 @@ inotify
 inputremapper
 inscriptis
 insinto
+insopts
 instafail
 installdir
 installkernel
@@ -1392,7 +1400,6 @@ jcfg
 jdeps
 jeepney
 jehna
-jesparza
 jetpytools
 jgenesis
 jgeumlek
@@ -1415,7 +1422,6 @@ joserfc
 joycon
 joycond
 joystickwake
-jsbeautifier
 jscs
 jsgroth
 jsha
@@ -1502,9 +1508,9 @@ kyty
 kyutai
 labbe's
 labeled
+ladspa
 lameenc
 lameguy
-lampnick
 lancedb
 langcodes
 langdir
@@ -1709,7 +1715,6 @@ libsodium
 libsoup
 libspng
 libsqlite
-libsrc
 libsrtp
 libssh
 libssp
@@ -1762,6 +1767,7 @@ libweaver
 libwebp
 libwebrtc
 libwebsockets
+libwgpu
 libwpe
 libxcb
 libxkbcommon
@@ -1808,6 +1814,8 @@ llamacpp
 lldap
 llguidance
 llhttp
+llvmbc
+llvmcmd
 llvmlite
 lmbedcrypto
 lmbedtls
@@ -1817,6 +1825,7 @@ lncursesw
 loaderwv
 loadexec
 loadspec
+localfs
 localsearch
 localsend
 localvocal
@@ -1837,6 +1846,7 @@ lssecret
 lstdc
 luabridge
 luacov
+luahelper
 luajit
 luarocks
 luaver
@@ -1888,6 +1898,7 @@ mame
 manatools
 manbow
 mandaic
+mandarons
 mandiant
 maniuplate
 manpages
@@ -1945,6 +1956,7 @@ memchr
 memcpy
 memdump
 memkind
+memlock
 memmove
 memoffset
 memset
@@ -2004,13 +2016,13 @@ miscfilters
 miscompiles
 mish
 misshexa
+miurahr
 mizo
 mknod
 mkorenkov
 mkwineprefix
 mlabbe
 mlir
-mmex
 mnamer
 mnsg
 mobilephone
@@ -2022,7 +2034,6 @@ modpost
 moduleinto
 mojimoji
 moltengamepad
-moneymanagerex
 monocypher
 mooncat
 mori
@@ -2049,6 +2060,7 @@ msplit
 msse
 mssh
 msvc
+mtolly
 mtune
 muety
 muffet
@@ -2180,6 +2192,7 @@ noextract
 nofetch
 nofile
 noisereduce
+noisetorch
 noncommercial
 nonlinear
 nonrenewal
@@ -2227,9 +2240,12 @@ nyanm
 nycrc
 obfuscator
 objc
+objcopy
 objdump
+objs
 occivink
 occt
+occupysaas
 ocornut
 octopi
 octosql
@@ -2352,7 +2368,6 @@ pdfplumber
 pdqsort
 pearpc
 peds
-peepdf
 pefile
 pegtl
 pehrson
@@ -2369,7 +2384,6 @@ pfultz
 pfzy
 pgdsat
 pgls
-pgroll
 pgweb
 phags
 phagspa
@@ -2385,9 +2399,11 @@ picodrive
 picolibc
 pidfile
 pietendo
+pigyon
 pihole
 pilotwings
 pilrc
+pinia
 pinmame
 pipcl
 pipewire
@@ -2397,6 +2413,7 @@ piskvorky
 pitmairen
 pixbuf
 pixman
+pkexec
 pkgcheck
 pkgdev
 pkgdocdir
@@ -2527,6 +2544,7 @@ pyinput
 pyinstrument
 pyiosbackup
 pyjwt
+pykakasi
 pykdebugparser
 pylancelot
 pylibyaml
@@ -2569,7 +2587,6 @@ pytcp
 pytest
 pytest's
 pytester's
-pythonaes
 pythonpath
 pythonpycacheprefix
 pytimeconv
@@ -2598,6 +2615,7 @@ qpxtool
 qrcode
 qregularexpression
 qrencode
+qrsvg
 qskip
 qtbase
 qtcharts
@@ -2724,13 +2742,16 @@ rgbds
 rgui
 richgel
 ridl
+ringbuf
 ripcd
 riscv
 riverwalk
 rizu
+rlimit
 rmull
 rnag
 rner
+rnnoise
 rockdaboot
 rocm
 rodata
@@ -2774,6 +2795,7 @@ ryanmjacobs
 ryubing
 ryujinx
 safetensors
+salescompel
 salmoria
 sameboy
 sammycage
@@ -2790,6 +2812,7 @@ saurashtra
 savoirfairelinux
 sbclaude
 scanny
+scanx
 scei
 scenechange
 scenedetect
@@ -2856,9 +2879,12 @@ shellcodes
 shellen
 shellformat
 shemanarev
+shentsize
 shifta
 shlex
+shnum
 shockwave
+shoff
 shonumi
 shortline
 siac
@@ -2951,6 +2977,7 @@ srmd
 sronsse
 srsly
 srstevenson
+srwiley
 srxfixup
 sslkeylogfile
 sslpsk
@@ -3036,6 +3063,7 @@ taitham
 taiviet
 takri
 tamariba
+tanuki
 tasksh
 taskshell
 taskwarrior
@@ -3105,7 +3133,6 @@ tinycmmc
 tinyfiledialogs
 tinygettext
 tinygettext's
-tinyice
 tinyobjloader
 tinysoundfont
 tinysparql
@@ -3197,6 +3224,7 @@ unice
 unicodecsv
 unidecode
 unidic
+unihandecode
 unistd
 unittests
 unitypack
@@ -3211,6 +3239,7 @@ unpreferred
 unprototyped
 unshield
 unspok
+unsquashfs
 upconv
 urandom
 uring
@@ -3239,6 +3268,7 @@ vardefunc
 vardë's
 vars
 vbam
+vcaesar
 vcrtool
 vdpow
 vectorcraft
@@ -3340,6 +3370,7 @@ webcrack's
 webdav
 webdriverio
 webengine
+webgpu
 webhdfs
 webhome
 weblyzard
@@ -3352,6 +3383,7 @@ werkzeug
 werror
 wextra
 wfuse
+wgpu
 whatsnew
 whispercpp
 whitestar
@@ -3396,7 +3428,6 @@ wweula
 wxpython
 wxwidgets
 xamples
-xataio
 xattr
 xbfs
 xbmc
@@ -3457,6 +3488,7 @@ xvdtool
 xvic
 xvideo
 xxhash
+xyproto
 yabause
 yamls
 yapf
@@ -3475,16 +3507,17 @@ zarchivecommon
 zarchivereader
 zaufi
 zbic
-zcccfg
 zeldaret
 zenity
 zenkaku
 zenyd
+zeroauthy
 zeroconf
 zerocopy
 zerofill
 zerokilo
 zeux
+zfssnap
 zherczeg
 zhlynn
 zimg
