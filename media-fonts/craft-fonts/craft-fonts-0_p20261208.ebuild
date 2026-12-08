@@ -3,7 +3,7 @@
 
 EAPI=8
 
-COMMIT="16bbfc3d451fad51971ca3f2a28c1e69e279b67c"
+COMMIT="a47c57f4325656580517b601d8c5437812080725"
 
 DESCRIPTION="Fallback fonts embedded by the storytold Crafting Apps at build time"
 HOMEPAGE="https://github.com/storytold/craft-fonts"
