@@ -3,8 +3,9 @@
 
 EAPI=8
 
-CRATES=""
-RUST_MIN_VER="1.91.0"
+CRATES="
+"
+RUST_MIN_VER="1.95.0"
 
 inherit cargo
 
@@ -16,8 +17,11 @@ S="${WORKDIR}/lancedb-${PV}"
 
 LICENSE="Apache-2.0"
 # Dependent crate licenses
-LICENSE+=" Apache-2.0-with-LLVM-exceptions BSD BSD-2 Boost-1.0 CC0-1.0 CDLA-Permissive-2.0
-	ISC MIT MPL-2.0 Unicode-3.0 ZLIB"
+LICENSE+="
+	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0
+	CC0-1.0 CDDL CDLA-Permissive-2.0 ISC MIT MPL-2.0 MPL-2.0 Unicode-3.0
+	ZLIB
+"
 SLOT="0"
 KEYWORDS="~amd64"
 # The tests need cloud storage services.
