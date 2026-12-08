@@ -1,0 +1,18 @@
+--- a/advanced/Scripts/list.sh
++++ b/advanced/Scripts/list.sh
+@@ -21,13 +21,13 @@
+ # Determine database location
+ DBFILE=$(getFTLConfigValue "files.database")
+ if [ -z "$DBFILE" ]; then
+-    DBFILE="/etc/pihole/pihole-FTL.db"
++    DBFILE="/var/lib/pihole/pihole-FTL.db"
+ fi
+ 
+ # Determine gravity database location
+ GRAVITYDB=$(getFTLConfigValue "files.gravity")
+ if [ -z "$GRAVITYDB" ]; then
+-    GRAVITYDB="/etc/pihole/gravity.db"
++    GRAVITYDB="/var/lib/pihole/gravity.db"
+ fi
+ 
+ addmode=true

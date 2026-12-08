@@ -27,6 +27,8 @@ RDEPEND="${DEPEND}
 	sys-apps/iproute2
 	!<net-dns/${PN}-ftl-6.8-r1"
 
+PATCHES=( "${FILESDIR}/${PN}-var-lib-databases.patch" )
+
 src_prepare() {
 	default
 	# Upstream hard-codes the Pi-hole installer paths that the Debian/Ubuntu
@@ -94,10 +96,11 @@ src_install() {
 
 	dobin "${PN}"
 
-	# Working / state directory for FTL's gravity DB, dhcp leases, etc.
-	# pihole-FTL creates the SQLite databases on first run.
+	# Working / state directory for FTL's databases. pihole-FTL (running as
+	# pihole) creates the SQLite databases on first run.
 	diropts -m0755
-	keepdir "/var/lib/${PN}"
+	keepdir "/var/lib/${PN}" "/var/log/${PN}"
+	fowners "${PN}:${PN}" "/var/lib/${PN}" "/var/log/${PN}"
 
 	systemd_dounit "${FILESDIR}/${PN}-update-gravity-db."*
 	systemd_dounit "${FILESDIR}/${PN}-update-macvendor-db."*
