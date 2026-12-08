@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/libretro-atari800"
-LIBRETRO_COMMIT_SHA="4e7fbc73765c1a9670c7506616046ad1d4ccda51"
+LIBRETRO_COMMIT_SHA="87ed799f7c7f4366f4253169a1cddc7efb9ab80d"
 inherit libretro-core
 
 DESCRIPTION="Atari800 libretro port (Atari 8-bit / 5200)"
