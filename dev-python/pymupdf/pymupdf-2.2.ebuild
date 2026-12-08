@@ -11,7 +11,9 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 llvm-r2 pypi
 
-MUPDF_P="mupdf-${PV}-source"
+# PyMuPDF pins its MuPDF release in setup.py (version_mupdf).
+MUPDF_PV="1.28.6"
+MUPDF_P="mupdf-${MUPDF_PV}-source"
 
 DESCRIPTION="Python bindings for the MuPDF PDF, XPS and e-book renderer"
 HOMEPAGE="https://pymupdf.readthedocs.io/ https://github.com/pymupdf/PyMuPDF"
@@ -115,6 +117,8 @@ src_prepare() {
 		scripts/wrap/cpp.py || die
 	grep -q -- "-resource-dir" scripts/wrap/cpp.py || die "failed to add the libclang resource directory"
 	popd >/dev/null || die
+
+	eapply "${FILESDIR}/${PN}-dist-name.patch"
 
 	# The test configuration installs its own requirements with pip.
 	sed -i -e 's/^install_required_packages()$/pass/' tests/conftest.py || die

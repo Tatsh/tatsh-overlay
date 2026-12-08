@@ -1,0 +1,13 @@
+Keep the distribution name pymupdf for a build without the separately packaged pymupdf_layout and pymupdf4llm code, so dependants still find it.
+
+--- a/setup.py
++++ b/setup.py
+@@ -305,7 +305,7 @@
+ elif PYMUPDF_SETUP_PATH_LAYOUT:
+     assert 0, f'Use of PYMUPDF_SETUP_PATH_LAYOUT without PYMUPDF_SETUP_PATH_4LLM is not supported.'
+ else:
+-    g_package_name = 'pymupdf-lite'
++    g_package_name = 'pymupdf'
+ 
+ 
+ def mupdf_win32_infix():
