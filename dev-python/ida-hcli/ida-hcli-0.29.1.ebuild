@@ -29,4 +29,5 @@ RDEPEND="
 	>=dev-python/semantic-version-2.10.0[${PYTHON_USEDEP}]
 	>=dev-python/tenacity-8.0.0[${PYTHON_USEDEP}]
 	>=dev-python/truststore-0.10.4[${PYTHON_USEDEP}]
+	>=dev-python/zstandard-0.22[${PYTHON_USEDEP}]
 "
