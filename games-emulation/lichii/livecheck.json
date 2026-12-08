@@ -1,0 +1,1 @@
+{ "pattern_version": "^build-(\\d+)$", "replace_version": "\\1" }
