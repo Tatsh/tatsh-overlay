@@ -288,6 +288,7 @@ carmageddon
 casebeer
 catimg
 catus
+cbindgen
 cblas
 cbuild
 ccbin
@@ -610,6 +611,7 @@ dfmderainbow
 dforce
 dfoster
 dfttest
+dgbir
 dggml
 dgit
 dglslang
@@ -627,6 +629,7 @@ dialogs
 dicdir
 didix
 dilger
+dillonb
 dinothawr
 dinov
 dinsights
@@ -716,6 +719,7 @@ dolib
 doman
 domenu
 domodule
+donfs
 donnxruntime
 dopengothic
 dopenloco
@@ -740,6 +744,7 @@ dpng
 dport
 dprefer
 dproject
+dprosper
 dpulseaudio
 dquickpvr
 drcsimbackend
@@ -833,7 +838,6 @@ ecbd
 eclass
 eclass's
 eclasses
-ecolor
 econf
 ecwolf
 edev
@@ -870,7 +874,6 @@ emable
 emaint
 emake
 emakeargs
-emath
 emea
 emeson
 emesonargs
@@ -888,7 +891,6 @@ enrollment
 enrollments
 entuwii
 envytools
-epaint
 epezent
 epfreix
 eprefix
@@ -979,6 +981,7 @@ fetchcontent
 ffast
 ffms
 fftw
+fiber
 fidb
 fidbf
 fidelityfx
@@ -1471,7 +1474,6 @@ kilrathi
 kimg
 kissfft
 kitgen
-kittest
 kitware
 kiyamou
 klorfmorf
@@ -1486,7 +1488,6 @@ kotlinc
 koun
 kparts
 krig
-krilla
 kritantadev
 ktexteditor
 ktool
@@ -1631,6 +1632,7 @@ libkqueue
 liblancedb
 liblinkernsbypass
 liblsdl
+libluv
 libmad
 libmalloc
 libmbedcrypto
@@ -1738,6 +1740,7 @@ libunistring
 libunity
 libunwind
 liburing
+liburiparser
 libusb
 libusbmuxd
 libutil
@@ -1803,6 +1806,7 @@ lkiesow
 llamacpp
 lldap
 llguidance
+llhttp
 llvmlite
 lmbedcrypto
 lmbedtls
@@ -2182,6 +2186,7 @@ nordstjernen
 northstar
 nosetests
 nostartfiles
+nostrip
 notaz
 noteskins
 notgit
@@ -2267,6 +2272,7 @@ openjpeg
 openlara
 openloco
 openmpt
+opennfs
 openocd
 openpam
 openpgp
@@ -3096,6 +3102,7 @@ tinyfiledialogs
 tinygettext
 tinygettext's
 tinyice
+tinyobjloader
 tinysoundfont
 tinysparql
 tinyxml
@@ -3203,6 +3210,7 @@ unspok
 upconv
 urandom
 uring
+uriparser
 uritemplate
 urllib
 usbfluxd
@@ -3339,7 +3347,6 @@ werkzeug
 werror
 wextra
 wfuse
-wgpu
 whatsnew
 whitestar
 wiedenbauer
@@ -3355,7 +3362,6 @@ wineshell
 winforms
 wingetty
 winit
-winprint
 wintun
 wireshark
 wiswa
