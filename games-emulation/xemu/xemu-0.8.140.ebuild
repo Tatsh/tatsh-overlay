@@ -159,10 +159,10 @@ GLSLANG_SHA="16.2.0"
 IMGUI_SHA="b911105fca3ca1b025706dd168e5798070f143a1"
 IMPLOT_SHA="8553562dbb2025fd520f4bed57b094767b96c670"
 KEYCODEMAPDB_SHA="f5772a62ec52591ff6870b7e8ef32482371f22c6"
-NV2A_VSH_CPU_SHA="561fe80da57a881f89000256b459440c0178a7ce"
+NV2A_VSH_CPU_SHA="89315e8eff62605d2a96fe14429ebeac1dacaa8c"
 SPIRV_REFLECT_SHA="vulkan-sdk-1.4.335.0"
-TOMLPLUSPLUS_SHA="30172438cee64926dc41fdd9c11fb3ba5b2ba9de"
-VMA_SHA="3.3.0"
+TOMLPLUSPLUS_SHA="efd80e03356af65c7d4e61c56ffb326b34f8d0f4"
+VMA_SHA="3.5.0"
 VOLK_SHA="1.4.304"
 SRC_URI="https://github.com/xemu-project/xemu/archive/v${PV}.tar.gz -> ${P}.tar.gz
 	https://gitlab.com/qemu-project/keycodemapdb/-/archive/${KEYCODEMAPDB_SHA}/keycodemapdb-${KEYCODEMAPDB_SHA}.tar.bz2 -> ${PN}-keycodemapdb-${KEYCODEMAPDB_SHA:0:7}.tar.bz2
@@ -179,12 +179,12 @@ SRC_URI="https://github.com/xemu-project/xemu/archive/v${PV}.tar.gz -> ${P}.tar.
 	https://gitlab.com/qemu-project/berkeley-testfloat-3/-/archive/${BERKELEY_TESTFLOAT_SHA}/berkeley-testfloat-3-${BERKELEY_TESTFLOAT_SHA}.tar.bz2 -> ${PN}-berkeley-testfloat-3-${BERKELEY_TESTFLOAT_SHA}.tar.bz2"
 
 SRC_URI+="
-	https://github.com/mborgerson/dsp56300/archive/refs/tags/v${DSP_PV}.tar.gz -> dsp56300-${DSP_PV}.tar.gz
+	https://github.com/xemu-project/dsp56300/archive/refs/tags/v${DSP_PV}.tar.gz -> dsp56300-${DSP_PV}.tar.gz
 	${CARGO_CRATE_URIS}"
 
 LICENSE="GPL-2 MIT"
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="~amd64"
 IUSE="xattr aio alsa debug io-uring jack malloc-trim membarrier pulseaudio test"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 RESTRICT="!test? ( test )"
