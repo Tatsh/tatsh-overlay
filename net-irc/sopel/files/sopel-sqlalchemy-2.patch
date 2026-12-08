@@ -1,0 +1,45 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -44,11 +44,11 @@
+ ]
+ requires-python = ">=3.8"
+ dependencies = [
+-    "xmltodict>=0.12,<0.14",
++    "xmltodict>=0.12",
+     "pytz",
+     "requests>=2.24.0,<3.0.0",
+     "dnspython<3.0",
+-    "sqlalchemy>=1.4,<1.5",
++    "sqlalchemy>=1.4",
+     "importlib_metadata>=3.6",
+     "packaging>=23.2",
+     "sopel-help>=0.4.0",
+--- a/sopel/db.py
++++ b/sopel/db.py
+@@ -26,7 +26,7 @@
+ from sqlalchemy.engine.url import make_url, URL
+ from sqlalchemy.exc import OperationalError
+ from sqlalchemy.orm import declarative_base, scoped_session, sessionmaker
+-from sqlalchemy.sql import delete, func, select, update
++from sqlalchemy.sql import delete, func, select, text, update
+ 
+ from sopel.lifecycle import deprecated
+ from sopel.tools.identifiers import Identifier, IdentifierFactory
+@@ -336,7 +336,16 @@
+ 
+         .. __: https://docs.sqlalchemy.org/en/14/changelog/migration_20.html
+         """
+-        return self.engine.execute(*args, **kwargs)
++        # SQLAlchemy 2.0 removed Engine.execute; run the statement in its own
++        # transaction and buffer any rows before the connection closes.
++        statement, *rest = args
++        if isinstance(statement, str):
++            statement = text(statement)
++        with self.engine.begin() as conn:
++            result = conn.execute(statement, *rest, **kwargs)
++            if result.returns_rows:
++                return result.freeze()()
++            return result
+ 
+     def get_uri(self) -> URL:
+         """Return a direct URL for the database.
