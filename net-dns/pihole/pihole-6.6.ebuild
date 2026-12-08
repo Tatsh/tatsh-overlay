@@ -23,7 +23,6 @@ DEPEND="acct-user/${PN}
 RDEPEND="${DEPEND}
 	>=net-dns/${PN}-ftl-${FTL_VERSION}
 	>=net-dns/${PN}-web-${WEB_VERSION}
-	app-admin/sudo
 	net-misc/curl
 	sys-apps/iproute2
 	!<net-dns/${PN}-ftl-6.8-r1"
