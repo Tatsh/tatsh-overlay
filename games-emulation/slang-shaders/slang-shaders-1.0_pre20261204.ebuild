@@ -5,7 +5,7 @@ EAPI=8
 
 inherit vcs-snapshot
 
-LIBRETRO_COMMIT_SHA="9230b1f24a6d0f28febe61711c0b255c4926b231"
+LIBRETRO_COMMIT_SHA="04d615b86b236e391a12306cb5feefc68d408e3c"
 
 DESCRIPTION="Vulkan/SPIR-V GPU shader collection for RetroArch (slang/slangp)"
 HOMEPAGE="https://github.com/libretro/slang-shaders"
