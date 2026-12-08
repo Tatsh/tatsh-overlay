@@ -710,6 +710,7 @@ SRC_URI="
 LICENSE="|| ( Apache-2.0 MIT )"
 # craft-libs and the forks
 LICENSE+=" Apache-2.0"
+# Dependent crate licenses
 LICENSE+="
 	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0
 	CDLA-Permissive-2.0 IJG ISC MIT MPL-2.0 OFL-1.1
