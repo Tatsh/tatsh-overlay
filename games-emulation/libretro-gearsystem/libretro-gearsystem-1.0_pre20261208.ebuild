@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="drhelius/Gearsystem"
-LIBRETRO_COMMIT_SHA="49ab4f545d9c57c3b785a8bb633f4ca672698d05"
+LIBRETRO_COMMIT_SHA="6228ee003f6c158ba3170d8e8004a84e3305beac"
 inherit libretro-core
 
 DESCRIPTION="Gearsystem libretro port (Sega Master System / Game Gear / SG-1000)"
