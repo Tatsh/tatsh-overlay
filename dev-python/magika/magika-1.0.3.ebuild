@@ -4,9 +4,9 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-# sci-libs/onnxruntime only provides its Python bindings for 3.12 and later.
+# sci-libs/onnxruntime (guru) only provides its Python bindings for 3.13 and 3.14.
 PYPI_VERIFY_REPO=https://github.com/google/magika
-PYTHON_COMPAT=( python3_{12..15} )
+PYTHON_COMPAT=( python3_{13..14} )
 
 inherit distutils-r1 pypi
 

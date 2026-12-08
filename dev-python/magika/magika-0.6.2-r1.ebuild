@@ -4,8 +4,8 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-# sci-libs/onnxruntime only provides its Python bindings for 3.12 and later.
-PYTHON_COMPAT=( python3_{12..15} )
+# sci-libs/onnxruntime (guru) only provides its Python bindings for 3.13 and 3.14.
+PYTHON_COMPAT=( python3_{13..14} )
 
 inherit distutils-r1 pypi
 
