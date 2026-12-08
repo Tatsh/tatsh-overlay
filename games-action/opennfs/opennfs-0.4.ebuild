@@ -7,7 +7,7 @@ inherit cmake
 
 DESCRIPTION="Open source Need for Speed 1-5 engine reimplementation (game data required)"
 HOMEPAGE="https://github.com/OpenNFS/OpenNFS"
-# Commit 7b4bc80ce93b7fe2c3f5af069a728a6eac27b3c0 with its submodules, minus
+# Tag v0.4 (commit 7b4bc80ce93b7fe2c3f5af069a728a6eac27b3c0) with its submodules, minus
 # the copies of Bullet, GLEW, GLFW, FreeType and googletest.
 SRC_URI="https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-full.tar.xz"
 
