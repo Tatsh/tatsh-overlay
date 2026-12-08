@@ -142,7 +142,7 @@ CRATES="
 	foreign-types-macros@0.2.4
 	foreign-types-shared@0.3.1
 	foreign-types@0.5.0
-	form_urlencoded@1.2.2
+	form_urlencoded@1.2.3
 	funty@2.0.0
 	futures-channel@0.3.34
 	futures-core@0.3.34
@@ -238,7 +238,7 @@ CRATES="
 	litrs@1.0.1
 	lock_api@0.4.14
 	log@0.4.35
-	mediatek-optical@3.0.1
+	mediatek-optical@3.0.3
 	memchr@2.8.3
 	memmap2@0.9.12
 	memoffset@0.9.1
@@ -309,7 +309,7 @@ CRATES="
 	pin-project-internal@1.1.13
 	pin-project-lite@0.2.17
 	pin-project@1.1.13
-	pioneer-optical@3.0.1
+	pioneer-optical@3.0.5
 	piper@0.2.5
 	pkg-config@0.3.34
 	plain@0.2.3
@@ -435,7 +435,7 @@ CRATES="
 	untrusted@0.9.0
 	ureq-proto@0.7.1
 	ureq@3.5.1
-	url@2.5.8
+	url@2.5.9
 	utf8-zero@0.8.1
 	utf8_iter@1.1.0
 	utf8parse@0.2.2
