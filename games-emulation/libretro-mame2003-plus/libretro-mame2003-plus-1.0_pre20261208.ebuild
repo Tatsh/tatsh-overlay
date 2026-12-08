@@ -4,7 +4,7 @@
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/mame2003-plus-libretro"
-LIBRETRO_COMMIT_SHA="2a60eda71ae0fea543a76a43b5d58086a5485256"
+LIBRETRO_COMMIT_SHA="f77abd2fb02109c9836aa723f2948b033e9fdbb0"
 inherit libretro-core
 
 DESCRIPTION="MAME (0.78) with extra features for libretro"
