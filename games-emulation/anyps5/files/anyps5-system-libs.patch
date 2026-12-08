@@ -1,7 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -247,8 +247,6 @@ elseif(ANYPS5_ENABLE_TSAN)
+@@ -262,8 +262,6 @@
      add_compile_options(-fsanitize=thread -fno-omit-frame-pointer)
      add_link_options(-fsanitize=thread)
      add_compile_definitions(ANYPS5_ENABLE_TSAN=1)
@@ -10,12 +10,16 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
  endif()
  
  if(APPLE AND NOT ANYPS5_RELINKER_ONLY)
-@@ -1025,13 +1023,16 @@ if(NOT ANYPS5_USE_SYSTEM_DEPS)
+@@ -1225,17 +1223,16 @@
          endif()
      endif()
  endif()
 -set(ARCHITECTURE x86_64)
 -add_subdirectory(3rdparty/ffmpeg-core)
+-get_directory_property(ffmpegPackageDirectory DIRECTORY 3rdparty/ffmpeg-core DEFINITION FFMPEG_PREBUILT_DIR)
+-get_filename_component(ffmpegPackageDirectory "${ffmpegPackageDirectory}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/ffmpeg-core")
+-file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/release-ffmpeg-notices.txt"
+-     CONTENT "${ffmpegPackageDirectory}/share/ffmpeg\n")
 -if(MINGW)
 -    target_link_libraries(ffmpeg INTERFACE bcrypt ole32 user32 ws2_32)
 -elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
@@ -34,7 +38,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
  
  if(APS5_ENABLE_TRACY)
      include(cmake/Tracy.cmake)
-@@ -1057,16 +1058,9 @@ endif()
+@@ -1261,16 +1258,9 @@
  
  include(cmake/Jxr.cmake)
  
@@ -54,7 +58,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
  
  include(cmake/ZArchive.cmake)
  include(cmake/Opus.cmake)
-@@ -1097,3 +1091,14 @@ add_subdirectory(core/Decoder/Png)
+@@ -1301,3 +1291,14 @@
  add_subdirectory(core/libs)
  add_subdirectory(core/relinker)
  add_subdirectory(tools/library-oracle)
@@ -69,7 +73,6 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +Executable      ${CMAKE_EXE_LINKER_FLAGS}
 +Module          ${CMAKE_MODULE_LINKER_FLAGS}
 +Shared          ${CMAKE_SHARED_LINKER_FLAGS}\n")
-diff --git a/cmake/Opus.cmake b/cmake/Opus.cmake
 --- a/cmake/Opus.cmake
 +++ b/cmake/Opus.cmake
 @@ -1,26 +1,4 @@
@@ -103,7 +106,6 @@ diff --git a/cmake/Opus.cmake b/cmake/Opus.cmake
 +pkg_check_modules(OPUS REQUIRED IMPORTED_TARGET opus)
 +add_library(opus INTERFACE)
 +target_link_libraries(opus INTERFACE PkgConfig::OPUS)
-diff --git a/cmake/ZArchive.cmake b/cmake/ZArchive.cmake
 --- a/cmake/ZArchive.cmake
 +++ b/cmake/ZArchive.cmake
 @@ -1,25 +1,6 @@
@@ -138,7 +140,6 @@ diff --git a/cmake/ZArchive.cmake b/cmake/ZArchive.cmake
 +pkg_check_modules(ZARCHIVE REQUIRED IMPORTED_TARGET zarchive)
 +add_library(zarchive INTERFACE)
 +target_link_libraries(zarchive INTERFACE PkgConfig::ZARCHIVE)
-diff --git a/cmake/Zlib.cmake b/cmake/Zlib.cmake
 --- a/cmake/Zlib.cmake
 +++ b/cmake/Zlib.cmake
 @@ -1,14 +1,5 @@
@@ -161,10 +162,9 @@ diff --git a/cmake/Zlib.cmake b/cmake/Zlib.cmake
 +    add_library(zlibstatic INTERFACE)
 +    target_link_libraries(zlibstatic INTERFACE ZLIB::ZLIB)
 +endif()
-diff --git a/core/Decoder/Jpeg/CMakeLists.txt b/core/Decoder/Jpeg/CMakeLists.txt
 --- a/core/Decoder/Jpeg/CMakeLists.txt
 +++ b/core/Decoder/Jpeg/CMakeLists.txt
-@@ -3,74 +3,9 @@ function(add_jpeg_decoder target runtimeTarget)
+@@ -3,75 +3,9 @@
          message(FATAL_ERROR "JPEG decoder requires an existing runtime target: ${runtimeTarget}")
      endif()
  
@@ -222,11 +222,12 @@ diff --git a/core/Decoder/Jpeg/CMakeLists.txt b/core/Decoder/Jpeg/CMakeLists.txt
 -            BUILD_BYPRODUCTS
 -                "${jpeg_turbo_library}"
 -        )
+-        add_library(jpeg_turbo_headers INTERFACE)
+-        target_include_directories(jpeg_turbo_headers INTERFACE
+-            "${PROJECT_SOURCE_DIR}/3rdparty/libjpeg-turbo/src" "${jpeg_turbo_prefix}/include")
 -        add_library(jpeg_turbo STATIC IMPORTED GLOBAL)
--        set_target_properties(jpeg_turbo PROPERTIES
--            IMPORTED_LOCATION "${jpeg_turbo_library}"
--            INTERFACE_INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/3rdparty/libjpeg-turbo/src;${jpeg_turbo_prefix}/include"
--        )
+-        set_target_properties(jpeg_turbo PROPERTIES IMPORTED_LOCATION "${jpeg_turbo_library}")
+-        target_link_libraries(jpeg_turbo INTERFACE jpeg_turbo_headers)
 -        if(MINGW OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
 -            target_link_options(jpeg_turbo INTERFACE "LINKER:--exclude-libs,$<TARGET_FILE_NAME:jpeg_turbo>")
 -        endif()
@@ -240,10 +241,9 @@ diff --git a/core/Decoder/Jpeg/CMakeLists.txt b/core/Decoder/Jpeg/CMakeLists.txt
      target_link_libraries(${target} PRIVATE ${runtimeTarget} jpeg_turbo)
      set_target_properties(${target} PROPERTIES
          CXX_EXTENSIONS OFF
-diff --git a/core/Decoder/Png/CMakeLists.txt b/core/Decoder/Png/CMakeLists.txt
 --- a/core/Decoder/Png/CMakeLists.txt
 +++ b/core/Decoder/Png/CMakeLists.txt
-@@ -7,11 +7,8 @@ function(add_png_decoder target runtimeTarget)
+@@ -7,11 +7,8 @@
  
      add_library(${target} STATIC ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/src/Png.cpp)
      target_include_directories(${target} PUBLIC ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/include)
@@ -256,7 +256,7 @@ diff --git a/core/Decoder/Png/CMakeLists.txt b/core/Decoder/Png/CMakeLists.txt
      set_target_properties(${target} PROPERTIES
          CXX_EXTENSIONS OFF
          CXX_VISIBILITY_PRESET hidden
-@@ -21,7 +18,7 @@ function(add_png_decoder target runtimeTarget)
+@@ -21,7 +18,7 @@
  
      if(BUILD_TESTING)
          add_test_executable(${target}_tests ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/tests/Png.cpp)
@@ -265,10 +265,9 @@ diff --git a/core/Decoder/Png/CMakeLists.txt b/core/Decoder/Png/CMakeLists.txt
          target_link_libraries(${target}_tests PRIVATE ${target})
          configure_windows_unwind(${target}_tests)
          add_test(NAME ${target} COMMAND ${target}_tests)
-diff --git a/core/libs/prx/libSceAudioOut/CMakeLists.txt b/core/libs/prx/libSceAudioOut/CMakeLists.txt
 --- a/core/libs/prx/libSceAudioOut/CMakeLists.txt
 +++ b/core/libs/prx/libSceAudioOut/CMakeLists.txt
-@@ -330,7 +330,7 @@ if(BUILD_TESTING)
+@@ -363,7 +363,7 @@
      add_test_executable(audio_out2_timing_tests tests/AudioOut2Timing.cpp)
      target_include_directories(audio_out2_timing_tests PRIVATE ${LIBS_INCLUDE_DIR} ${ANYPS5_SDL2_INCLUDE_DIR})
      target_compile_definitions(audio_out2_timing_tests PRIVATE SDL_MAIN_HANDLED)
@@ -277,10 +276,9 @@ diff --git a/core/libs/prx/libSceAudioOut/CMakeLists.txt b/core/libs/prx/libSceA
      configure_windows_unwind(audio_out2_timing_tests)
      add_test(NAME audio_out2_timing COMMAND audio_out2_timing_tests)
      if(WIN32)
-diff --git a/core/libs/prx/libSceHttp2/CMakeLists.txt b/core/libs/prx/libSceHttp2/CMakeLists.txt
 --- a/core/libs/prx/libSceHttp2/CMakeLists.txt
 +++ b/core/libs/prx/libSceHttp2/CMakeLists.txt
-@@ -1,37 +1,12 @@
+@@ -1,37 +1,11 @@
 -function(configure_http2_backend)
 -    set(ENABLE_LIB_ONLY ON)
 -    set(ENABLE_DOC OFF)
@@ -313,64 +311,20 @@ diff --git a/core/libs/prx/libSceHttp2/CMakeLists.txt b/core/libs/prx/libSceHttp
 -    ${http2ZlibDir}/adler32.c ${http2ZlibDir}/crc32.c ${http2ZlibDir}/inffast.c
 -    ${http2ZlibDir}/inflate.c ${http2ZlibDir}/inftrees.c ${http2ZlibDir}/zutil.c)
 -target_include_directories(anyps5_http2_transport PRIVATE ${LIBS_INCLUDE_DIR} ${http2ZlibDir})
--target_link_libraries(anyps5_http2_transport PRIVATE libSceHttp libSceNet libSceSsl libkernel libc nghttp2_static)
+-target_link_libraries(anyps5_http2_transport PRIVATE libSceHttp libSceNet libSceSsl libkernel libkernel_sys libc nghttp2_static)
 +add_library(anyps5_http2_transport STATIC EXCLUDE_FROM_ALL Transport.cpp)
 +target_include_directories(anyps5_http2_transport PRIVATE ${LIBS_INCLUDE_DIR})
-+target_link_libraries(anyps5_http2_transport PRIVATE libSceHttp libSceNet libSceSsl libkernel libc nghttp2_static ZLIB::ZLIB)
++target_link_libraries(anyps5_http2_transport PRIVATE libSceHttp libSceNet libSceSsl libkernel libkernel_sys libc nghttp2_static ZLIB::ZLIB)
  set_target_properties(anyps5_http2_transport PROPERTIES POSITION_INDEPENDENT_CODE ON CXX_VISIBILITY_PRESET hidden C_VISIBILITY_PRESET hidden)
 -if(MINGW OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
 -    target_link_options(anyps5_http2_transport INTERFACE LINKER:--exclude-libs,libanyps5_http2_transport.a)
 -endif()
-+
  add_library(libSceHttp2 SHARED EXCLUDE_FROM_ALL Export.cpp Cookies.cpp InventoryExports.cpp)
  target_include_directories(libSceHttp2 PRIVATE ${LIBS_INCLUDE_DIR})
  target_link_libraries(libSceHttp2 PRIVATE libc libkernel libSceHttp anyps5_http2_transport)
-diff --git a/core/libs/prx/libSceNKWebKit/CMakeLists.txt b/core/libs/prx/libSceNKWebKit/CMakeLists.txt
---- a/core/libs/prx/libSceNKWebKit/CMakeLists.txt
-+++ b/core/libs/prx/libSceNKWebKit/CMakeLists.txt
-@@ -1,21 +1,8 @@
--function(configure_quickjs_backend)
--    set(BUILD_SHARED_LIBS OFF)
--    set(QJS_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
--    add_subdirectory(${CMAKE_SOURCE_DIR}/3rdparty/quickjs ${CMAKE_BINARY_DIR}/3rdparty/quickjs EXCLUDE_FROM_ALL)
--endfunction()
--configure_quickjs_backend()
--foreach(property LINK_LIBRARIES INTERFACE_LINK_LIBRARIES)
--    get_target_property(libraries qjs ${property})
--    if(libraries)
--        list(REMOVE_ITEM libraries windows_seh_personalities)
--        set_property(TARGET qjs PROPERTY ${property} "${libraries}")
--    endif()
--endforeach()
--set_target_properties(qjs PROPERTIES POSITION_INDEPENDENT_CODE ON C_VISIBILITY_PRESET hidden)
--if(MINGW OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
--    target_link_options(qjs INTERFACE LINKER:--exclude-libs,libqjs.a)
--endif()
--install(FILES ${CMAKE_SOURCE_DIR}/3rdparty/quickjs/LICENSE DESTINATION licenses/quickjs)
-+find_path(QJS_INCLUDE_DIR quickjs.h PATH_SUFFIXES quickjs-ng REQUIRED)
-+find_library(QJS_LIBRARY NAMES qjs REQUIRED)
-+add_library(qjs INTERFACE)
-+target_include_directories(qjs INTERFACE ${QJS_INCLUDE_DIR})
-+target_link_libraries(qjs INTERFACE ${QJS_LIBRARY})
- 
- file(GLOB nkWebKitSources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
- add_library(libSceNKWebKit SHARED EXCLUDE_FROM_ALL Export.cpp DateParsing.cpp CharactersToNumber.cpp ${nkWebKitSources})
-diff --git a/core/libs/prx/libSceNKWebKit/src/Jsc.hpp b/core/libs/prx/libSceNKWebKit/src/Jsc.hpp
---- a/core/libs/prx/libSceNKWebKit/src/Jsc.hpp
-+++ b/core/libs/prx/libSceNKWebKit/src/Jsc.hpp
-@@ -1,7 +1,7 @@
- #pragma once
- 
- #include "prx/libSceNKWebKit/src/JscApi.hpp"
--#include "../../../../../3rdparty/quickjs/quickjs.h"
-+#include <quickjs.h>
- #include <atomic>
- #include <chrono>
- #include <cstddef>
-diff --git a/core/libs/prx/libSceVorbisDec/CMakeLists.txt b/core/libs/prx/libSceVorbisDec/CMakeLists.txt
 --- a/core/libs/prx/libSceVorbisDec/CMakeLists.txt
 +++ b/core/libs/prx/libSceVorbisDec/CMakeLists.txt
-@@ -1,64 +1,8 @@
+@@ -1,74 +1,8 @@
 -enable_language(C)
 -
 -set(OGG_DIR ${CMAKE_SOURCE_DIR}/3rdparty/ogg)
@@ -423,11 +377,21 @@ diff --git a/core/libs/prx/libSceVorbisDec/CMakeLists.txt b/core/libs/prx/libSce
 -    target_link_libraries(vorbis PRIVATE m)
 -endif()
 -
--add_library(vorbisfile STATIC EXCLUDE_FROM_ALL ${VORBIS_DIR}/lib/vorbisfile.c)
+-set(vorbisfileSource "${VORBIS_DIR}/lib/vorbisfile.c")
+-set(vorbisfilePatched "${CMAKE_CURRENT_BINARY_DIR}/vorbisfile.c")
+-add_custom_command(
+-    OUTPUT "${vorbisfilePatched}"
+-    COMMAND "${CMAKE_COMMAND}" "-DSOURCE=${vorbisfileSource}" "-DOUTPUT=${vorbisfilePatched}"
+-        -P "${CMAKE_CURRENT_SOURCE_DIR}/PatchVorbisFile.cmake"
+-    DEPENDS "${vorbisfileSource}" "${CMAKE_CURRENT_SOURCE_DIR}/PatchVorbisFile.cmake"
+-    VERBATIM
+-)
+-add_library(vorbisfile STATIC EXCLUDE_FROM_ALL "${vorbisfilePatched}")
 -target_include_directories(vorbisfile PRIVATE ${VORBIS_DIR}/lib)
 -target_link_libraries(vorbisfile PUBLIC vorbis)
 -set_target_properties(ogg vorbis vorbisfile PROPERTIES POSITION_INDEPENDENT_CODE ON C_VISIBILITY_PRESET hidden)
 -if(MINGW)
+-    target_compile_options(vorbisfile PRIVATE -include "${CMAKE_CURRENT_SOURCE_DIR}/VorbisFileRounding.h")
 -    foreach(library IN ITEMS ogg vorbis vorbisfile)
 -        target_compile_options(${library} PRIVATE -fexceptions)
 -    endforeach()
@@ -440,7 +404,20 @@ diff --git a/core/libs/prx/libSceVorbisDec/CMakeLists.txt b/core/libs/prx/libSce
  
  add_library(libSceVorbisDec SHARED EXCLUDE_FROM_ALL Export.cpp)
  target_include_directories(libSceVorbisDec PRIVATE ${LIBS_INCLUDE_DIR})
-diff --git a/core/libs/prx/libSceZlib/CMakeLists.txt b/core/libs/prx/libSceZlib/CMakeLists.txt
+@@ -80,10 +14,9 @@
+ configure_windows_unwind(libSceVorbisDec)
+ 
+ if(BUILD_TESTING)
+-    add_library(vorbisenc STATIC EXCLUDE_FROM_ALL ${VORBIS_DIR}/lib/vorbisenc.c)
+-    target_include_directories(vorbisenc PRIVATE ${VORBIS_DIR}/lib)
+-    target_link_libraries(vorbisenc PUBLIC vorbis)
+-    set_target_properties(vorbisenc PROPERTIES POSITION_INDEPENDENT_CODE ON C_VISIBILITY_PRESET hidden)
++    pkg_check_modules(VORBISENC REQUIRED IMPORTED_TARGET vorbisenc)
++    add_library(vorbisenc INTERFACE)
++    target_link_libraries(vorbisenc INTERFACE PkgConfig::VORBISENC vorbis)
+ 
+     add_test_executable(guest_vorbis_dec_tests ${LIBS_INCLUDE_DIR}/tests/GuestVorbisDec.cpp)
+     target_include_directories(guest_vorbis_dec_tests PRIVATE ${LIBS_INCLUDE_DIR})
 --- a/core/libs/prx/libSceZlib/CMakeLists.txt
 +++ b/core/libs/prx/libSceZlib/CMakeLists.txt
 @@ -1,6 +1,5 @@
@@ -451,7 +428,6 @@ diff --git a/core/libs/prx/libSceZlib/CMakeLists.txt b/core/libs/prx/libSceZlib/
  set_target_properties(libSceZlib PROPERTIES CXX_EXTENSIONS OFF)
  configure_windows_unwind(libSceZlib)
  target_link_libraries(libSceZlib PRIVATE jpeg_turbo)
-diff --git a/core/libs/prx/libcurl/CMakeLists.txt b/core/libs/prx/libcurl/CMakeLists.txt
 --- a/core/libs/prx/libcurl/CMakeLists.txt
 +++ b/core/libs/prx/libcurl/CMakeLists.txt
 @@ -1,4 +1,6 @@
@@ -461,7 +437,7 @@ diff --git a/core/libs/prx/libcurl/CMakeLists.txt b/core/libs/prx/libcurl/CMakeL
  
  get_filename_component(curlRepositoryRoot "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." ABSOLUTE)
  set(curlSourceDir ${curlRepositoryRoot}/3rdparty/curl)
-@@ -35,8 +37,8 @@ set(curlBackendOptions
+@@ -44,8 +46,8 @@
      -DMBEDX509_LIBRARY:FILEPATH=$<TARGET_FILE:mbedx509>
      -DMBEDCRYPTO_LIBRARY:FILEPATH=$<TARGET_FILE:mbedcrypto>
      -DUSE_NGHTTP2:BOOL=ON

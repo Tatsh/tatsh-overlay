@@ -5,13 +5,14 @@ EAPI=8
 
 inherit cmake flag-o-matic linux-info
 
-EGIT_COMMIT="b8be4de452a441d8768bbdb78e870e4130c6e991"
+EGIT_COMMIT="f60d079a94cc87a2ead283600a1b22911483deeb"
 JXRLIB_SHA="f7521879862b9085318e814c6157490dd9dbbdb4"
 VGMSTREAM_SHA="7c520e8f9b078dfde2f84f1b5bcbad0c6c415806"
 LIBFVAD_SHA="532ab666c20d3cfda38bca63abbb0f152706c369"
 LIBATRAC9_SHA="946e05a9212976626a9f5e52f29c0a7202871f29"
 MBEDTLS_PV="3.6.7"
-# The LibreSSL tests generate their error strings from this tree.
+# libSceLibreSsl builds X509_NAME_print_ex from this tree, and its tests generate their
+# error strings from it.
 LIBRESSL_OPENBSD_SHA="078b3d1df8ca2011c1605cd40418c58fa0f5b143"
 # The WebKit and Cairo PRX libraries build these from source with their own
 # configuration: "<3rdparty dir> <host> <owner/repo> <commit>".
@@ -21,12 +22,18 @@ ANYPS5_BUNDLED=(
 	"fontconfig github.com fontconfig/fontconfig 72b9a48f57de6204d99ce1c217b5609ee92ece9b"
 	"harfbuzz github.com harfbuzz/harfbuzz a1d9bfe62818ef0fa9cf63b6e6d51436b1c93cbc"
 	"icu github.com unicode-org/icu 049e0d6a420629ac7db77256987d083a563287b5"
+	"jemalloc github.com jemalloc/jemalloc b0b3e49a54ec29e32636f4577d9d5a896d67fd20"
 	"libpng github.com pnggroup/libpng cd952f49f95bb27154ae77dbb103032d95f6e580"
 	"libpsl github.com rockdaboot/libpsl ba4c49a205408845834b1648ad23c15ee09f722b"
 	"libpsl/list github.com publicsuffix/list 5db9b65997e3c9230ac4353b01994c2ae9667cb9"
 	"libwpe github.com WebPlatformForEmbedded/libwpe b90a8396864c9824a43838a5879f6ab01420c69e"
 	"libxml2 github.com GNOME/libxml2 7846b0a677f8d3ce72486125fa281e92ac9970e8"
+	# Upstream is chromium.googlesource.com, whose archives are not byte-stable; this mirror is.
+	"libyuv github.com lemenkov/libyuv 10592b60c0b2c33210b7752454253dc2625b4305"
 	"pixman gitlab.freedesktop.org pixman/pixman 37216a32839f59e8dcaa4c3951b3fcfc3f07852c"
+	# QuickJS stays bundled: libSceJsc builds its internal libregexp, and the engine code
+	# follows the API of this commit, which differs from released quickjs-ng.
+	"quickjs github.com quickjs-ng/quickjs 6d46d07d04041b40f4f49eaa7fdebe44c314c699"
 	"sqlite github.com sqlite/sqlite 57520227c95396ce39ba6ecaac8d475b78dd3964"
 )
 
@@ -39,10 +46,8 @@ SRC_URI="https://github.com/boykopovar/AnyPS5/archive/${EGIT_COMMIT}.tar.gz -> $
 	https://github.com/4creators/jxrlib/archive/${JXRLIB_SHA}.tar.gz -> ${PN}-jxrlib-${JXRLIB_SHA}.tar.gz
 	https://github.com/vgmstream/vgmstream/archive/${VGMSTREAM_SHA}.tar.gz -> ${PN}-vgmstream-${VGMSTREAM_SHA}.tar.gz
 	https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-${MBEDTLS_PV}/mbedtls-${MBEDTLS_PV}.tar.bz2
-	test? (
-		https://github.com/libressl/openbsd/archive/${LIBRESSL_OPENBSD_SHA}.tar.gz
-			-> ${PN}-libressl-openbsd-${LIBRESSL_OPENBSD_SHA:0:7}.tar.gz
-	)"
+	https://github.com/libressl/openbsd/archive/${LIBRESSL_OPENBSD_SHA}.tar.gz
+		-> ${PN}-libressl-openbsd-${LIBRESSL_OPENBSD_SHA:0:7}.tar.gz"
 for _b in "${ANYPS5_BUNDLED[@]}"; do
 	# shellcheck disable=SC2206
 	_f=( ${_b} )
@@ -64,7 +69,6 @@ RESTRICT="!test? ( test )"
 RDEPEND="app-arch/zarchive
 	app-arch/zstd:=
 	dev-libs/libusb:1
-	>=dev-libs/quickjs-ng-0.17.0:=
 	dev-util/glslang
 	media-libs/freetype
 	media-libs/libjpeg-turbo:=
@@ -116,28 +120,14 @@ src_prepare() {
 		fi
 		mv "${WORKDIR}/${f[2]#*/}-${f[3]}" "3rdparty/${f[0]}" || die
 	done
-	if use test; then
-		rmdir 3rdparty/libressl-openbsd || die
-		mv "${WORKDIR}/openbsd-${LIBRESSL_OPENBSD_SHA}" 3rdparty/libressl-openbsd || die
-	fi
+	rmdir 3rdparty/libressl-openbsd || die
+	mv "${WORKDIR}/openbsd-${LIBRESSL_OPENBSD_SHA}" 3rdparty/libressl-openbsd || die
 	# mimalloc is an opt-in (APS5_MIMALLOC) LD_PRELOAD allocator for titles and is only
 	# shipped as a submodule; build without it, as upstream does for sanitizer builds.
 	sed -e 's/ OR (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT ANYPS5_ENABLE_ASAN AND NOT ANYPS5_ENABLE_TSAN))/)/' \
 		-i CMakeLists.txt || die
 	cmake_src_prepare
 	if use test; then
-		# The Vorbis tests build the bundled encoder; use the system one.
-		sed -e '/add_library(vorbisenc STATIC/,/set_target_properties(vorbisenc/c\
-			pkg_check_modules(VORBISENC REQUIRED IMPORTED_TARGET vorbisenc)\
-			add_library(vorbisenc INTERFACE)\
-			target_link_libraries(vorbisenc INTERFACE PkgConfig::VORBISENC vorbis)' \
-			-i core/libs/prx/libSceVorbisDec/CMakeLists.txt || die
-		# Jsc.hpp includes <quickjs.h> once the system-libs patch drops the
-		# bundled path, and these tests get no include path for it.
-		# shellcheck disable=SC2016
-		sed -e 's|target_link_libraries(nkwebkit_${testName}_tests PRIVATE libSceNKWebKit libSceJsc libc)|& \
-			target_link_libraries(nkwebkit_${testName}_tests PRIVATE qjs)|' \
-			-i core/libs/prx/libSceNKWebKit/CMakeLists.txt || die
 		# The pad tests add the bundled SDL2's include directory, which the
 		# tarball does not have; point them at the system SDL2's.
 		# shellcheck disable=SC2016
