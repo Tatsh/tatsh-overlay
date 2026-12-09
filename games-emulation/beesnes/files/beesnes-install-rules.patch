@@ -1,0 +1,24 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -265,8 +265,11 @@
+ 	)
+ else ()
+ 	find_package( X11 REQUIRED )
++	include( GNUInstallDirs )
++	# Searched for Palettes/, Database/ and Cheats/ when they are not next to the executable (an installed BeesNES).
++	set( BEESNES_RESOURCE_DIR "${CMAKE_INSTALL_FULL_DATADIR}/beesnes" CACHE PATH "Installed resource folder." )
+ 	add_executable( BeesNES Src/Linux/LSNLinuxMain.cpp Src/Linux/LSNLinuxGui.cpp Src/Linux/LSNLinuxDialogs.cpp Src/Linux/LSNLinuxControllers.cpp Src/Linux/LSNLinuxCheatsDialogs.cpp Src/Linux/LSNLinuxWavEditorDialogs.cpp )
+-	target_compile_definitions( BeesNES PRIVATE LSN_SOURCE_DIR="${CMAKE_SOURCE_DIR}" )
++	target_compile_definitions( BeesNES PRIVATE LSN_SOURCE_DIR="${BEESNES_RESOURCE_DIR}" )
+ 	target_link_libraries( BeesNES PRIVATE BeesNESCore X11::X11 )
+ 	# Palettes and the ROM database go next to the executable.
+ 	add_custom_command( TARGET BeesNES POST_BUILD
+@@ -277,4 +280,8 @@
+ 		COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:BeesNES>/Cheats"
+ 		COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_SOURCE_DIR}/Cheats/Cheats.zip" "$<TARGET_FILE_DIR:BeesNES>/Cheats/"
+ 	)
++	install( TARGETS BeesNES RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} )
++	install( FILES "${CMAKE_SOURCE_DIR}/Palettes/2C02G_wiki.fpal" "${CMAKE_SOURCE_DIR}/Palettes/2C07_wiki.fpal" DESTINATION "${BEESNES_RESOURCE_DIR}/Palettes" )
++	install( FILES "${CMAKE_SOURCE_DIR}/Database/nes20db.zip" DESTINATION "${BEESNES_RESOURCE_DIR}/Database" )
++	install( FILES "${CMAKE_SOURCE_DIR}/Cheats/Cheats.zip" DESTINATION "${BEESNES_RESOURCE_DIR}/Cheats" )
+ endif ()

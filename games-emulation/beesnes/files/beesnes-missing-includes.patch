@@ -1,0 +1,20 @@
+--- a/Libraries/LSXML/Src/Gen/LSXmlLexBase.h
++++ b/Libraries/LSXML/Src/Gen/LSXmlLexBase.h
+@@ -49,6 +49,7 @@
+ // Never included before - need to define base class.
+ #define __LSX_XMLLEXBASE_H__
+ 
++#include <cstdint>
+ #include <iostream>
+ #  ifndef FLEX_STD
+ #    define FLEX_STD std::
+--- a/Src/LSNLSpiroNes.h
++++ b/Src/LSNLSpiroNes.h
+@@ -49,6 +49,7 @@
+ #include "OS/LSNOs.h"
+ 
+ #include <cassert>
++#include <climits>
+ #include <cstdint>
+ #include <cstdio>
+ #include <memory>

@@ -1,0 +1,33 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -172,7 +172,16 @@
+ 	Src/Wav/LSNWavFile.cpp
+ )
+ 
++option( BEESNES_SYSTEM_MINIZ "Use the system miniz instead of the bundled copy." OFF )
++if ( BEESNES_SYSTEM_MINIZ )
++	list( REMOVE_ITEM LSN_CORE_SOURCES Src/MiniZ/miniz.c )
++endif ()
+ add_library( BeesNESCore STATIC ${LSN_CORE_SOURCES} )
++if ( BEESNES_SYSTEM_MINIZ )
++	find_package( miniz REQUIRED )
++	target_compile_definitions( BeesNESCore PUBLIC LSN_SYSTEM_MINIZ )
++	target_link_libraries( BeesNESCore PUBLIC miniz::miniz )
++endif ()
+ target_include_directories( BeesNESCore PUBLIC
+ 	Src
+ 	Libraries/ExpressionEvaluator/Src
+--- a/Src/File/LSNZipFile.h
++++ b/Src/File/LSNZipFile.h
+@@ -10,7 +10,11 @@
+ #pragma once
+ 
+ #include "../LSNLSpiroNes.h"
++#ifdef LSN_SYSTEM_MINIZ
++#include <miniz.h>
++#else
+ #include "../MiniZ/miniz.h"
++#endif	// #ifdef LSN_SYSTEM_MINIZ
+ #include "LSNStdFile.h"
+ 
+ namespace lsn {

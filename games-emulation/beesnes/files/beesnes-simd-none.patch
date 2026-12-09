@@ -1,0 +1,19 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -181,10 +181,12 @@
+ )
+ # x86 SIMD level.  The filters have SSE 4.1, AVX, AVX2, and AVX-512 paths (as on Windows); GCC and Clang only compile the paths the
+ #	target allows, and the whole program may then use those instructions, so the level is the minimum CPU.  arm64 always uses NEON.
+-#	macOS 13 (the minimum) only runs on Intel Macs with AVX2.
+-set( BEESNES_X86_SIMD "AVX2" CACHE STRING "x86 SIMD level: SSE4, AVX2, or AVX512." )
+-set_property( CACHE BEESNES_X86_SIMD PROPERTY STRINGS SSE4 AVX2 AVX512 )
+-if ( BEESNES_X86_SIMD STREQUAL "SSE4" )
++#	macOS 13 (the minimum) only runs on Intel Macs with AVX2.  NONE adds no flags and leaves the level to CFLAGS/CXXFLAGS.
++set( BEESNES_X86_SIMD "AVX2" CACHE STRING "x86 SIMD level: NONE, SSE4, AVX2, or AVX512." )
++set_property( CACHE BEESNES_X86_SIMD PROPERTY STRINGS NONE SSE4 AVX2 AVX512 )
++if ( BEESNES_X86_SIMD STREQUAL "NONE" )
++	set( LSN_X86_FLAGS "" )
++elseif ( BEESNES_X86_SIMD STREQUAL "SSE4" )
+ 	set( LSN_X86_FLAGS -msse4.2 -mpopcnt )
+ elseif ( BEESNES_X86_SIMD STREQUAL "AVX512" )
+ 	set( LSN_X86_FLAGS -mavx2 -mfma -mbmi -mbmi2 -mf16c -mavx512f -mavx512bw -mavx512dq -mavx512vl -mavx512cd )
