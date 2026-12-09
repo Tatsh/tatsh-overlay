@@ -537,6 +537,7 @@ daudio
 davidjo
 dbdd
 dbeaver
+dbeesnes
 dbuild
 dbundle
 dbus
@@ -1178,6 +1179,7 @@ glibcxx
 glsl
 glslang
 glslang's
+glslc
 glui
 gmailctl
 gmania
