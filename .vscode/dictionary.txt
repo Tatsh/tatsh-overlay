@@ -54,6 +54,7 @@ alti
 altivec
 altserver
 altsign
+altsound
 alttp
 alucryd
 amiiboc
@@ -86,6 +87,7 @@ appdir
 appdirs
 appico
 appicon
+appiconset
 appindicator
 appium
 appium's
@@ -194,8 +196,10 @@ beenje
 benjy
 bethington
 bfcodec
+bgfx
 bgreenwell
 bhaiksuki
+bimg
 binarycookies
 binaryinternals
 binaryornot
@@ -294,6 +298,7 @@ cambi
 caminandes
 canadianaboriginal
 capa
+cargs
 carian
 carmageddon
 casebeer
@@ -539,6 +544,7 @@ davidjo
 dbdd
 dbeaver
 dbeesnes
+dbgfx
 dbuild
 dbundle
 dbus
@@ -709,12 +715,14 @@ dlus
 dlzfse
 dlzma
 dmakeandplay
+dmdutil
 dmediafoundation
 dmeshopt
 dmio
 dmsc
 dmupenplusapi
 dmusic
+dmysofa
 dnapi
 dncil
 dncine
@@ -772,6 +780,7 @@ dpir
 dplatform
 dpng
 dport
+dpost
 dprefer
 dproject
 dprosper
@@ -1037,6 +1046,7 @@ findbugs
 findmy
 findname
 findpegtl
+fipl
 fireweapon
 fium
 fixbaserom
@@ -1079,6 +1089,7 @@ fperms
 fphammerle
 fragglet
 frameserver
+frameutil
 freeband
 freeblocks
 freechaf
@@ -1121,6 +1132,7 @@ gamecontrollerdb
 gamecube
 gamedat
 gamedata
+gamedefs
 gamemode
 gbcompress
 gbdk
@@ -1143,6 +1155,7 @@ gekkio
 genai
 genconfig
 gendisc
+generis
 genout
 gentoolkit
 geny
@@ -1295,6 +1308,7 @@ horsicq
 hotdir
 hppa
 hqdn
+hrtf
 hrydgard
 htile
 httplib
@@ -1539,6 +1553,7 @@ kodi
 kokke
 kokkos
 kokoro
+komihash
 konloch
 konovalov
 kotlinc
@@ -1596,6 +1611,7 @@ libadrenotools
 libadwaita
 libaio
 libakarin
+libaltsound
 libangelscript
 libao
 libasnd
@@ -1610,6 +1626,8 @@ libb
 libbar
 libbass
 libbassmidi
+libbgfx
+libbimg
 libbotan
 libbpf
 libbz
@@ -1617,6 +1635,7 @@ libc
 libc's
 libcambi
 libcap
+libcargs
 libcc
 libcdio
 libchdr
@@ -1635,6 +1654,8 @@ libcxxabi
 libd
 libdbusmenu
 libdispatch
+libdmdutil
+libdof
 libdragon
 libdragon's
 libdrm
@@ -1658,6 +1679,8 @@ libfmtconv
 libfoo
 libfprint
 libfragmentzip
+libframeutil
+libfreeimage
 libfreemkv
 libfrida
 libfriidump
@@ -1709,6 +1732,7 @@ libmpv
 libmspack
 libmt
 libmultihash
+libmysofa
 libncurses
 libncursesw
 libnetfilter
@@ -1731,6 +1755,7 @@ libpe
 libpg
 libpicofe
 libpietendo
+libpinmame
 libplatform
 libplist
 libplugin
@@ -1738,6 +1763,7 @@ libproj
 libpsl
 libpthread
 libpulse
+libpupdmd
 libpwasio
 libquadmath
 libquasselc
@@ -1764,12 +1790,16 @@ libscriptlua
 libsdl
 libseccomp
 libsecret
+libserialport
+libserum
 libshared
 libslirp
 libsmacker
 libsndfile
+libsockpp
 libsodium
 libsoup
+libspatialaudio
 libspng
 libsqlite
 libsrtp
@@ -1815,6 +1845,7 @@ libvdpau
 libvgmstream
 libvips
 libvk
+libvni
 libvorbis
 libvpx
 libvsscript
@@ -1825,6 +1856,7 @@ libwebp
 libwebrtc
 libwebsockets
 libwgpu
+libwinevbs
 libwpe
 libxcb
 libxkbcommon
@@ -1834,6 +1866,7 @@ libyaml
 libyaz
 libyuv
 libz
+libzedmd
 libzip
 libzrif
 libzsmooth
@@ -2018,6 +2051,7 @@ memcpy
 memdump
 memkind
 memlock
+memmaps
 memmove
 memoffset
 memset
@@ -2584,6 +2618,7 @@ pugixml
 pulldown
 pulseaudio
 pulseaudiosimple
+pupdmd
 puremagic
 pvrtc
 pvxe
@@ -3026,6 +3061,7 @@ snowflakedb
 snowpark
 sobolevn
 socketio
+sockpp
 softcane
 softcap
 softfloat
@@ -3545,6 +3581,7 @@ xbfs
 xbmc
 xbrz
 xbyak
+xcassets
 xcbm
 xcomposite
 xcuitest
