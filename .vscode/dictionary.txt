@@ -482,7 +482,6 @@ csvw
 ctest
 ctranslate
 ctypes
-cuda
 cudaarchs
 cudahostcxx
 cudahostld
@@ -530,6 +529,7 @@ dask
 dataclass
 dataclasses
 dataframe
+datanoise
 dataserv
 datetimes
 dateutil
@@ -1306,6 +1306,7 @@ hyperupcall
 hypseus
 hyscaler
 hyscribe
+icecast
 icecream
 ichunjo
 icloudpy
@@ -2282,7 +2283,6 @@ numba
 numpy
 nurio
 nusb
-nvcc
 nvdisasm
 nvidiactl
 nvlink
@@ -2381,6 +2381,7 @@ ossf
 ossobv
 osspd
 ostree
+osusergo
 ouncecake
 owncast
 oxyromon
@@ -2443,6 +2444,7 @@ pfultz
 pfzy
 pgdsat
 pgls
+pgroll
 pgweb
 phags
 phagspa
@@ -3217,6 +3219,7 @@ tinycmmc
 tinyfiledialogs
 tinygettext
 tinygettext's
+tinyice
 tinyobjloader
 tinysoundfont
 tinysparql
@@ -3514,6 +3517,7 @@ wweula
 wxpython
 wxwidgets
 xamples
+xataio
 xattr
 xbfs
 xbmc
