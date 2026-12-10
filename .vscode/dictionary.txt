@@ -778,6 +778,7 @@ dreamcast
 dreamdump
 drelcs
 drelease
+drenderer
 dreshade
 dretro
 drevc
@@ -919,6 +920,7 @@ enrollment
 enrollments
 entuwii
 envytools
+eout
 epezent
 epfreix
 eprefix
@@ -2452,6 +2454,7 @@ phail
 phantomjs
 phasher
 phhusson
+phoboslab
 phonemizer
 photocraft
 physfs
@@ -3489,6 +3492,7 @@ winforms
 wingetty
 winit
 wintun
+wipeout
 wireshark
 wiswa
 witko
