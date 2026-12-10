@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh disable=SC2034
+
+command="/usr/sbin/ebpfsnitchd"
+command_args="--group=ebpfsnitch --rules-path=/etc/ebpfsnitchd.json"
+command_background=true
+pidfile="/run/${RC_SVCNAME}.pid"
+supervisor=supervise-daemon
+
+depend() {
+	need net
+	use logger
+	after iptables ip6tables
+}

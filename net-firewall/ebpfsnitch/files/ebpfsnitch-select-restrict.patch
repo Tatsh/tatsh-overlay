@@ -1,0 +1,11 @@
+--- a/tests/stopper_test.cpp
++++ b/tests/stopper_test.cpp
+@@ -44,7 +44,7 @@
+     FD_ZERO(&l_fd_set);
+ 
+     FD_SET(l_stopper.get_stop_fd(), &l_fd_set);
+-    assert(select(l_stopper.get_stop_fd() + 1, &l_fd_set, NULL, &l_fd_set, NULL) == 1);
++    assert(select(l_stopper.get_stop_fd() + 1, &l_fd_set, NULL, NULL, NULL) == 1);
+ 
+     l_thread.join();
+ }

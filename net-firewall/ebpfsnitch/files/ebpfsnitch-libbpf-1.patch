@@ -1,0 +1,86 @@
+--- a/probes.c
++++ b/probes.c
+@@ -24,38 +24,38 @@
+     uint8_t     m_protocol;
+ } __attribute__((packed));
+ 
+-struct bpf_map_def SEC("maps") g_probe_ipv4_events = {
+-    .type        = BPF_MAP_TYPE_RINGBUF,
+-    .max_entries = 4096 * 64
+-};
+-
+-struct bpf_map_def SEC("maps") g_ipv4_tcp_connect_map = {
+-    .type        = BPF_MAP_TYPE_HASH,
+-    .key_size    = sizeof(uint64_t),
+-    .value_size  = sizeof(struct sock *),
+-    .max_entries = 1000
+-};
+-
+-struct bpf_map_def SEC("maps") g_ipv6_tcp_connect_map = {
+-    .type        = BPF_MAP_TYPE_HASH,
+-    .key_size    = sizeof(uint64_t),
+-    .value_size  = sizeof(struct sock *),
+-    .max_entries = 1000
+-};
+-
+-struct bpf_map_def SEC("maps") g_send_map1 = {
+-    .type        = BPF_MAP_TYPE_HASH,
+-    .key_size    = sizeof(uint64_t),
+-    .value_size  = sizeof(struct socket *),
+-    .max_entries = 1000
+-};
+-
+-struct bpf_map_def SEC("maps") g_send_map2 = {
+-    .type        = BPF_MAP_TYPE_HASH,
+-    .key_size    = sizeof(uint64_t),
+-    .value_size  = sizeof(struct msghdr *),
+-    .max_entries = 1000
+-};
++struct {
++    __uint(type, BPF_MAP_TYPE_RINGBUF);
++    __uint(max_entries, 4096 * 64);
++} g_probe_ipv4_events SEC(".maps");
++
++struct {
++    __uint(type, BPF_MAP_TYPE_HASH);
++    __type(key, uint64_t);
++    __type(value, struct sock *);
++    __uint(max_entries, 1000);
++} g_ipv4_tcp_connect_map SEC(".maps");
++
++struct {
++    __uint(type, BPF_MAP_TYPE_HASH);
++    __type(key, uint64_t);
++    __type(value, struct sock *);
++    __uint(max_entries, 1000);
++} g_ipv6_tcp_connect_map SEC(".maps");
++
++struct {
++    __uint(type, BPF_MAP_TYPE_HASH);
++    __type(key, uint64_t);
++    __type(value, struct socket *);
++    __uint(max_entries, 1000);
++} g_send_map1 SEC(".maps");
++
++struct {
++    __uint(type, BPF_MAP_TYPE_HASH);
++    __type(key, uint64_t);
++    __type(value, struct msghdr *);
++    __uint(max_entries, 1000);
++} g_send_map2 SEC(".maps");
+ 
+ #define AF_INET 2
+ 
+--- a/bpf_wrapper.cpp
++++ b/bpf_wrapper.cpp
+@@ -176,10 +176,6 @@
+             m_log->error("bpf_link__destroy() failed");
+         }
+     }
+-
+-    if (bpf_object__unload(m_object.get()) != 0) {
+-        m_log->error("bpf_object__unload() failed");
+-    }
+ }
+ 
+ void

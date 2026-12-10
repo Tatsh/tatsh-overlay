@@ -1,0 +1,9 @@
+--- a/dns_cache.hpp
++++ b/dns_cache.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <string>
+ #include <mutex>
+ #include <optional>
+ #include <unordered_map>

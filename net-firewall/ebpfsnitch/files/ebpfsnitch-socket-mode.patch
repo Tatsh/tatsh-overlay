@@ -1,0 +1,18 @@
+--- a/control_api.cpp
++++ b/control_api.cpp
+@@ -52,13 +52,13 @@
+                 throw std::runtime_error("chown()");
+             }
+ 
+-            if (chmod("/tmp/ebpfsnitch.sock", 660) != 0){
++            if (chmod("/tmp/ebpfsnitch.sock", 0660) != 0){
+                 throw std::runtime_error("chmod()");
+             }
+         } else {
+             m_log->info("setting control socket world writable");
+ 
+-            if (chmod("/tmp/ebpfsnitch.sock", 666) != 0){
++            if (chmod("/tmp/ebpfsnitch.sock", 0666) != 0){
+                 throw std::runtime_error("chmod()");
+             }
+         }

@@ -1,0 +1,108 @@
+--- a/ui/ebpfsnitch/entry.py
++++ b/ui/ebpfsnitch/entry.py
+@@ -9,10 +9,10 @@
+ import time
+ import os
+ 
+-from PyQt5 import QtCore
+-from PyQt5.QtGui import *
+-from PyQt5.QtWidgets import *
+-from PyQt5.QtCore import Qt
++from PyQt6 import QtCore
++from PyQt6.QtGui import *
++from PyQt6.QtWidgets import *
++from PyQt6.QtCore import Qt
+ 
+ class PromptDialog(QDialog):
+     def __init__(self, question, parent=None):
+@@ -92,12 +92,12 @@
+         self.resize(920, 600)
+ 
+         self.scroll = QScrollArea(self)
+-        self.scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOn)
++        self.scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
+         self.scroll.setWidgetResizable(True)
+ 
+         inner = QFrame(self.scroll)
+         v = QVBoxLayout(self.scroll)
+-        v.setAlignment(Qt.AlignTop)
++        v.setAlignment(Qt.AlignmentFlag.AlignTop)
+         v.addWidget(QLabel("Firewall Rules:"))
+         inner.setLayout(v)
+ 
+@@ -106,7 +106,7 @@
+         self._rules = v
+ 
+         disconnectedLabel = QLabel("Attempting to connect to daemon")
+-        disconnectedLabel.setAlignment(Qt.AlignCenter)
++        disconnectedLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
+ 
+         self.stack = QStackedWidget(self)
+         self.stack.addWidget(disconnectedLabel)
+@@ -128,7 +128,7 @@
+     @QtCore.pyqtSlot()
+     def on_prompt_trigger(self):        
+         dlg = PromptDialog(self._question)
+-        allow = bool(dlg.exec_())
++        allow = bool(dlg.exec())
+         self._verdict = {
+             "allow":                      allow,
+             "forAllDestinationAddresses": dlg.forAllDestinationAddresses.isChecked(),
+@@ -169,16 +169,16 @@
+         header_widget.setLayout(header)
+ 
+         body_widget = QTableWidget()
+-        body_widget.setEditTriggers(QTableWidget.NoEditTriggers)
+-        body_widget.setSelectionMode(QAbstractItemView.NoSelection)
++        body_widget.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
++        body_widget.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+         body_widget.setColumnCount(2)
+         body_widget.setRowCount(0)
+         body_widget.resizeRowsToContents()
+-        body_widget.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
++        body_widget.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Minimum)
+         body_widget.verticalScrollBar().setDisabled(True);
+-        body_widget.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
++        body_widget.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+         body_widget.setHorizontalHeaderLabels(["Selector", "Matches"])
+-        body_widget.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
++        body_widget.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+ 
+         for clause in self._new_rule["clauses"]:
+             body_widget.insertRow(body_widget.rowCount())
+@@ -188,13 +188,13 @@
+         body_widget.setMaximumHeight(body_widget.rowHeight(0) * (body_widget.rowCount()) + body_widget.horizontalHeader().height())
+ 
+         container = QVBoxLayout()
+-        container.setAlignment(Qt.AlignTop)
++        container.setAlignment(Qt.AlignmentFlag.AlignTop)
+         container.addWidget(header_widget)
+         container.addWidget(body_widget)
+ 
+         item = QWidget()
+         item.setLayout(container)
+-        item.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
++        item.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Minimum)
+ 
+         delete_button.clicked.connect(lambda: self.on_delete_rule_trigger(ruleId, item))
+     
+@@ -417,7 +417,7 @@
+     window.set_daemon_client(daemonClient)
+ 
+     daemonClient.start()
+-    app.exec_()
++    app.exec()
+     daemonClient.stop()
+ 
+ main()
+\ No newline at end of file
+--- a/ui/setup.py
++++ b/ui/setup.py
+@@ -8,6 +8,6 @@
+    author_email='roederharpo@protonmail.ch',
+    packages=find_packages(),
+    include_package_data=True,
+-   install_requires=['PyQt5'],
++   install_requires=['PyQt6'],
+    scripts=['bin/ebpfsnitch']
+ )

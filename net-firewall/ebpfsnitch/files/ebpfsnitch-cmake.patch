@@ -1,0 +1,120 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,55 +1,61 @@
+-cmake_minimum_required(VERSION 3.0.2)
++cmake_minimum_required(VERSION 3.10)
+ 
+-# GCC bug
+-set(CMAKE_C_COMPILER   "clang")
+-set(CMAKE_CXX_COMPILER "clang++")
++project(ebpfsnitch C CXX)
+ 
+-project(ebpfsnitch)
++include(GNUInstallDirs)
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(LIBBPF REQUIRED IMPORTED_TARGET libbpf)
++pkg_check_modules(NETFILTER REQUIRED IMPORTED_TARGET libmnl libnetfilter_queue libnfnetlink)
+ 
+ set(CMAKE_CXX_STANDARD 20)
+ 
+ # eBPF target ------------------------------------------------------------------
+ 
++set(EBPFSNITCH_VMLINUX_H "" CACHE FILEPATH
++    "vmlinux.h to build the probes against (default: dump the running kernel's BTF)")
++set(EBPFSNITCH_BPF_CLANG "clang" CACHE STRING "Clang used to compile the probes")
++set(EBPFSNITCH_BPF_ARCH "x86" CACHE STRING "__TARGET_ARCH_ value for bpf_tracing.h")
++
++if(EBPFSNITCH_VMLINUX_H)
++    configure_file(${EBPFSNITCH_VMLINUX_H} ${CMAKE_CURRENT_BINARY_DIR}/vmlinux.h COPYONLY)
++else()
++    add_custom_command(
++        OUTPUT
++            vmlinux.h
++        COMMAND
++            bpftool btf dump file /sys/kernel/btf/vmlinux format c >
++                ${CMAKE_CURRENT_BINARY_DIR}/vmlinux.h
++    )
++endif()
++
++# The probes are compiled for the BPF target with their own flags: host flags such as -march or
++# -flto do not apply to it, and -g is required for the BTF that CO-RE relocations need.
++list(TRANSFORM LIBBPF_INCLUDE_DIRS PREPEND "-I" OUTPUT_VARIABLE probes_includes)
+ add_custom_command(
+     OUTPUT
+-        vmlinux.h
+-    COMMAND
+-        bpftool btf dump file /sys/kernel/btf/vmlinux format c >
+-            ${CMAKE_CURRENT_BINARY_DIR}/vmlinux.h
+-)
+-
+-add_library(
+-    probes
+-    OBJECT
+-        probes.c
++        probes.c.o
++    DEPENDS
++        ${CMAKE_CURRENT_SOURCE_DIR}/probes.c
+         ${CMAKE_CURRENT_BINARY_DIR}/vmlinux.h
+-)
+-
+-target_include_directories(
+-    probes
+-    PRIVATE
+-        ${CMAKE_CURRENT_BINARY_DIR}
+-)
+-
+-target_compile_options(
+-    probes
+-    PRIVATE
+-        -O2 -target bpf
++    COMMAND
++        ${EBPFSNITCH_BPF_CLANG} -O2 -g -target bpf -D__TARGET_ARCH_${EBPFSNITCH_BPF_ARCH}
++            -I${CMAKE_CURRENT_BINARY_DIR} ${probes_includes}
++            -c ${CMAKE_CURRENT_SOURCE_DIR}/probes.c -o probes.c.o
++    COMMAND_EXPAND_LISTS
+ )
+ 
+ add_custom_command(
+     OUTPUT
+         probes_compiled.h
+     DEPENDS
+-        probes
++        ${CMAKE_CURRENT_BINARY_DIR}/probes.c.o
+     COMMAND
+-        cd ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/probes.dir &&
+-            xxd -i probes.c.o > ${CMAKE_CURRENT_BINARY_DIR}/probes_compiled.h
++        xxd -i probes.c.o > probes_compiled.h
+ )
+ 
+ # daemon target ----------------------------------------------------------------
+ 
+-find_package( Boost REQUIRED COMPONENTS container system program_options )
++find_package( Boost REQUIRED COMPONENTS container program_options )
+ 
+ add_library(
+     libebpfsnitchd
+@@ -86,13 +92,11 @@
+ target_link_libraries(
+     libebpfsnitchd
+     PUBLIC
+-        bpf
+-        netfilter_queue
++        PkgConfig::LIBBPF
++        PkgConfig::NETFILTER
+         pthread
+         spdlog
+         fmt
+-        nfnetlink
+-        mnl
+         ${Boost_LIBRARIES}
+ )
+ 
+@@ -110,7 +114,7 @@
+     TARGETS
+         ebpfsnitchd
+     DESTINATION
+-        ${CMAKE_INSTALL_PREFIX}
++        ${CMAKE_INSTALL_SBINDIR}
+ )
+ 
+ # test targets -----------------------------------------------------------------
