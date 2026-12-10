@@ -557,6 +557,7 @@ dcoastline
 dcompile
 dconfig
 dconfiguration
+dcontra
 dcpmutil
 dcpp
 dcpptrace
@@ -1107,6 +1108,7 @@ fvsfunc
 fvwrite
 fxcfg
 félix
+gabbycat
 gailly
 galibert
 gambatte
@@ -2509,6 +2511,7 @@ polm
 popcount
 popt
 porta
+portageq
 portaudio
 porttree
 postbuild
