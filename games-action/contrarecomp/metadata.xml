@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<longdescription>
+		Native PC port of Contra (NES) built by statically recompiling your own ROM at build time.
+		For private use only: do not distribute the binary and do not use it commercially, or you
+		may be liable to Konami.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">gabbycat4/ContraRecomp</remote-id>
+	</upstream>
+</pkgmetadata>
