@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh disable=SC2034
+
+command="/usr/bin/tinyice"
+command_args="-config /etc/tinyice/tinyice.json"
+command_user="tinyice:tinyice"
+command_background=true
+directory="/var/lib/tinyice"
+pidfile="/run/${RC_SVCNAME}.pid"
+supervisor=supervise-daemon
+output_log="/var/log/${RC_SVCNAME}.log"
+error_log="/var/log/${RC_SVCNAME}.log"
+
+depend() {
+	need net
+	use dns logger
+}
+
+start_pre() {
+	checkpath -f -o tinyice:tinyice -m 0640 "${output_log}"
+}
