@@ -428,6 +428,7 @@ configparser
 configura
 configurator
 conftest
+conntrack
 contentunderstanding
 contrib
 conv
@@ -585,6 +586,7 @@ deband
 deblobbing
 deblocking
 debpalash
+debpfsnitch
 debuginfod
 debugpy
 deckcraft
@@ -756,6 +758,7 @@ dort
 dorules
 dosbin
 dosbox
+doscript
 dosym
 dotenv
 dother
@@ -863,6 +866,8 @@ eautoreconf
 ebegin
 ebogdum
 eboreg
+ebpfsnitch
+ebpfsnitchd
 ebuilds
 ecargo
 ecbd
@@ -1252,6 +1257,7 @@ happycube
 harf
 harfbuzz
 harmonix
+harporoeder
 harrypm
 harte
 hashbase
@@ -1538,6 +1544,7 @@ konovalov
 kotlinc
 koun
 kparts
+kprobes
 krig
 kritantadev
 ktexteditor
@@ -1604,6 +1611,7 @@ libbar
 libbass
 libbassmidi
 libbotan
+libbpf
 libbz
 libc
 libc's
@@ -1694,6 +1702,7 @@ libmalloc
 libmbedcrypto
 libmdpdf
 libmicrohttpd
+libmnl
 libmp
 libmpeg
 libmpv
@@ -1702,7 +1711,9 @@ libmt
 libmultihash
 libncurses
 libncursesw
+libnetfilter
 libnetwork
+libnfnetlink
 libnice
 libnl
 libnnedi
@@ -2189,6 +2200,7 @@ netanelc
 netcat
 netcoreapp
 netd
+netfilter
 netfs
 netgo
 netifaces
@@ -2223,6 +2235,7 @@ newunit
 newzshcomp
 nextgeniuspro
 nfde
+nfqueue
 nfsiise
 nfsw
 nftables
@@ -2639,6 +2652,7 @@ pyppeteer
 pyppeteerstealth
 pyproject
 pypy
+pyqt
 pyquery
 pyrate
 pyrdfa
@@ -3400,6 +3414,7 @@ vite
 vixl
 vladikcomper
 vmaf
+vmlinux
 voicestudio
 volk
 voltron
