@@ -1,0 +1,18 @@
+--- a/src/libgs/src/lib/libgs.c
++++ b/src/libgs/src/lib/libgs.c
+@@ -82,8 +82,13 @@
+ {
+   if (error_code)
+     *error_code = gs_get_error_code(gs);
+-  if (error_description)
+-    strcpy((char*)error_description, gs_get_error_description(gs));
++  if (error_description) {
++    /* gs_init passes the global description buffer, which is also the source
++       when gs is NULL; copying a string onto itself is undefined behaviour. */
++    const char *description = gs_get_error_description(gs);
++    if (description != (const char*)error_description)
++      strcpy((char*)error_description, description);
++  }
+ }
+ 
+ int gs_error_succeeded(enum gs_error error_code)
