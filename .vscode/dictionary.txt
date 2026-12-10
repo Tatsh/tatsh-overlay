@@ -805,6 +805,7 @@ dromid
 drunet
 dsalescompel
 dsdl
+dsfml
 dshadps
 dsirit
 dskip
@@ -820,6 +821,7 @@ dstrip
 dsystem
 dtarget
 dtempest
+dtests
 dtgr
 dtiff
 dtrace
@@ -1022,6 +1024,7 @@ fcommon
 fcterm
 feedgen
 feedparser
+feis
 felis
 feluxe
 fetchcontent
@@ -1310,6 +1313,7 @@ hppa
 hqdn
 hrtf
 hrydgard
+hsluv
 htile
 httplib
 httptoolkit
@@ -1496,6 +1500,7 @@ jsonwebtoken
 jstyleson
 jsummers
 jsvine
+jubeat
 judgment
 juergen
 jxrlib
@@ -1792,6 +1797,7 @@ libseccomp
 libsecret
 libserialport
 libserum
+libsfml
 libshared
 libslirp
 libsmacker
@@ -2140,6 +2146,7 @@ mosquitto
 mousabaker
 movableink
 moviepy
+mpdecimal
 mpfr
 mpris
 mqtt
@@ -2294,6 +2301,7 @@ noaccess
 nodedir
 nodemon
 nodetest
+nodownload
 noexecstack
 noextract
 nofetch
@@ -2316,6 +2324,7 @@ noto
 notofonts
 notr
 nowarn
+nowide
 nowsecure
 npapi
 npmargs
@@ -2535,6 +2544,7 @@ pklite
 plac
 planetbeing
 platformdirs
+platformfolders
 platomav
 plocale
 plocales
@@ -2991,6 +3001,7 @@ setuid
 setuptools
 sezanzeb
 sflags
+sfml
 sgan
 shaderc
 shadpkg
@@ -3529,6 +3540,7 @@ wextra
 wfuse
 wgpu
 whatsnew
+whereami
 whispercpp
 whitestar
 wiedenbauer
