@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<use>
+		<flag name="openxr">Enable VR through <pkg>media-libs/openxr-loader</pkg></flag>
+	</use>
+	<upstream>
+		<remote-id type="github">vpinball/vpinball</remote-id>
+	</upstream>
+</pkgmetadata>
