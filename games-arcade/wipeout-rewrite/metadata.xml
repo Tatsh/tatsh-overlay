@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<longdescription>
+		Re-implementation of the 1995 PSX game wipEout. Upstream grants no licence and the code
+		may be derived from the leaked PC source. For private use only: do not distribute the
+		binary and do not use it commercially, or you may be liable to Sony Interactive
+		Entertainment / PlayStation Studios.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">phoboslab/wipeout-rewrite</remote-id>
+	</upstream>
+</pkgmetadata>

@@ -1,0 +1,33 @@
+--- a/src/platform_sdl.c
++++ b/src/platform_sdl.c
+@@ -370,7 +370,29 @@
+ 	#ifdef PATH_ASSETS
+ 		path_assets = TOSTRING(PATH_ASSETS);
+ 	#else
+-		sdl_path_assets = SDL_GetBasePath();
++		// Look for the game data in $XDG_DATA_HOME/wipeout-rewrite/, falling
++		// back to $HOME/.local/share/wipeout-rewrite/ and then to the
++		// directory of the executable. A relative XDG_DATA_HOME is ignored,
++		// as the XDG Base Directory specification requires.
++		const char *xdg_data_home = SDL_getenv("XDG_DATA_HOME");
++		const char *home = SDL_getenv("HOME");
++		if (xdg_data_home && xdg_data_home[0] == '/') {
++			size_t len = SDL_strlen(xdg_data_home) + sizeof("/wipeout-rewrite/");
++			sdl_path_assets = SDL_malloc(len);
++			if (sdl_path_assets) {
++				SDL_snprintf(sdl_path_assets, len, "%s/wipeout-rewrite/", xdg_data_home);
++			}
++		}
++		else if (home && home[0] != '\0') {
++			size_t len = SDL_strlen(home) + sizeof("/.local/share/wipeout-rewrite/");
++			sdl_path_assets = SDL_malloc(len);
++			if (sdl_path_assets) {
++				SDL_snprintf(sdl_path_assets, len, "%s/.local/share/wipeout-rewrite/", home);
++			}
++		}
++		else {
++			sdl_path_assets = SDL_GetBasePath();
++		}
+ 		if (sdl_path_assets) {
+ 			path_assets = sdl_path_assets;
+ 		}
