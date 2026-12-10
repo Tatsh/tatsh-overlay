@@ -583,6 +583,7 @@ deathkiller
 deband
 deblobbing
 deblocking
+debpalash
 debuginfod
 debugpy
 deckcraft
@@ -3390,6 +3391,7 @@ vite
 vixl
 vladikcomper
 vmaf
+voicestudio
 volk
 voltron
 vosf
