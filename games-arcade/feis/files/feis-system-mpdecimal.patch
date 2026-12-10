@@ -1,0 +1,44 @@
+--- a/meson.build
++++ b/meson.build
+@@ -21,7 +21,7 @@
+ deps += [gl_dep]
+ openal_dep = dependency('openal')
+ deps += [openal_dep]
+-mpdecpp_dep = dependency('mpdec++', fallback: ['mpdecimal', 'mpdecpp_dep'], static: true)
++mpdecpp_dep = dependency('libmpdec++')
+ deps += [mpdecpp_dep]
+ gmp_dep = dependency('gmp')
+ deps += [gmp_dep]
+--- a/src/special_numeric_types.hpp
++++ b/src/special_numeric_types.hpp
+@@ -8,7 +8,7 @@
+ 
+ #include <fmt/format.h>
+ #include <gmpxx.h>
+-#include <libmpdec++/decimal.hh>
++#include <decimal.hh>
+ 
+ using Decimal = decimal::Decimal;
+ 
+--- a/tests/imgui_input_decimal.cpp
++++ b/tests/imgui_input_decimal.cpp
+@@ -6,7 +6,7 @@
+ #include <imgui-SFML.h>
+ #include <imgui.h>
+ #include <imgui_stdlib.h>
+-#include <libmpdec++/decimal.hh>
++#include <decimal.hh>
+ #include <SFML/Graphics.hpp>
+ #include <SFML/System/Time.hpp>
+ 
+--- a/tests/json_decimal.cpp
++++ b/tests/json_decimal.cpp
+@@ -5,7 +5,7 @@
+ #include <vector>
+ 
+ #include <json.hpp>
+-#include <libmpdec++/decimal.hh>
++#include <decimal.hh>
+ 
+ class json_decimal_parser : public nlohmann::detail::json_sax_dom_parser<nlohmann::json> {
+ public:

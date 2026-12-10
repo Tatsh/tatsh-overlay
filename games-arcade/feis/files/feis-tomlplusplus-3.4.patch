@@ -1,0 +1,10 @@
+--- a/src/quantization_colors.cpp
++++ b/src/quantization_colors.cpp
+@@ -1,6 +1,6 @@
+ #include "quantization_colors.hpp"
+ #include "color.hpp"
+-#include "toml++/impl/forward_declarations.h"
++#include <toml++/toml.h>
+ #include "variant_visitor.hpp"
+ 
+ namespace linear_view {
