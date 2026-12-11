@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+description="vlmcsd KMS emulator"
+supervisor=supervise-daemon
+command="/usr/sbin/vlmcsd"
+command_args="-D -d -l syslog ${VLMCSD_OPTS}"
+command_user="vlmcsd:vlmcsd"
+extra_started_commands="reload"
+
+depend() {
+	need net
+	use logger
+}
+
+reload() {
+	ebegin "Reloading ${RC_SVCNAME}"
+	supervise-daemon "${RC_SVCNAME}" --signal HUP
+	eend $?
+}

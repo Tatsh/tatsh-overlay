@@ -1,0 +1,43 @@
+[Unit]
+Description=vlmcsd KMS emulator
+Documentation=man:vlmcsd(8) man:vlmcsd.ini(5)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=@EPREFIX@/usr/sbin/vlmcsd -D -d -e
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+User=vlmcsd
+Group=vlmcsd
+
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+PrivateDevices=yes
+PrivateTmp=yes
+PrivateUsers=yes
+ProcSubset=pid
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+ProtectSystem=strict
+RemoveIPC=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
