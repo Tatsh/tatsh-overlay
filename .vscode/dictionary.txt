@@ -1309,6 +1309,7 @@ hmac
 hmong
 honor
 horsicq
+hotbird
 hotdir
 hppa
 hqdn
@@ -1552,6 +1553,7 @@ kissfft
 kitgen
 kitware
 kiyamou
+kkkgo
 kleidi
 klorfmorf
 kmod
@@ -1982,6 +1984,7 @@ magick
 magika
 magnavox
 mahajani
+mainpid
 makeandplay
 makebin
 makecart
@@ -2314,6 +2317,7 @@ nonlinear
 nonrenewal
 nontransferability
 nordstjernen
+norelro
 northstar
 nosetests
 nostartfiles
@@ -3252,6 +3256,7 @@ texinfo
 textextract
 textlint
 texturecraft
+tfslabs
 tgbdual
 thaana
 tham
@@ -3462,6 +3467,8 @@ vitaquake
 vite
 vixl
 vladikcomper
+vlmcs
+vlmcsd
 vmaf
 vmlinux
 voicestudio
