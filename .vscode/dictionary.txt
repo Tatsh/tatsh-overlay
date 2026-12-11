@@ -1329,6 +1329,7 @@ httplib
 httptoolkit
 httptools
 httpx
+hueristiq
 hugepage
 hugetlbfs
 huggingface
@@ -3669,6 +3670,7 @@ xtjames
 xtlid
 xtst
 xunit
+xurlfind
 xvdtool
 xvic
 xvideo
