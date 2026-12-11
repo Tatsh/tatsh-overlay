@@ -1,0 +1,11 @@
+--- a/drama/src/rev-mc.c
++++ b/drama/src/rev-mc.c
+@@ -350,7 +350,7 @@
+             fprintf(stderr, "[ERROR] - Missing export file name\n");
+             exit(1);
+         }
+-        if((o_fd = open(o_file, O_CREAT|O_RDWR)) == -1) {
++        if((o_fd = open(o_file, O_CREAT|O_RDWR, 0644)) == -1) {
+             perror("[ERROR] - Unable to create export file");
+             exit(1);
+         }
