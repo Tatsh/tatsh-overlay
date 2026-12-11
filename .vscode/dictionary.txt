@@ -572,6 +572,7 @@ dcpmutil
 dcpp
 dcpptrace
 dcrc
+dcrecomp
 dctranslate
 ddaedalus
 ddaemon
@@ -730,6 +731,7 @@ dnapi
 dncil
 dncine
 dndebug
+dneogeorecomp
 dnfd
 dnfile
 dnjulek
@@ -859,6 +861,7 @@ dwebview
 dwinghex
 dwith
 dxbox
+dxboxrecomp
 dxcapi
 dxemu
 dxenia
@@ -1580,6 +1583,7 @@ kotlinc
 koun
 kparts
 kprobes
+krecomp
 krig
 kritantadev
 ktexteditor
@@ -2249,6 +2253,7 @@ ndebug
 ndejong
 neko
 neocd
+neogeorecomp
 nerdbank
 nescom
 nesdev
@@ -2371,6 +2376,7 @@ nvswitchctl
 nxengine
 nyanm
 nycrc
+nznet
 obfuscator
 objc
 objcopy
@@ -3616,6 +3622,7 @@ xataio
 xattr
 xbfs
 xbmc
+xboxrecomp
 xbrz
 xbyak
 xcassets
