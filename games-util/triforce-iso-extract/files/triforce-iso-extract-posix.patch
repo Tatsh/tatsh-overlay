@@ -1,0 +1,87 @@
+--- a/main.c
++++ b/main.c
+@@ -16,7 +16,11 @@
+  * along with this program; if not, see <http://www.gnu.org/licenses/>.
+  */
+ #include <stdio.h>
+-#include <windows.h>
++#include <limits.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
+ #include "des.h"
+ 
+ /* All the Triforce DES Keys I know */
+@@ -81,11 +85,7 @@
+ 	FILE *f = NULL;
+ 	int created_tmp = 0;
+ 	int has_basepath = 0;
+-	char exebasepath[MAX_PATH], gamebasepath[MAX_PATH], tmppath[MAX_PATH];
+-	//windows exec path is so ugly to get
+-	GetModuleFileName(NULL, exebasepath, MAX_PATH);
+-	if(strchr(exebasepath,'\\') != NULL)
+-		*strrchr(exebasepath,'\\') = '\0';
++	char gamebasepath[PATH_MAX], tmppath[PATH_MAX];
+ 	//lets actually do cool stuff
+ 	puts("Triforce ISO Extract v1.4 by FIX94");
+ 	if(argc != 2)
+@@ -93,11 +93,11 @@
+ 		puts("No input file!");
+ 		goto end_prog;
+ 	}
+-	if(strchr(argv[1],'\\') != NULL)
++	if(strchr(argv[1],'/') != NULL)
+ 	{
+ 		has_basepath = 1;
+ 		memcpy(gamebasepath,argv[1],strlen(argv[1])+1);
+-		*strrchr(gamebasepath,'\\') = '\0';
++		*strrchr(gamebasepath,'/') = '\0';
+ 	}
+ 	if(strstr(argv[1],".chd") != NULL)
+ 	{
+@@ -107,17 +107,17 @@
+ 		char systemcmd[2048];
+ 		if(has_basepath)
+ 		{
+-			sprintf(tmppath, "%s\\tmp", gamebasepath);
+-			mkdir(tmppath);
+-			sprintf(systemcmd,"\"\"%s\\chdman.exe\" extractraw -i \"%s\" -o \"%s\\tmp\\raw.bin\"\"", exebasepath, argv[1], gamebasepath);
++			sprintf(tmppath, "%s/tmp", gamebasepath);
++			mkdir(tmppath, 0755);
++			snprintf(systemcmd, sizeof(systemcmd), "chdman extractraw -i \"%s\" -o \"%s/tmp/raw.bin\"", argv[1], gamebasepath);
+ 			system(systemcmd);
+-			sprintf(tmppath, "%s\\tmp\\raw.bin", gamebasepath);
++			sprintf(tmppath, "%s/tmp/raw.bin", gamebasepath);
+ 			f = fopen(tmppath, "rb");
+ 		}
+ 		else
+ 		{
+-			mkdir("tmp");
+-			sprintf(systemcmd,"\"\"%s\\chdman.exe\" extractraw -i \"%s\" -o tmp/raw.bin\"", exebasepath, argv[1]);
++			mkdir("tmp", 0755);
++			snprintf(systemcmd, sizeof(systemcmd), "chdman extractraw -i \"%s\" -o tmp/raw.bin", argv[1]);
+ 			system(systemcmd);
+ 			f = fopen("tmp/raw.bin", "rb");
+ 		}
+@@ -292,7 +292,7 @@
+ 				FILE *fOut = NULL;
+ 				if(has_basepath)
+ 				{
+-					sprintf(tmppath,"%s\\%s",gamebasepath,fOutName);
++					sprintf(tmppath,"%s/%s",gamebasepath,fOutName);
+ 					fOut = fopen(tmppath,"wb");
+ 				}
+ 				else
+@@ -335,9 +335,9 @@
+ 		puts("Cleaning up tmp struct...");
+ 		if(has_basepath)
+ 		{
+-			sprintf(tmppath, "%s\\tmp\\raw.bin", gamebasepath);
++			sprintf(tmppath, "%s/tmp/raw.bin", gamebasepath);
+ 			unlink(tmppath);
+-			sprintf(tmppath, "%s\\tmp", gamebasepath);
++			sprintf(tmppath, "%s/tmp", gamebasepath);
+ 			rmdir(tmppath);
+ 		}
+ 		else
