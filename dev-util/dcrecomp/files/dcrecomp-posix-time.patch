@@ -1,0 +1,22 @@
+--- a/src/platform/platform_sdl2.c
++++ b/src/platform/platform_sdl2.c
+@@ -5,6 +5,10 @@
+  * This is the bridge between the Dreamcast HAL and the host PC.
+  */
+ 
++#ifndef _WIN32
++#define _POSIX_C_SOURCE 200809L
++#endif
++
+ #include "recompiler/sh4_cpu.h"
+ #include "hal/dc_hardware.h"
+ #include <stdio.h>
+@@ -13,6 +17,8 @@
+ #ifdef _WIN32
+ #define WIN32_LEAN_AND_MEAN
+ #include <windows.h>
++#else
++#include <time.h>
+ #endif
+ 
+ /* Forward declarations - will use SDL2 when available */
