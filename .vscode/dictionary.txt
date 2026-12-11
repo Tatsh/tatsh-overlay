@@ -435,6 +435,7 @@ configurator
 conftest
 conntrack
 contentunderstanding
+contextlib
 contrib
 conv
 coopdx
@@ -731,6 +732,7 @@ dnfd
 dnfile
 dnjulek
 dnspython
+dobashcomp
 dobin
 docdir
 docinto
@@ -1183,6 +1185,7 @@ ghidrah
 ghidraorbis
 ghidratrace
 ghidriff
+ghwd
 gickup
 gidgethub
 gidgetlab
@@ -1221,6 +1224,7 @@ gobject
 gocloc
 godot
 goemon
+gogextract
 gomodule
 gomp
 gonetz
@@ -1363,6 +1367,7 @@ ilib
 imageio
 imagetool
 imaplib
+imerge
 imex
 imgui
 imguifiledialog
@@ -2084,6 +2089,7 @@ metroid
 mfusepy
 mgba
 mgree
+mhagger
 miao
 miasm
 michaeldfallen
@@ -3665,6 +3671,7 @@ yara
 yasm
 ycmd
 ycmd's
+yepoleb
 yetmorecode
 yifanlu
 ymfm
