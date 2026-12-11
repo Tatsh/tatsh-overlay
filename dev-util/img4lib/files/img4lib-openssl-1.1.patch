@@ -1,0 +1,15 @@
+--- a/libvfs/vfs_img4.c
++++ b/libvfs/vfs_img4.c
+@@ -2027,10 +2027,12 @@
+ 
+     rv = validate(img4, fd->type, args);
+ #if !defined(USE_CORECRYPTO) && !defined(USE_COMMONCRYPTO)
++#if OPENSSL_VERSION_NUMBER < 0x10100000L
+     EVP_cleanup();
+     ERR_remove_state(0);
+     CRYPTO_cleanup_all_ex_data();
+ #endif
++#endif
+ 
+     free(img4);
+     free(out.data);
