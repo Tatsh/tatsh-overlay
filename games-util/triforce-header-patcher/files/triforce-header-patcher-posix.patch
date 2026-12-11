@@ -1,0 +1,45 @@
+--- a/main.c
++++ b/main.c
+@@ -18,6 +18,8 @@
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
+ #include <unistd.h>
+ #include "sha1.h"
+ #include "staticVals.h"
+@@ -198,7 +200,7 @@
+ 		getBodySha1(f, 0x15000000, chksum);
+ 		if(isSha1of(chksum, gp_feb_14_06_chksum, "Mario Kart Arcade GP [Feb 14 2006 13:09:48]"))
+ 		{
+-			_chsize(fileno(f), 0x15000000); //windows only bleh
++			ftruncate(fileno(f), 0x15000000);
+ 			puts("Adjusted filesize!");
+ 			handleIso(f, gpHdr);
+ 		}
+@@ -211,7 +213,7 @@
+ 		getBodySha1(f, 0x15000000, chksum);
+ 		if(isSha1of(chksum, gp_feb_14_06_chksum, "Mario Kart Arcade GP [Feb 14 2006 13:09:48]"))
+ 		{
+-			_chsize(fileno(f), 0x15000000); //windows only bleh
++			ftruncate(fileno(f), 0x15000000);
+ 			puts("Adjusted filesize!");
+ 			handleIso(f, gpHdr);
+ 		}
+@@ -266,13 +268,13 @@
+ 		getBodySha1(f, 0x1CA1A400, chksum);
+ 		if(isSha1of(chksum, vs4jap_13e_chksum, "Virtua Striker 4 (Japan) [GDT-0013E]"))
+ 		{
+-			_chsize(fileno(f), 0x1CA1A400); //windows only bleh
++			ftruncate(fileno(f), 0x1CA1A400);
+ 			puts("Adjusted filesize!");
+ 			handleIso(f, vs4japHdr);
+ 		}
+ 		else if(isSha1of(chksum, vs4exp_15_chksum, "Virtua Striker 4 (Export) [GDT-0015]"))
+ 		{
+-			_chsize(fileno(f), 0x1CA1A400); //windows only bleh
++			ftruncate(fileno(f), 0x1CA1A400);
+ 			puts("Adjusted filesize!");
+ 			handleIso(f, vs4expHdr);
+ 		}
