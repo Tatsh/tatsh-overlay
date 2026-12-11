@@ -80,6 +80,7 @@ antonmedv
 anyio
 anyps
 anythingllm
+apascan
 apfs
 apksigner
 apktool
@@ -352,6 +353,7 @@ checkpath
 checkreqs
 cheevos
 cheke
+chewi
 chgr
 chishm
 chkconfig
@@ -1173,6 +1175,7 @@ getcwd
 getjar
 getjars
 gevent
+ggdb
 ggml
 ggml's
 gguf
@@ -1270,6 +1273,7 @@ gwenview
 hackerb
 hactool
 hajimes
+hammersuite
 hangul
 hankaku
 hanunoo
@@ -1325,6 +1329,8 @@ httplib
 httptoolkit
 httptools
 httpx
+hugepage
+hugetlbfs
 huggingface
 humanfriendly
 humanify
@@ -2911,6 +2917,7 @@ ronaldoussoren
 roni
 rootdir
 roundtrip
+rowhammer
 royshil
 rpcli
 rsdk
@@ -3330,10 +3337,12 @@ trac
 treetable
 trhodeos
 triangulator
+triforce
 trimpath
 trng
 trollrestore
 trollstore
+trrespass
 trustme
 truststore
 trzy
@@ -3624,6 +3633,7 @@ xemu
 xenos
 xenova
 xersa
+xerub
 xexloaderwv
 xexp
 xext
