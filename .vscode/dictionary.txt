@@ -348,7 +348,6 @@ chardet
 chatnet
 chatnets
 chdman
-checkconfig
 checkpath
 checkreqs
 cheevos
@@ -673,7 +672,6 @@ dinov
 dinsights
 dinstall
 directx
-diropts
 disasm
 disassemblies
 discid
@@ -814,7 +812,6 @@ dsdl
 dsfml
 dshadps
 dsirit
-dskip
 dslackw
 dspirv
 dsplit
@@ -1730,7 +1727,6 @@ libharu
 libhsl
 libiberty
 libiconv
-libidn
 libimagequant
 libimob
 libimobiledevice
@@ -1837,7 +1833,6 @@ libsystem
 libtasn
 libtatsu
 libtelnet
-libtermcap
 libtess
 libtheora
 libtinfo
@@ -1854,7 +1849,6 @@ libudev
 libultra
 libultraship
 libultraship's
-libunistring
 libunity
 libunwind
 liburing
@@ -1904,7 +1898,6 @@ lide
 lightcraft
 lightgun
 lightrec
-lighttpd
 liji
 limbu
 lindenb
@@ -1992,7 +1985,6 @@ macbookpro
 macemu
 macholib
 macii
-macvendor
 madler
 madpah
 magewell
@@ -2020,7 +2012,6 @@ mandaic
 mandarons
 mandiant
 maniuplate
-manpages
 manrajgrover
 mantech
 manualindexfile
@@ -2052,7 +2043,6 @@ mawen
 maxcountryman
 maxout
 maxperfwiz
-mbed
 mbedcrypto
 mbedtls
 mborgerson
@@ -2599,7 +2589,6 @@ postbuild
 postgrestools
 postinst
 postrm
-poststop
 posva
 potator
 ppccfg
@@ -2610,7 +2599,6 @@ preinst
 premake
 prerm
 preshed
-prestart
 pretrained
 println
 priv
@@ -2876,7 +2864,6 @@ resampy
 reshade
 resl
 resp
-respawn
 respx
 restapi
 restringer
@@ -3013,7 +3000,6 @@ segno
 sekrit
 sentencepiece
 seregonwar
-setc
 setfcap
 setframerate
 setgid
@@ -3558,12 +3544,10 @@ webdriverio
 webengine
 webgpu
 webhdfs
-webhome
 weblyzard
 webone
 webosbrew
 webp
-webroot
 webvtt
 werkzeug
 werror
