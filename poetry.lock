@@ -561,14 +561,14 @@ files = [
 
 [[package]]
 name = "portage"
-version = "3.0.83"
+version = "3.0.84"
 description = "Portage is the package management and distribution system for Gentoo"
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
 files = [
-    {file = "portage-3.0.83-py3-none-any.whl", hash = "sha256:25de95ad893cdf9abec2bf4d18217b3fc07756989c62d3e74bb1695cdf639402"},
-    {file = "portage-3.0.83.tar.gz", hash = "sha256:deac3ae1e03aea1ff09a0e831fa8d06e89bfc49440394b66ed6223338d5f9c4e"},
+    {file = "portage-3.0.84-py3-none-any.whl", hash = "sha256:380f081fc1018eee9760929535f5f0cf8b5d76c257081c2d3b0773c41f95c8d5"},
+    {file = "portage-3.0.84.tar.gz", hash = "sha256:bb0f3218bc6e75e1ffa5595388bbf1e483f32dc96f2d0995d495c0dcc1e15451"},
 ]
 
 [[package]]
