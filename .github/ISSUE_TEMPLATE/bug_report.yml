@@ -1,10 +1,10 @@
 body:
   - attributes:
       value: |
-        This overlay builds on the guru and pentoo overlays, so both must be enabled and synced. `eselect repository enable` does not sync, so run both commands:
+        This overlay builds on the guru and overlays, so both must be enabled and synced. `eselect repository enable` does not sync, so run both commands:
 
         ```sh
-        eselect repository enable guru pentoo tatsh-overlay
+        eselect repository enable guru tatsh-overlay
         emaint sync -a
         ```
 
@@ -105,7 +105,7 @@ body:
   - attributes:
       label: 'Checklist'
       options:
-        - label: 'The guru and pentoo overlays are enabled (`eselect repository enable guru pentoo`).'
+        - label: 'The guru overlay is enabled (`eselect repository enable guru`).'
           required: true
         - label: 'I synced all repositories (`emaint sync -a`) and the problem still happens.'
           required: true
