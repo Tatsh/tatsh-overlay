@@ -1,0 +1,64 @@
+diff -ru a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml	2026-12-19 06:01:01.002633541 -0500
++++ b/pyproject.toml	2026-12-19 06:01:01.017014467 -0500
+@@ -29,7 +29,6 @@
+ ]
+ dependencies = [
+     "niquests>=3.17.0",
+-    "orjson>=3.10.18",
+ ]
+ 
+ [[project.authors]]
+diff -ru a/src/niquests_mock/matchers.py b/src/niquests_mock/matchers.py
+--- a/src/niquests_mock/matchers.py	2026-12-19 06:01:01.002764164 -0500
++++ b/src/niquests_mock/matchers.py	2026-12-19 06:01:05.651429748 -0500
+@@ -1,3 +1,4 @@
++import json
+ import re
+ from collections.abc import Mapping, Sequence
+ from dataclasses import dataclass, field
+@@ -5,7 +6,6 @@
+ from typing import Any, cast, overload
+ from urllib.parse import parse_qs, urljoin, urlsplit
+ 
+-import orjson
+ from niquests.models import PreparedRequest
+ 
+ from niquests_mock.models import UNSET, UnsetType
+@@ -237,8 +237,8 @@
+     if actual is None:
+         return False
+     try:
+-        payload = orjson.loads(actual)
+-    except orjson.JSONDecodeError:
++        payload = json.loads(actual)
++    except (json.JSONDecodeError, UnicodeDecodeError):
+         return False
+     if callable(expected):
+         return bool(cast("Any", expected)(payload))
+diff -ru a/src/niquests_mock/responses.py b/src/niquests_mock/responses.py
+--- a/src/niquests_mock/responses.py	2026-12-19 06:01:01.002822890 -0500
++++ b/src/niquests_mock/responses.py	2026-12-19 06:01:01.016953717 -0500
+@@ -4,9 +4,9 @@
+ from http import HTTPStatus
+ from http.cookies import SimpleCookie
+ from io import BytesIO
++from json import dumps as json_dumps
+ from typing import Any, cast
+ 
+-import orjson
+ from niquests.cookies import RequestsCookieJar, cookiejar_from_dict, extract_cookies_to_jar
+ from niquests.models import AsyncResponse, PreparedRequest, Response
+ from niquests.packages import urllib3
+@@ -23,7 +23,10 @@
+     json: Any | UnsetType,
+ ) -> tuple[bytes | None, str | None]:
+     if json is not UNSET:
+-        return orjson.dumps(json), "application/json"
++        return (
++            json_dumps(json, ensure_ascii=False, separators=(",", ":")).encode(),
++            "application/json",
++        )
+     if text is not None:
+         return text.encode("utf-8"), "text/plain; charset=utf-8"
+     if isinstance(content, str):
