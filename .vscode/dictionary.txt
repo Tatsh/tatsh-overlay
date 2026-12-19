@@ -480,6 +480,7 @@ crossdev
 crossflash
 crossgen
 cryptopp
+cryptsetup
 cscs
 cspec
 csrbuilder
@@ -505,7 +506,6 @@ cuyler
 cxadc
 cxleveladj
 cxlevelmon
-cxnes
 cxxfilt
 cxxflags
 cxxopts
@@ -771,6 +771,7 @@ dorules
 dosbin
 dosbox
 doscript
+dosfstools
 dosym
 dotenv
 dother
@@ -899,6 +900,7 @@ eerror
 eeyore
 effectcraft
 efidecompress
+efitools
 eframe
 egencache
 egit
@@ -2507,7 +2509,6 @@ pegtl
 pehrson
 perfare
 perfectdark
-perilsensitive
 permerrors
 permuter
 petsafe
@@ -2958,6 +2959,7 @@ saurashtra
 saveweb
 savoirfairelinux
 sbclaude
+sbsigntools
 scanny
 scanx
 scei
@@ -3375,6 +3377,7 @@ ugaritic
 uiautomator
 uinput
 uips
+ukify
 ulostfiles
 umpv
 unalz
@@ -3466,6 +3469,7 @@ videoplayer
 vimfiles
 vimg
 vimrc
+virt
 virtualjaguar
 virtualx
 virtx
