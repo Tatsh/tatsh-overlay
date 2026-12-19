@@ -663,6 +663,7 @@ dhwview
 diag
 dialog
 dialogs
+dialout
 dicdir
 didix
 dilger
@@ -1089,7 +1090,6 @@ fonttools
 forestix
 foresto
 formatron
-fowner
 fowners
 foxcpp
 fpeel
@@ -1115,7 +1115,6 @@ frob
 frozendict
 fsclient
 fseek
-fsetid
 fseventsd
 fsmon
 fsrcnn
@@ -2134,7 +2133,6 @@ misshexa
 mistune
 miurahr
 mizo
-mknod
 mkorenkov
 mkwineprefix
 mlabbe
@@ -2462,7 +2460,6 @@ ouncecake
 owncast
 oxyromon
 oyvindln
-pacct
 pacho
 packagecache
 packagefiles
@@ -3002,15 +2999,11 @@ segno
 sekrit
 sentencepiece
 seregonwar
-setfcap
 setframerate
-setgid
 setnchannels
-setpcap
 setproctitle
 setsampwidth
 setsid
-setuid
 setuptools
 sezanzeb
 sflags
