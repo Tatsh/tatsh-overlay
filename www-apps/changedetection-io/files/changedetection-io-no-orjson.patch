@@ -1,0 +1,55 @@
+diff -ru a/changedetectionio/model/frozen.py b/changedetectionio/model/frozen.py
+--- a/changedetectionio/model/frozen.py	2026-12-19 06:12:48.428516647 -0500
++++ b/changedetectionio/model/frozen.py	2026-12-19 06:12:48.476191367 -0500
+@@ -19,10 +19,9 @@
+     schedule['monday']['enabled'] = False
+     watch['time_schedule_limit'] = schedule
+ """
++import json
+ import weakref
+ 
+-import orjson
+-
+ # Keys whose values are interned when set on a watch_base. Only add a key after confirming
+ # nothing mutates its value in place (grep for watch['key'][...] = / .update( / .append( etc.)
+ INTERNED_WATCH_KEYS = ('time_schedule_limit',)
+@@ -76,7 +75,7 @@
+     """
+     Return the shared read-only copy of a dict value, creating it on first sight.
+ 
+-    The pool key is the exact orjson serialisation, so key order and value types are part of
++    The pool key is the exact compact JSON serialisation, so key order and value types are part of
+     identity ({"enabled": 1} and {"enabled": true} stay distinct). The interned copy always
+     serialises byte-identically to the value it replaced, so watch.json is unchanged on disk.
+ 
+@@ -85,8 +84,8 @@
+     if type(value) is not dict:
+         return value
+     try:
+-        key = orjson.dumps(value)
+-    except (TypeError, orjson.JSONEncodeError):
++        key = json.dumps(value, ensure_ascii=False, separators=(',', ':'))
++    except (TypeError, ValueError):
+         return value
+ 
+     frozen = _pool.get(key)
+diff -ru a/changedetectionio/tests/unit/test_frozen_shared_values.py b/changedetectionio/tests/unit/test_frozen_shared_values.py
+--- a/changedetectionio/tests/unit/test_frozen_shared_values.py	2026-12-19 06:12:48.443612592 -0500
++++ b/changedetectionio/tests/unit/test_frozen_shared_values.py	2026-12-19 06:12:55.751001107 -0500
+@@ -8,8 +8,6 @@
+ import unittest
+ from copy import deepcopy
+ 
+-import orjson
+-
+ from changedetectionio.model import Watch, Tag
+ from changedetectionio.model.frozen import FrozenDict, intern_frozen, thaw
+ from changedetectionio import time_handler
+@@ -82,7 +80,6 @@
+     def test_serialises_byte_identical_to_the_plain_dict(self):
+         plain = _custom_schedule()
+         watch = _new_watch(time_schedule_limit=_custom_schedule())
+-        self.assertEqual(orjson.dumps(watch['time_schedule_limit']), orjson.dumps(plain))
+         self.assertEqual(json.dumps(watch['time_schedule_limit']), json.dumps(plain))
+         self.assertEqual(watch['time_schedule_limit'], plain)
+         self.assertIsInstance(watch['time_schedule_limit'], dict)

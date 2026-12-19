@@ -16,8 +16,8 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 # Optional and not packaged: gevent (SOCKETIO_MODE=gevent), pyppeteer-ng and pyppeteerstealth (the
-# Puppeteer fetcher), litellm and rank-bm25 (LLM features). orjson (deprecated in ::gentoo) only
-# speeds up JSON; the stdlib is used without it.
+# Puppeteer fetcher), litellm and rank-bm25 (LLM features). orjson is deprecated in ::gentoo; the
+# store falls back to the stdlib and the patch switches the rest to it.
 # The MCP server (authlib, mcp-types) loads on first use; mcp-types is not packaged.
 RDEPEND="acct-group/changedetection
 	acct-user/changedetection
@@ -79,6 +79,8 @@ RDEPEND="acct-group/changedetection
 	>=dev-python/validators-0.36[${PYTHON_USEDEP}]
 	>=dev-python/werkzeug-3.1.9[${PYTHON_USEDEP}]
 	>=dev-python/wtforms-3.3[${PYTHON_USEDEP}]"
+
+PATCHES=( "${FILESDIR}/${PN}-no-orjson.patch" )
 
 src_prepare() {
 	# Upstream pins exact versions and lists optional and test-only packages here; Portage handles
