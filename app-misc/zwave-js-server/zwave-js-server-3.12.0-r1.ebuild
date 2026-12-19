@@ -18,15 +18,24 @@ SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="strip"
 
-RDEPEND="net-libs/nodejs:="
+# acct-group in DEPEND: fowners in src_install needs the group on the build host.
+DEPEND="acct-group/zwave-js-server"
+RDEPEND="
+	acct-group/zwave-js-server
+	acct-user/zwave-js-server
+	net-libs/nodejs:=
+"
 
 src_install() {
 	nodejs-mod_src_install
 	fperms 0755 "/usr/$(get_libdir)/node_modules/${PN}/node_modules/@zwave-js/server/dist-cjs/bin/"{client,server}.js
 	dosym "../$(get_libdir)/node_modules/${PN}/node_modules/@zwave-js/server/dist-cjs/bin/client.js" /usr/bin/zwave-client
 	dosym "../$(get_libdir)/node_modules/${PN}/node_modules/@zwave-js/server/dist-cjs/bin/server.js" /usr/bin/zwave-server
+	# Holds the network security keys once configured: readable by the service only.
 	insinto /etc
+	insopts -m 0640
 	doins "${FILESDIR}/${PN}.config.js"
+	fowners root:zwave-js-server "/etc/${PN}.config.js"
 	systemd_newunit "${FILESDIR}/${PN}.service" "${PN}@.service"
 }
 
@@ -35,6 +44,12 @@ pkg_postinst() {
 	elog "You need to set up security keys. See"
 	elog "${PN}.keys.js.example in the documentation directory for more"
 	elog "information."
+	elog
+	elog "The service runs as user ${PN}. An existing, modified"
+	elog "/etc/${PN}.config.js keeps its old mode (it holds the network keys):"
+	elog
+	elog "  chown root:${PN} /etc/${PN}.config.js"
+	elog "  chmod 0640 /etc/${PN}.config.js"
 	elog
 	elog "systemd: To create the service, the device path must be specified"
 	elog "with systemd-escape:"
