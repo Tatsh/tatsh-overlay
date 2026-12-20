@@ -57,7 +57,7 @@ RDEPEND="
 		>=media-libs/mutagen-1.48.1[${PYTHON_USEDEP}]
 	)
 	string? (
-		>=dev-python/pyyaml-6.0.4[${PYTHON_USEDEP}]
+		>=dev-python/pyyaml-6.0.3[${PYTHON_USEDEP}]
 		>=dev-python/unidecode-1.4.0[${PYTHON_USEDEP}]
 		>=net-misc/yt-dlp-2026.11.23[${PYTHON_USEDEP}]
 	)
