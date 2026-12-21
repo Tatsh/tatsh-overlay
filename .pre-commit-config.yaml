@@ -43,7 +43,7 @@ repos:
         files: '^scripts/'
         id: 'ruff-check'
     repo: 'https://github.com/astral-sh/ruff-pre-commit'
-    rev: 'v0.17.7'
+    rev: 'v0.17.8'
   - hooks:
       - files: '^scripts/'
         id: 'yapf'
@@ -61,7 +61,7 @@ repos:
         files: '^scripts/'
         id: 'mypy'
     repo: 'https://github.com/pre-commit/mirrors-mypy'
-    rev: 'v2.4.1'
+    rev: 'v2.5.0'
   - hooks:
       # Ebuilds and eclasses have no file type that pre-commit recognises, so match the files that
       # `yarn shellcheck` checks.
@@ -70,7 +70,7 @@ repos:
         types:
           - 'text'
     repo: 'https://github.com/shellcheck-py/shellcheck-py'
-    rev: 'v0.11.0.1-1'
+    rev: 'v0.12.0.1'
   - hooks:
       - id: 'check-github-actions'
       - id: 'check-github-workflows'
@@ -90,4 +90,4 @@ repos:
         id: 'markdownlint-cli2'
         language_version: 'system'
     repo: 'https://github.com/DavidAnson/markdownlint-cli2'
-    rev: 'v0.24.2'
+    rev: 'v0.25.0'
