@@ -44,7 +44,7 @@ src_prepare() {
 src_test() {
 	# The suite is run_all (TAP), behind a custom target that shadows CTest's. Only
 	# run_all is copied to the build tree; the harness finds tasksh at ../src.
-	cp -r "${S}"/test/{basetest,simpletap,*.t} "${BUILD_DIR}/test/" || die
+	cp -R "${S}"/test/{basetest,simpletap,*.t} "${BUILD_DIR}/test/" || die
 	# The harness predates Python 3.9, and run_all counts a test it cannot start
 	# as nothing run, not as a failure.
 	sed -i -e "1s|python2\\.7|${EPYTHON}|" -e 's/assertRegexpMatches/assertRegex/' \
