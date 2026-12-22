@@ -579,7 +579,6 @@ ddarling
 ddatadir
 ddefault
 ddethrace
-ddeveloper
 ddgr
 ddie
 ddisable
@@ -785,7 +784,6 @@ dpdfjs
 dpir
 dplatform
 dpng
-dport
 dpost
 dprefer
 dproject
@@ -2051,6 +2049,7 @@ mbrt
 mcpu
 mdcomp
 mdpdf
+mdrtool
 mdstool
 mdutils
 meanalyzer
@@ -2155,7 +2154,6 @@ mori
 mors
 mosquitto
 mousabaker
-movableink
 moviepy
 mpdecimal
 mpfr
@@ -2521,7 +2519,6 @@ pgweb
 phags
 phagspa
 phail
-phantomjs
 phasher
 phhusson
 phoboslab
@@ -2760,12 +2757,9 @@ qtkeychain
 qtlauncher
 qtmin
 qtmultimedia
-qtpositioning
-qtsensors
 qtserialport
 qtshadertools
 qtsvg
-qttestbrowser
 qttools
 qtutilities
 qtutils
