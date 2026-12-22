@@ -2992,6 +2992,7 @@ seatools
 sebastianbiallas
 seccomp
 secp
+secureboot
 seekable
 seemoo
 segfaults
