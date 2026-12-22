@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{10..15} )
+PYTHON_COMPAT=( python3_{11..15} )
 
 PYPI_VERIFY_REPO="https://github.com/Tatsh/wiswa-typing"
 
@@ -20,4 +20,4 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-RDEPEND=">=dev-python/typing-extensions-4.15.0[${PYTHON_USEDEP}]"
+RDEPEND=">=dev-python/typing-extensions-4.16.0[${PYTHON_USEDEP}]"
