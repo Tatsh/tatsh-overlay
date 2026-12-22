@@ -76,7 +76,7 @@ src_prepare() {
 
 	# A wrap-git source is only patched when meson downloads it.
 	mv "${WORKDIR}/quickjs-${QUICKJS_COMMIT}" subprojects/quickjs || die
-	cp -r subprojects/packagefiles/quickjs/. subprojects/quickjs/ || die
+	cp -R subprojects/packagefiles/quickjs/. subprojects/quickjs/ || die
 	local patch patches
 	patches=$(sed -n 's/^diff_files = //p' subprojects/quickjs.wrap) || die
 	pushd subprojects/quickjs >/dev/null || die
