@@ -23,6 +23,9 @@ PATCHES=(
 )
 
 src_prepare() {
+	# Since fmt 12.2, <fmt/core.h> no longer provides fmt::format.
+	sed -i 's|<fmt/core[.]h>|<fmt/format.h>|g' src/*/*.cpp test/main.cpp || die
+
 	# shellcheck disable=SC2016
 	sed -re 's/@\$\(C(XX|C)/$(C\1/g' -i makefile || die
 	default
