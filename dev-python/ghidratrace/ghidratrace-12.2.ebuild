@@ -25,7 +25,7 @@ RDEPEND="
 BDEPEND="~dev-util/ghidra-${PV}"
 
 src_unpack() {
-	cp -r "${BROOT}/opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/pypkg" "${S}" || die
+	cp -R "${BROOT}/opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/pypkg" "${S}" || die
 	# Prebuilt wheel.
 	rm -r "${S}/dist" || die
 }
