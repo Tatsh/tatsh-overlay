@@ -137,5 +137,5 @@ src_install() {
 	cmake_src_install
 	local libdir
 	libdir=$(get_libdir)
-	rm -fR "${D}/usr/include" "${D}/usr/${libdir:?}" || die
+	rm -fR "${D:?}/usr/include" "${D}/usr/${libdir:?}" || die
 }
