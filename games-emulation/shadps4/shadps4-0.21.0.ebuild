@@ -121,7 +121,7 @@ src_prepare() {
 		local launcher="${WORKDIR}/shadps4-qtlauncher-${QTLAUNCHER_SHA}"
 		pushd "${launcher}" > /dev/null || die
 		rmdir externals/{spdlog,volk} || die
-		cp -r "${S}/externals/spdlog" externals/spdlog || die
+		cp -R "${S}/externals/spdlog" externals/spdlog || die
 		mv "${WORKDIR}/volk-${VOLK_SHA}" externals/volk || die
 		eapply "${FILESDIR}/${PN}-qtlauncher-system-libs.patch"
 		popd > /dev/null || die
