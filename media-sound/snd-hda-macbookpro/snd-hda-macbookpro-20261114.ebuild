@@ -31,7 +31,7 @@ src_prepare() {
 	[[ -f ${KV_DIR}/sound/hda/codecs/cirrus/cs8409.c ]] ||
 		die "${KV_DIR} does not contain sound/hda sources"
 	mkdir build || die
-	cp -r "${KV_DIR}/sound/hda" build/ || die
+	cp -R "${KV_DIR}/sound/hda" build/ || die
 	find build/hda \( -name '*.o' -o -name '*.ko' -o -name '*.mod*' -o -name '.*.cmd' \
 		-o -name modules.order \) -delete || die
 
