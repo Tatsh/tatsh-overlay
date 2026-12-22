@@ -58,9 +58,9 @@ src_install() {
 	rm client/build/flame.css || die
 
 	dodir "${app}"
-	cp -r api.js server.js Socket.js Sockets.js controllers db middleware models routes utils \
+	cp -R api.js server.js Socket.js Sockets.js controllers db middleware models routes utils \
 		node_modules package.json "${ED}${app}/" || die
-	cp -r client/build "${ED}${app}/public" || die
+	cp -R client/build "${ED}${app}/public" || die
 
 	# Flame writes its config, database and uploads to data/, and the custom CSS
 	# to public/flame.css. Startup copies data/flame.css over public/flame.css
