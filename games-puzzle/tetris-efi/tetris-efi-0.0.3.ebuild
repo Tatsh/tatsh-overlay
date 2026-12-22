@@ -21,10 +21,8 @@ DEPEND="
 "
 
 src_configure() {
-	# Linked with a raw ld -shared, so LTO objects cannot be used. Host ISA
-	# extensions such as AVX are not enabled by firmware.
+	# Linked with a raw ld -shared, so LTO objects cannot be used.
 	filter-lto
-	filter-flags '-march=*' '-mtune=*'
 	local mycmakeargs=(
 		-DBUILD_ISO=OFF
 		-DBUILD_TESTS="$(usex test)"
