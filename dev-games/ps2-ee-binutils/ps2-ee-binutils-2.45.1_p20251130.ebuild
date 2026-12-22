@@ -67,6 +67,6 @@ src_install() {
 	# Unprefixed files that would collide with the host toolchain.
 	rm -r "${ED}"/usr/{lib*/bfd-plugins,share/info} || die
 	if use gdb; then
-		rm -r "${ED}/usr/include" || die
+		rm -r "${ED:?}/usr/include" || die
 	fi
 }
