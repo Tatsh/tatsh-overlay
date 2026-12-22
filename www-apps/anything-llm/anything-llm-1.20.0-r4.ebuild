@@ -127,7 +127,7 @@ src_install() {
 
 	dodir "${app}"
 	for d in server collector; do
-		cp -r "${d}" "${ED}${app}/" || die
+		cp -R "${d}" "${ED}${app}/" || die
 	done
 	find "${ED}${app}" -maxdepth 2 \( -name '.*' -o -name yarn.lock -o -name nodemon.json \
 		-o -name 'eslint.config.*' -o -name jsconfig.json \) -delete || die
