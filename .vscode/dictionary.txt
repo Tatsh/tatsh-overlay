@@ -718,6 +718,9 @@ dlus
 dlzfse
 dlzma
 dmakeandplay
+dmbedcrypto
+dmbedtls
+dmbedx
 dmdutil
 dmediafoundation
 dmeshopt
@@ -1743,6 +1746,8 @@ libluv
 libmad
 libmalloc
 libmbedcrypto
+libmbedtls
+libmbedx
 libmdpdf
 libmicrohttpd
 libmnl
