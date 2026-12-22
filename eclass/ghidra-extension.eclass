@@ -324,7 +324,7 @@ _ghidra-extension_build_module() {
 			-classpath "${classpath}" "${sources[@]}"
 	fi
 
-	[[ -d src/main/resources ]] && { cp -r src/main/resources/. "${classes}" || die; }
+	[[ -d src/main/resources ]] && { cp -R src/main/resources/. "${classes}" || die; }
 
 	if [[ -d src/main/help/help ]]; then
 		local -x JAVA_HOME XDG_CACHE_HOME="${T}/cache" XDG_CONFIG_HOME="${T}/config" XDG_STATE_HOME="${T}/state"
@@ -346,7 +346,7 @@ _ghidra-extension_build_module() {
 		edo java -cp "${classpath}" help.GHelpBuilder \
 			-n "${GHIDRA_EXT_NAME}" -o "${classes}/help" \
 			-hp "$(IFS=:; echo "${dep_help[*]}")" src/main/help/help
-		cp -r src/main/help/help/. "${classes}/help" || die
+		cp -R src/main/help/help/. "${classes}/help" || die
 
 		# The full-text search index, which GHelpBuilder does not produce.
 		local javahelp
@@ -627,7 +627,7 @@ ghidra-extension_src_test() {
 		ejavac -d "${classes}" -encoding UTF-8 -proc:none -classpath "${classpath}" \
 			"${java_sources[@]}"
 	fi
-	[[ -d ${tests}/resources ]] && { cp -r "${tests}/resources/." "${classes}" || die; }
+	[[ -d ${tests}/resources ]] && { cp -R "${tests}/resources/." "${classes}" || die; }
 
 	local -x JAVA_HOME XDG_CACHE_HOME="${T}/cache" XDG_CONFIG_HOME="${T}/config" XDG_STATE_HOME="${T}/state"
 	local -x _JAVA_OPTIONS="-Djava.io.tmpdir=${T} -Djava.awt.headless=true"
