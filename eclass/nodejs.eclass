@@ -416,7 +416,7 @@ enpm_install() {
 
     for f in ${nodejs_files}; do
         if [[ -e "${f}" ]]; then
-            cp -r "${f}" "${ED}/${module_path}" || die "Failed to copy ${f}"
+            cp -R "${f}" "${ED}/${module_path}" || die "Failed to copy ${f}"
         fi
     done
 
