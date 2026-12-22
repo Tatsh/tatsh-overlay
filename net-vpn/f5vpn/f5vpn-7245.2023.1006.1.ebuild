@@ -34,7 +34,7 @@ src_install() {
 	insinto /usr/share/dbus-1/services
 	doins "com.f5.${PN}.service"
 	mkdir -p "${D}/opt" || die
-	cp -r opt/f5 "${D}/opt" || die
+	cp -R opt/f5 "${D}/opt" || die
 	fcaps cap_kill opt/f5/vpn/f5vpn
 	fperms 4755 /opt/f5/vpn/svpn
 }
