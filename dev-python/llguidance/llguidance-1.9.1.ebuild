@@ -398,7 +398,7 @@ src_configure() {
 src_test() {
 	# Run the tests from a copy: in python/ the source package, which lacks the
 	# extension, would shadow the built one.
-	cp -r python/torch_tests "${T}/" || die
+	cp -R python/torch_tests "${T}/" || die
 	local tests="${T}/torch_tests"
 	local EPYTEST_IGNORE=(
 		# Download tokenizers from the Hugging Face hub and OpenAI.
