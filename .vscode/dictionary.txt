@@ -33,6 +33,7 @@ aiofiles
 aiohttp
 aioimaplib
 aiomisc
+aiomysql
 aiosmtplib
 aiosqlite
 airtap
@@ -128,6 +129,7 @@ astdr
 astrelsky
 asyncer
 asyncio
+asyncpg
 atauenis
 atexit
 atomicparsley
@@ -307,6 +309,7 @@ catimg
 catus
 cbindgen
 cblas
+cbor
 cbuild
 ccbin
 ccflags
@@ -3125,6 +3128,7 @@ sqlalchemy
 sqlar
 sqlfluff
 sqlitedict
+sqlmodel
 squirreljme
 srmd
 sronsse
@@ -3187,6 +3191,7 @@ superg
 supergrafx
 supp
 suppre
+surfside
 svcname
 svkaiser
 svpn
@@ -3535,6 +3540,7 @@ wcwidth
 wdeclaration
 wdhyzbi
 wdio
+webauthn
 webcrack
 webcrack's
 webdav
