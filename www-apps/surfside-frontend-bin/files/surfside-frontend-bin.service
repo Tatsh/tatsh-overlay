@@ -1,0 +1,23 @@
+[Unit]
+Description=surfside web frontend
+Documentation=https://surfside.readthedocs.org
+After=network.target
+
+[Service]
+User=surfside
+Group=surfside
+Environment=NODE_ENV=production
+EnvironmentFile=-/etc/surfside/frontend.conf
+ExecStart=/usr/bin/surfside-frontend
+# Next.js exits with 143 on SIGTERM.
+SuccessExitStatus=143
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+CacheDirectory=surfside-frontend-bin
+CacheDirectoryMode=0750
+
+[Install]
+WantedBy=multi-user.target

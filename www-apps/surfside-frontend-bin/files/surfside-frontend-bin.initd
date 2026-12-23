@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+if [ -f /etc/surfside/frontend.conf ]; then
+	set -a
+	. /etc/surfside/frontend.conf
+	set +a
+fi
+
+description="surfside web frontend"
+command=/usr/bin/surfside-frontend
+command_background=yes
+command_user="surfside:surfside"
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/var/log/${RC_SVCNAME}.log"
+error_log="/var/log/${RC_SVCNAME}.log"
+
+export NODE_ENV=production
+
+depend() {
+	need net
+	use surfside
+}
+
+start_pre() {
+	checkpath -d -o surfside:surfside -m 0750 /var/cache/surfside-frontend-bin
+	checkpath -f -o surfside:surfside -m 0640 "${output_log}"
+}
