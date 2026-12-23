@@ -1,0 +1,26 @@
+[Unit]
+Description=surfside API server
+Documentation=https://surfside.readthedocs.org
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=surfside
+Group=surfside
+# platformdirs puts the database in /var/lib/surfside and the HTTP cache in /var/cache/surfside.
+# Without github-token in config.toml, the keyring would need a desktop session.
+Environment=XDG_DATA_HOME=/var/lib XDG_CACHE_HOME=/var/cache PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring SURFSIDE_BACKEND_HOST=127.0.0.1 SURFSIDE_BACKEND_PORT=8000
+EnvironmentFile=-/etc/surfside/backend.conf
+ExecStart=/usr/bin/surfside-backend -c /etc/surfside/config.toml -H ${SURFSIDE_BACKEND_HOST} -p ${SURFSIDE_BACKEND_PORT}
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+StateDirectory=surfside
+StateDirectoryMode=0750
+CacheDirectory=surfside
+CacheDirectoryMode=0750
+
+[Install]
+WantedBy=multi-user.target

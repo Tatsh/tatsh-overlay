@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+if [ -f /etc/surfside/backend.conf ]; then
+	. /etc/surfside/backend.conf
+fi
+
+description="surfside API server"
+command=/usr/bin/surfside-backend
+command_args="-c /etc/surfside/config.toml -H ${SURFSIDE_BACKEND_HOST:-127.0.0.1} -p ${SURFSIDE_BACKEND_PORT:-8000}"
+command_background=yes
+command_user="surfside:surfside"
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/var/log/${RC_SVCNAME}.log"
+error_log="/var/log/${RC_SVCNAME}.log"
+
+export XDG_DATA_HOME=/var/lib XDG_CACHE_HOME=/var/cache
+export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
+
+depend() {
+	need net
+	use postgresql mysql
+}
+
+start_pre() {
+	checkpath -d -o surfside:surfside -m 0750 /var/lib/surfside /var/cache/surfside
+	checkpath -f -o surfside:surfside -m 0640 "${output_log}"
+}

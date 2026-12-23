@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<use>
+		<flag name="postgres">Support PostgreSQL databases with <pkg>dev-python/asyncpg</pkg></flag>
+	</use>
+	<upstream>
+		<bugs-to>https://github.com/Tatsh/surfside/issues</bugs-to>
+		<doc>https://surfside.readthedocs.org</doc>
+		<remote-id type="github">Tatsh/surfside</remote-id>
+		<remote-id type="pypi">surfside</remote-id>
+	</upstream>
+</pkgmetadata>

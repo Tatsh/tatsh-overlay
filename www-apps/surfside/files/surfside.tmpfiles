@@ -1,0 +1,3 @@
+d /var/lib/surfside 0750 surfside surfside -
+d /var/cache/surfside 0750 surfside surfside -
+z /etc/surfside/config.toml 0640 root surfside -
