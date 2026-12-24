@@ -475,6 +475,7 @@ crcmod
 createdb
 createuser
 creds
+credstore
 crfsuite
 cristoper
 crlbuilder
