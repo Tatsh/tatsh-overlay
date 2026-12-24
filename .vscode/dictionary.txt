@@ -1687,6 +1687,7 @@ libcody's
 libconfig
 libcpptrace
 libcrypt
+libcrypto
 libcst
 libcxx
 libcxxabi
@@ -2996,6 +2997,7 @@ screencode
 scribam
 scrn
 scruffington
+sctp
 scumm
 scummvm
 sdcc
