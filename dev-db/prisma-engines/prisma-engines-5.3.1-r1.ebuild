@@ -15,15 +15,19 @@ declare -A GIT_CRATES=(
 	[tokio-postgres]='https://github.com/prisma/rust-postgres;429e76047f28e64761ad63bc6cc9335c3d3337b5;rust-postgres-%commit%/tokio-postgres'
 )
 
-inherit cargo
+inherit cargo edo
 
 # The commit @prisma/engines-version 5.3.1 names; the client checks it.
 ENGINES_COMMIT="61e140623197a131c2a6189271ffee05a7aa9a59"
+# openssl-sys 0.9.91 rejects OpenSSL 4, so the engines link against dev-libs/openssl-compat:3,
+# which installs no headers. These come from the same release, configured but not built.
+OPENSSL_PV="3.6.5"
 
 DESCRIPTION="Prisma's database engines"
 HOMEPAGE="https://github.com/prisma/prisma-engines"
 SRC_URI="https://github.com/prisma/prisma-engines/archive/${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/Tatsh/tatsh-overlay/releases/download/__distfiles__/${P}-crates.tar.xz
+	https://github.com/openssl/openssl/releases/download/openssl-${OPENSSL_PV}/openssl-${OPENSSL_PV}.tar.gz
 	${CARGO_CRATE_URIS}"
 
 LICENSE="Apache-2.0"
@@ -35,10 +39,11 @@ KEYWORDS="~amd64"
 # The tests need live database servers.
 RESTRICT="test"
 
-DEPEND="dev-libs/openssl:=
+DEPEND="dev-libs/openssl-compat:3
 	virtual/zlib"
 RDEPEND="${DEPEND}"
-BDEPEND="virtual/pkgconfig"
+BDEPEND="dev-lang/perl
+	virtual/pkgconfig"
 
 QA_FLAGS_IGNORED="usr/bin/schema-engine usr/lib.*/prisma-engines/.*"
 
@@ -58,6 +63,25 @@ src_prepare() {
 	sed -e 's/#!\[deny(unsafe_code, warnings, /#![deny(unsafe_code, /' \
 		-i libs/user-facing-errors/src/lib.rs || die
 	sed -e '/^\[profile.release\]/,/^\[/{/^\(lto\|codegen-units\|opt-level\)/d}' -i Cargo.toml || die
+}
+
+src_configure() {
+	# Only the generated headers are needed. Features the compat library may lack depending on its
+	# USE flags are disabled, so the bindings never use symbols it does not have.
+	pushd "${WORKDIR}/openssl-${OPENSSL_PV}" > /dev/null || die
+	edo perl Configure linux-x86_64 no-docs no-tests no-rfc3779 no-sctp no-weak-ssl-ciphers no-zlib
+	emake build_generated
+	popd > /dev/null || die
+	export OPENSSL_INCLUDE_DIR="${WORKDIR}/openssl-${OPENSSL_PV}/include"
+
+	# Link against the compat libraries rather than the OpenSSL 4 libssl.so and libcrypto.so.
+	export OPENSSL_LIB_DIR="${T}/openssl-compat"
+	mkdir -p "${OPENSSL_LIB_DIR}" || die
+	local lib
+	for lib in crypto ssl; do
+		ln -s "${ESYSROOT}/usr/$(get_libdir)/lib${lib}.so.3" "${OPENSSL_LIB_DIR}/lib${lib}.so" || die
+	done
+	cargo_src_configure
 }
 
 src_compile() {
