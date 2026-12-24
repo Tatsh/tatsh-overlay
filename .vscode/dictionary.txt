@@ -125,6 +125,7 @@ asmflags
 asmlnk
 asottile
 assimp
+assocs
 astc
 astdr
 astrelsky
@@ -224,6 +225,7 @@ binutils
 binv
 birefnet
 bisqwit
+bisyncd
 bitarray
 bitbubsy
 bitcode
@@ -485,11 +487,13 @@ crontabs
 crossdev
 crossflash
 crossgen
+cryptenroll
 cryptopp
 cryptsetup
 cscs
 cspec
 csrbuilder
+cssq
 cstdint
 cstring
 csvlens
@@ -539,6 +543,7 @@ darlingserver
 darm
 darrenburns
 dasbus
+dashcam
 dask
 dataclass
 dataclasses
@@ -1149,6 +1154,7 @@ gamedat
 gamedata
 gamedefs
 gamemode
+gamescope
 gbcompress
 gbdk
 gbdk's
@@ -1334,6 +1340,7 @@ hrtf
 hrydgard
 hsluv
 htile
+htmltree
 httplib
 httptoolkit
 httptools
@@ -1385,6 +1392,7 @@ imagetool
 imaplib
 imerge
 imex
+imgbb
 imgui
 imguifiledialog
 implemnting
@@ -1540,6 +1548,7 @@ kayah
 kayahli
 kbnf
 kcompletion
+kconfig
 kcoreaddons
 kddockwidgets
 kdebug
@@ -1974,6 +1983,7 @@ luaver
 luca
 lucide
 ludev
+luks
 lunasvg
 lusb
 lutro
@@ -2206,6 +2216,7 @@ museval
 musicbrainzngs
 muvs
 muvsfunc
+mvid
 mvsfunc
 mvtools
 mwcap
