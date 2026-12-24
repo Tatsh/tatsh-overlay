@@ -65,6 +65,11 @@ python_install_all() {
 pkg_postinst() {
 	# Makes config.toml readable by the surfside group. It holds secrets.
 	tmpfiles_process "${PN}.conf"
+
+	elog "With systemd, the chat endpoint can take its Anthropic API key from an encrypted credential:"
+	elog "  systemd-ask-password -n 'Anthropic API key:' |"
+	elog "    systemd-creds encrypt --name=surfside.anthropic-api-key - \\"
+	elog "      /etc/credstore.encrypted/surfside.anthropic-api-key"
 }
 
 EPYTEST_PLUGINS=( pytest-{asyncio,mock} )

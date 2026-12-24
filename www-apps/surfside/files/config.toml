@@ -9,4 +9,5 @@
 # Generate with:
 #   python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())'
 # secret-key = ""
-# database-url = "postgresql+asyncpg://surfside@localhost/surfside"
+# Over the Unix socket, so pg_hba.conf peer auth needs no password:
+# database-url = "postgresql+asyncpg://surfside@/surfside?host=/run/postgresql"
