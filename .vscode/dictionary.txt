@@ -76,6 +76,7 @@ angrylion
 anicraft
 aniso
 ansilogs
+anthropics
 antoniovazquezblanco
 antonmedv
 anyio
@@ -1321,6 +1322,7 @@ hlsl
 hlslpp
 hmac
 hmong
+homeassistant
 honor
 horsicq
 hotbird
@@ -3141,6 +3143,7 @@ sslpsk
 sslvpn
 ssource
 stadev
+standardwebhooks
 standup
 starkits
 starlette
@@ -3157,6 +3160,7 @@ stdlib
 stdthread
 stdump
 stdump's
+stdy
 stenerud
 stepmania
 stfc
