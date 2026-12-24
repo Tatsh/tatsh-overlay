@@ -1,13 +1,10 @@
 # surfside configuration. See surfside(1) or https://surfside.readthedocs.org for every key.
-# Keys use dashes. The database defaults to /var/lib/surfside/web.sqlite.
+# Keys use dashes. The database defaults to /var/lib/surfside/web.sqlite. Secrets go in
+# secrets.toml; surfside refuses to start if they are here.
 [tool.surfside]
-# github-token = ""
 # github-username = ""
 # origins = ["https://status.example.com"]
 # rp-id = "status.example.com"
 # public-url = "https://status.example.com"
-# Generate with:
-#   python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())'
-# secret-key = ""
 # Over the Unix socket, so pg_hba.conf peer auth needs no password:
 # database-url = "postgresql+asyncpg://surfside@/surfside?host=/run/postgresql"

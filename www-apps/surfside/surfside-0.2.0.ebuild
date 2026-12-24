@@ -59,17 +59,16 @@ python_install_all() {
 	systemd_dounit "${FILESDIR}/${PN}.service"
 	newtmpfiles "${FILESDIR}/${PN}.tmpfiles" "${PN}.conf"
 	insinto /etc/surfside
-	doins "${FILESDIR}/backend.conf" "${FILESDIR}/config.toml"
+	doins "${FILESDIR}/backend.conf" "${FILESDIR}/config.toml" "${FILESDIR}/secrets.toml"
 }
 
 pkg_postinst() {
-	# Makes config.toml readable by the surfside group. It holds secrets.
+	# Makes config.toml and secrets.toml readable by the surfside group. secrets.toml holds secrets.
 	tmpfiles_process "${PN}.conf"
 
-	elog "With systemd, the chat endpoint can take its Anthropic API key from an encrypted credential:"
-	elog "  systemd-ask-password -n 'Anthropic API key:' |"
-	elog "    systemd-creds encrypt --name=surfside.anthropic-api-key - \\"
-	elog "      /etc/credstore.encrypted/surfside.anthropic-api-key"
+	elog "With systemd, surfside.service reads its secrets from the encrypted credential"
+	elog "/etc/credstore.encrypted/surfside.secrets.toml and does not start without it."
+	elog "See /etc/surfside/secrets.toml for how to create it."
 }
 
 EPYTEST_PLUGINS=( pytest-{asyncio,mock} )
