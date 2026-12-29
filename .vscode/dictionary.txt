@@ -247,6 +247,7 @@ bmcfee
 bnes
 bomberman
 bomutils
+bootx
 boringssl
 botan
 botfactory
@@ -2832,6 +2833,7 @@ reagento
 realcugan
 realesrgan
 realsr
+rebios
 recomp
 recompiler
 recordingsdir
@@ -3007,6 +3009,7 @@ sdkharness
 sdksrc
 sdlflags
 sdlpop
+seabios
 seatools
 sebastianbiallas
 seccomp
