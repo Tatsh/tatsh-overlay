@@ -2136,6 +2136,7 @@ miguelgrinberg
 mikebrady
 miketeo
 mikke
+mikolalysenko
 mildsunrise
 milolib
 mimalloc
@@ -2832,6 +2833,7 @@ rarfile
 raspberrypi
 ratarmount
 ratarmountcore
+ratnes
 raviqqe
 rawio
 rcheevos
@@ -3285,6 +3287,7 @@ termcolor
 terminaltables
 terryso
 testdata
+testflags
 testfloat
 testformatter
 testkit
