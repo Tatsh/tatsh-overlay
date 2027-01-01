@@ -1,0 +1,118 @@
+Libraries belong in LDLIBS and include paths in CPPFLAGS: a user-set LDFLAGS or
+CFLAGS replaced the ?= defaults and dropped -lz and -I../exact.
+
+--- a/tools/lift/abs/Makefile
++++ b/tools/lift/abs/Makefile
+@@ -1,6 +1,6 @@
+ CC ?= cc
+ CFLAGS ?= -O3 -Wall -Wextra -std=gnu11
+-LDFLAGS ?= -lpthread
++LDLIBS += -lpthread
+ OUT ?= ../../../build/lift-abs
+ EXACT_DIR ?= ../exact
+ 
+@@ -39,10 +39,10 @@
+ 	$(CC) $(CFLAGS) -c -o $@ cert_check.c
+ 
+ $(OUT)/lift_abs: $(OUT)/main.o $(OUT)/cert_gen.o $(OUT)/part_cert.o $(OUT)/rom.o $(OUT)/step.o $(OUT)/exact_lift.o
+-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS)
+ 
+ $(OUT)/lift_abs_check: $(OUT)/cert_check.o $(OUT)/rom.o $(OUT)/step.o
+-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS)
+ 
+ clean:
+ 	rm -f $(OUT)/rom.o $(OUT)/step.o $(OUT)/exact_lift.o $(OUT)/cert_gen.o $(OUT)/part_cert.o \
+--- a/tools/lift/attack/Makefile
++++ b/tools/lift/attack/Makefile
+@@ -1,7 +1,8 @@
+ CC ?= cc
+ # gnu11, not c11: glibc hides clock_gettime and CLOCK_MONOTONIC under strict c11.
+-CFLAGS ?= -O3 -Wall -Wextra -std=gnu11 -I../exact -I../gap
+-LDFLAGS ?= -lz -pthread
++CFLAGS ?= -O3 -Wall -Wextra -std=gnu11
++CPPFLAGS += -I../exact -I../gap
++LDLIBS += -lz -pthread
+ OUT ?= .
+ 
+ EXACT_DIR = ../exact
+@@ -17,39 +18,39 @@
+ 
+ $(OUT)/exact_lift.o: $(EXACT_DIR)/lift.c $(EXACT_DIR)/lift.h
+ 	@mkdir -p $(OUT)
+-	$(CC) $(CFLAGS) -c -o $@ $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ $(OUT)/exact_pad.o: $(EXACT_DIR)/pad.c $(EXACT_DIR)/pad.h $(EXACT_DIR)/lift.h
+ 	@mkdir -p $(OUT)
+-	$(CC) $(CFLAGS) -c -o $@ $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ $(OUT)/gap_lifted.o: $(GAP_DIR)/lifted.c $(GAP_DIR)/lifted.h
+ 	@mkdir -p $(OUT)
+-	$(CC) $(CFLAGS) -c -o $@ $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ $(OUT)/safety.o: safety.c safety.h $(EXACT_DIR)/lift.h
+ 	@mkdir -p $(OUT)
+-	$(CC) $(CFLAGS) -c -o $@ $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ $(OUT)/detectors.o: detectors.c detectors.h safety.h $(EXACT_DIR)/lift.h $(GAP_DIR)/lifted.h
+ 	@mkdir -p $(OUT)
+-	$(CC) $(CFLAGS) -c -o $@ $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ $(OUT)/novelty.o: novelty.c novelty.h safety.h $(EXACT_DIR)/lift.h
+ 	@mkdir -p $(OUT)
+-	$(CC) $(CFLAGS) -c -o $@ $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ $(OUT)/novel_driver.o: novel_driver.c novel_driver.h novelty.h detectors.h $(EXACT_DIR)/lift.h $(EXACT_DIR)/pad.h
+ 	@mkdir -p $(OUT)
+-	$(CC) $(CFLAGS) -c -o $@ $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ $(OUT)/main.o: main.c detectors.h safety.h novel_driver.h $(EXACT_DIR)/lift.h $(EXACT_DIR)/pad.h $(GAP_DIR)/lifted.h
+ 	@mkdir -p $(OUT)
+-	$(CC) $(CFLAGS) -c -o $@ $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ $(BIN): $(OBJS) $(EXT_OBJS)
+ 	@mkdir -p $(OUT)
+-	$(CC) $(CFLAGS) -o $@ $(OBJS) $(EXT_OBJS) $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $@ $(OBJS) $(EXT_OBJS) $(LDFLAGS) $(LDLIBS)
+ 
+ clean:
+ 	rm -f $(OBJS) $(EXT_OBJS) $(BIN)
+--- a/tools/lift/exact/Makefile
++++ b/tools/lift/exact/Makefile
+@@ -1,7 +1,7 @@
+ CC ?= cc
+ # gnu11, not c11: bfs.c uses clock_gettime, which strict C11 hides on glibc.
+ CFLAGS ?= -O3 -Wall -Wextra -std=gnu11
+-LDFLAGS ?= -lz -pthread
++LDLIBS += -lz -pthread
+ OUT ?= .
+ 
+ LIB_OBJS = $(OUT)/lift.o $(OUT)/pad.o $(OUT)/instr.o $(OUT)/bfs.o $(OUT)/gpu.o
+--- a/tools/lift/gap/Makefile
++++ b/tools/lift/gap/Makefile
+@@ -1,6 +1,6 @@
+ CC ?= cc
+ CFLAGS ?= -O3 -Wall -Wextra -Werror=implicit-function-declaration -std=c11
+-LDFLAGS ?= -lz -lm -pthread
++LDLIBS += -lz -lm -pthread
+ 
+ OBJS = lifted.o io.o phi.o phi_check.o members.o abs_rom.o abs_step.o main.o
+ BIN = lift-gap
+@@ -19,7 +19,7 @@
+ 	$(CC) $(CFLAGS) -I../abs -c -o $@ ../abs/step.c
+ 
+ $(BIN): $(OBJS)
+-	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS) $(LDLIBS)
+ 
+ clean:
+ 	rm -f $(OBJS) $(BIN)
