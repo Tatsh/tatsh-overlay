@@ -94,6 +94,7 @@ appiconset
 appindicator
 appium
 appium's
+applescript
 aprip
 aras
 arduino
@@ -296,6 +297,7 @@ byteshuf
 bytestruct
 byteswap
 byteswapped
+cabextract
 cacerts
 cachetools
 cadcraft
@@ -635,6 +637,7 @@ denoise
 denoising
 depfun
 depklite
+depp
 derainbow
 desed
 deseret
@@ -1117,6 +1120,7 @@ freeblocks
 freechaf
 freedist
 freedoom
+freedos
 freeglut
 freeintv
 freem
@@ -1189,6 +1193,7 @@ gerbilsoft
 getcwd
 getjar
 getjars
+getopenscreen
 gevent
 ggdb
 ggml
@@ -1333,6 +1338,7 @@ hmong
 homeassistant
 honor
 horsicq
+horvath
 hotbird
 hotdir
 hppa
@@ -1597,6 +1603,7 @@ konloch
 konovalov
 kotlinc
 koun
+kovo
 kparts
 kprobes
 krecomp
@@ -1751,6 +1758,7 @@ libimagequant
 libimob
 libimobiledevice
 libinfo
+libinput
 libirecovery
 libjawt's
 libjpeg
@@ -1835,6 +1843,7 @@ libsecret
 libserialport
 libserum
 libsfml
+libshaderc
 libshared
 libslirp
 libsmacker
@@ -2200,6 +2209,7 @@ msse
 mssh
 msvc
 mtolly
+mtools
 mtune
 muety
 muffet
@@ -2450,6 +2460,7 @@ openpgp
 openpyxl
 openrc
 openrw
+openscreen
 openvcl
 openvdb
 openw
@@ -2467,6 +2478,7 @@ optout
 opusfile
 orbis
 orjson
+osacompile
 oscrypto
 osmanya
 osmesa
@@ -2991,6 +3003,7 @@ scikit
 scipy
 scires
 scopt
+scpt
 scrapinghub
 scrapy
 screamf
@@ -3455,6 +3468,8 @@ uvcat
 uvicorn
 uvloop
 uzem
+vadpcm
+vadpcmstats
 vanced
 vapoursynth
 vardefunc
@@ -3472,6 +3487,7 @@ vemulator
 vendored
 vendoring
 venv
+vercel
 vercmp
 verifyer
 versioningit
@@ -3569,6 +3585,7 @@ webdriverio
 webengine
 webgpu
 webhdfs
+webide
 weblyzard
 webone
 webosbrew
