@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>audvare@gmail.com</email>
+		<name>Andrew Udvare</name>
+	</maintainer>
+	<use>
+		<flag name="ntfs">Include the ability to read NTFS filesystems with <pkg>sys-fs/ntfs3g</pkg></flag>
+		<flag name="sudo">Enable sudo helper integration</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">cwmoriarty/TestDisk-NG</remote-id>
+	</upstream>
+</pkgmetadata>
