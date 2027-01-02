@@ -516,6 +516,7 @@ curlcffi
 cuse
 customtkinter
 cuyler
+cwmoriarty
 cxadc
 cxleveladj
 cxlevelmon
@@ -1059,6 +1060,7 @@ fiber
 fidb
 fidbf
 fidelityfx
+fidentify
 fides
 figcraft
 filecaps
@@ -1134,6 +1136,7 @@ fsclient
 fseek
 fseventsd
 fsmon
+fsprogs
 fsrcnn
 fsrcnnx
 fsspec
@@ -1638,6 +1641,7 @@ ldlibs
 ldmakit
 ldpath
 ldsp
+legacyfs
 lemenkov
 lepcha
 leveladj
@@ -2079,6 +2083,7 @@ mbedcrypto
 mbedtls
 mborgerson
 mbrt
+mbstoucs
 mcpu
 mdcomp
 mdpdf
@@ -2562,6 +2567,7 @@ phhusson
 phoboslab
 phonemizer
 photocraft
+photorec
 physfs
 pickability
 picodrive
@@ -2868,6 +2874,7 @@ regdump
 regextype
 regjar
 regsvr
+reiserfs
 rejang
 rela
 relcs
@@ -3143,6 +3150,7 @@ soxr
 spacy
 spaghettify
 spammy
+sparsebundle
 sparserestore
 spatialaudio
 spaz
@@ -3287,6 +3295,7 @@ termcolor
 terminaltables
 terryso
 testdata
+testdisk
 testflags
 testfloat
 testformatter
