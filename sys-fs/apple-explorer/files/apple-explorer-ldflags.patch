@@ -1,0 +1,19 @@
+--- a/Makefile
++++ b/Makefile
+@@ -80,13 +80,13 @@
+ 	$(AR) rcs $@ $(LIB_OBJS)
+ 
+ $(CLI_BIN): tools/apple_explorer_cli.c $(STATIC_LIB)
+-	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(STATIC_LIB) -o $@
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $< $(STATIC_LIB) -o $@
+ 
+ $(FUSE_BIN): fuse/apple_explorer_fuse.c $(STATIC_LIB)
+-	$(CC) $(CPPFLAGS) $(CFLAGS) $(FUSE_CFLAGS) $< $(STATIC_LIB) $(FUSE_LIBS) -o $@
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(FUSE_CFLAGS) $(LDFLAGS) $< $(STATIC_LIB) $(FUSE_LIBS) -o $@
+ 
+ $(TEST_BIN): tests/test_apple_explorer.c $(STATIC_LIB)
+-	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(STATIC_LIB) -o $@
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $< $(STATIC_LIB) -o $@
+ 
+ check: all $(TEST_BIN)
+ 	./$(TEST_BIN)
