@@ -1,0 +1,2 @@
+# Configuration file passed to go2rtc.
+#GO2RTC_CONFIG="/etc/go2rtc/go2rtc.yaml"

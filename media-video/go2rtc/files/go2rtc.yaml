@@ -1,0 +1,8 @@
+# See https://go2rtc.org/ for every option. The web UI can edit this file.
+api:
+  listen: ':1984'
+rtsp:
+  listen: ':8554'
+webrtc:
+  listen: ':8555'
+streams: {}

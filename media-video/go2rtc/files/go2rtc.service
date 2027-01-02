@@ -1,0 +1,20 @@
+[Unit]
+Description=go2rtc camera streaming server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=go2rtc
+Group=go2rtc
+ExecStart=/usr/bin/go2rtc -config /etc/go2rtc/go2rtc.yaml
+WorkingDirectory=/var/lib/go2rtc
+StateDirectory=go2rtc
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/etc/go2rtc/go2rtc.yaml
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+#!/sbin/openrc-run
+# Copyright 2027 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+description="go2rtc camera streaming server"
+command=/usr/bin/go2rtc
+command_args="-config ${GO2RTC_CONFIG:-/etc/go2rtc/go2rtc.yaml}"
+command_background=yes
+command_user="go2rtc:go2rtc"
+directory=/var/lib/go2rtc
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/var/log/${RC_SVCNAME}.log"
+error_log="/var/log/${RC_SVCNAME}.log"
+
+depend() {
+	need net
+}
+
+start_pre() {
+	checkpath -d -o go2rtc:go2rtc -m 0750 /var/lib/go2rtc
+	checkpath -f -o go2rtc:go2rtc -m 0640 "${output_log}"
+}
