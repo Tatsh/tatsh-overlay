@@ -44,6 +44,7 @@ alac
 alegreya
 aleks
 alexheretic
+alexx
 aliftype
 allarches
 allenc
@@ -2962,6 +2963,7 @@ rtaudio
 rthextion
 rtlib
 rtmp
+rtsp
 rtti
 ruamel
 rubberduckycooly
@@ -3602,6 +3604,7 @@ weblyzard
 webone
 webosbrew
 webp
+webrtc
 webvtt
 werkzeug
 werror
